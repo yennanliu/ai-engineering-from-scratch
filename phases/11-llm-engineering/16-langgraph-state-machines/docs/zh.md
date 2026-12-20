@@ -31,7 +31,7 @@
 
 **檢查點。** 每一次節點轉移都把新狀態寫進一個儲存（測試用記憶體，生產用 Postgres/Redis/SQLite）。要恢復就用同一個 `thread_id` 再呼叫這張圖一次，它會從暫停的地方接下去。
 
-**中斷。** 用 `interrupt_before=["human_review"]` 標記某個節點，執行就會在該節點跑之前停住。狀態被持久化。你的 API 回覆使用者「等待核准中」。之後用同一個 `thread_id` 搭配 `Command(resume=...)` 發一次請求，執行就繼續。
+**中斷。** 用 `interrupt_before=["human_review"]` 標記某個節點，執行就會在該節點跑之前停住。狀態被持久化。你的 API 回覆使用者「等待核准中」。之後用同一個 `thread_id` 搭配 `Command(resume=...)` 發一次請求，執行就繼續。目前的 LangGraph 文件也介紹了放在節點內部的動態 `interrupt()` 呼叫，並把記憶體內的 saver 寫成 `InMemorySaver`；下文用的 `MemorySaver` 是同一個類別的舊名稱。
 
 **串流。** `graph.stream(state, mode="updates")` 會在事情發生時吐出狀態增量。`mode="messages"` 串流模型節點內部的 LLM 詞元。`mode="values"` 吐出完整快照。你自己挑要在介面上呈現什麼。
 

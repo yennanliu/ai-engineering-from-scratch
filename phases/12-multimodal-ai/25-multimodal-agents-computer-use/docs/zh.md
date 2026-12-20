@@ -3,7 +3,7 @@
 > 2026 年的前沿產品，是一個能讀截圖、點按鈕、在網頁 UI 中導覽、填表單，並端到端完成整套工作流程的多模態代理程式。SeeClick 與 CogAgent（2024）證明了 GUI 接地這個基本單位。Ferret-UI 補上了行動裝置。ChartAgent 為圖表引入了視覺工具使用。VisualWebArena 與 AgentVista（2026）則是前沿正在追逐的基準 —— 即便是 Gemini 3 Pro 與 Claude Opus 4.7，在 AgentVista 的困難任務上也只拿到約 30%。這個總結專案會把階段 12 的每一條線都收攏起來：感知（高解析度 VLM）、推理（會用工具的 LLM）、接地（座標輸出）、長時程記憶，以及評測。
 
 **類型：** 總結專案
-**程式語言：** Python (stdlib, action schema + agent loop skeleton)
+**程式語言：** Python (stdlib, action schema + agent loop skeleton), TypeScript
 **先修單元：** 階段 12 · 05（LLaVA）、階段 12 · 09（Qwen-VL JSON）、階段 14（代理程式工程）
 **時間：** 約 240 分鐘
 

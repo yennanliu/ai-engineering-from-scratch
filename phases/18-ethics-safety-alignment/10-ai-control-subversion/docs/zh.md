@@ -3,7 +3,7 @@
 > Greenblatt、Shlegeris、Sachan、Roger（Redwood Research，arXiv:2312.06942，ICML 2024）。控制把安全問題重新框過：給定一個不受信任的強模型 U，而它可能正在對抗性地針對你做最佳化，那什麼樣的協定能讓你榨出有用的工作、同時把不可接受結果的機率界住？你手上的資源是一個受信任的較弱模型 T、一份受信任的人力預算 H，以及編輯 U 輸出的能力。在這個框架裡，「受信任編輯」在程式碼後門任務上柏拉圖優於「不受信任監控」。這個框架承接了安全工程的最差情況假設：安全性就是「一個對抗性挑出來的 U 無法造成某個具體不可接受結果」的機率，在代替 U 的紅隊壓力之下量測。
 
 **類型：** 學習
-**程式語言：** Python (stdlib, safety-vs-usefulness frontier on code-backdoor task)
+**程式語言：** Python (stdlib, safety-vs-usefulness frontier on code-backdoor task), TypeScript
 **先修單元：** 階段 18 · 07（臥底代理）、階段 18 · 08（謀劃）、階段 18 · 09（對齊偽裝）
 **時間：** 約 75 分鐘
 

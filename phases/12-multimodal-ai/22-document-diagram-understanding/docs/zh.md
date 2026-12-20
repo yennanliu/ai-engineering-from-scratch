@@ -3,7 +3,7 @@
 > 文件不是照片。一份 PDF、一篇科學論文、一張發票或一份手寫表單，都帶有版面、表格、圖表、註腳、頁首與語意結構，而這些是純影像理解捕捉不到的。VLM 之前的那套堆疊是條管線：Tesseract OCR + LayoutLMv3 + 表格抽取的啟發式規則。VLM 這波浪潮用免 OCR 的模型取代了它 —— Donut（2022）、Nougat（2023）、DocLLM（2023）—— 它們直接吐出結構化標記。到了 2026 年，前沿就只剩「把頁面影像以 2576px 原生解析度餵給 Claude Opus 4.7」，而結構化標記的輸出是附贈的。這一課會讀文件 AI 這三個世代的弧線。
 
 **類型：** 實作
-**程式語言：** Python (stdlib, layout-aware document parser skeleton)
+**程式語言：** Python (stdlib, layout-aware document parser skeleton), TypeScript
 **先修單元：** 階段 12 · 05（LLaVA）、階段 5（NLP）
 **時間：** 約 180 分鐘
 

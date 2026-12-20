@@ -3,7 +3,7 @@
 > 2026 年關於 HITL 的共識很具體。它不是「代理問一下，使用者按核准」。它是先提議後提交：被提議的行動連同一把冪等鍵持久化到儲存中；帶著意圖、資料來源脈絡、觸及的權限、爆炸半徑與回捲計畫呈現給審查者；只有在得到積極確認之後才提交；執行後再查證，確認那個副作用真的發生了。LangGraph 的 `interrupt()` 加 PostgreSQL 檢查點、Microsoft Agent Framework 的 `RequestInfoEvent`，以及 Cloudflare 的 `waitForApproval()`，實作的都是同一種形狀。典範化的失敗模式是橡皮圖章式核准：沒看就按下「核准？」。有記錄的緩解方式是帶明確檢查清單的挑戰—回應。
 
 **類型：** 學習
-**程式語言：** Python (stdlib, propose-then-commit state machine with idempotency)
+**程式語言：** Python (stdlib, propose-then-commit state machine with idempotency), TypeScript
 **先修單元：** 階段 15 · 12（持久執行）、階段 15 · 14（絆線）
 **時間：** 約 60 分鐘
 

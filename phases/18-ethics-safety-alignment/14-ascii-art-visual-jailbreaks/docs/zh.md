@@ -3,7 +3,7 @@
 > Jiang、Xu、Niu、Xiang、Ramasubramanian、Li、Poovendran，〈ArtPrompt: ASCII Art-based Jailbreak Attacks against Aligned LLMs〉（ACL 2024，arXiv:2402.11753）。把有害請求裡與安全相關的詞元遮起來，換成同樣字母的 ASCII 藝術圖樣，再把這段偽裝過的提示詞送出去。GPT-3.5、GPT-4、Gemini、Claude、Llama-2 都無法穩健地辨識 ASCII 藝術詞元。這種攻擊繞得過 PPL（困惑度過濾器）、改寫式防禦與重新分詞。相關研究：ViTC 基準量測對非語意視覺提示詞的辨識能力；StructuralSleight 則把它推廣到罕見文字編碼結構（樹、圖、巢狀 JSON），成為一整族編碼攻擊。
 
 **類型：** 實作
-**程式語言：** Python (stdlib, ArtPrompt token-masking harness)
+**程式語言：** Python, TypeScript (stdlib, ArtPrompt token-masking harness)
 **先修單元：** 階段 18 · 12（PAIR）、階段 18 · 13（MSJ）
 **時間：** 約 60 分鐘
 

@@ -3,7 +3,7 @@
 > 多代理協調的強化學習傳承，到 2026 年仍在影響 LLM 代理系統。**MADDPG**（Lowe 等人，NeurIPS 2017，arXiv:1706.02275）引入了集中式訓練、去中心化執行（CTDE）：訓練時每個 critic 看得到所有代理的狀態與行動；測試時只有本地的 actor 在跑。適用於合作、競爭與混合場景。**QMIX**（Rashid 等人，ICML 2018，arXiv:1803.11485）是配上單調混合網路的價值分解；逐代理的 Q 合成聯合 Q，讓 `argmax` 能乾淨地分散下去 —— 在 StarCraft 多代理挑戰（SMAC）上占主導。**MAPPO**（Yu 等人，NeurIPS 2022，arXiv:2103.01955）是配上集中式價值函數的 PPO；在 particle-world、SMAC、Google Research Football、Hanabi 上只需極少調參就「出奇地有效」。這些是那些「必須去中心化行動的代理團隊」訓練策略的基礎。MAPPO 是 **2026 年合作式 MARL 的預設基線**。這一課用一個小小的網格世界玩具把每一種都建出來，讓這三個構想在你碰 LLM 代理訓練之前先變成肌肉記憶。
 
 **類型：** 學習
-**程式語言：** Python (stdlib, small NumPy-free implementations)
+**程式語言：** Python (stdlib, small NumPy-free implementations), TypeScript
 **先修單元：** 階段 09（強化學習）、階段 16 · 09（平行 Swarm 網路）
 **時間：** 約 90 分鐘
 

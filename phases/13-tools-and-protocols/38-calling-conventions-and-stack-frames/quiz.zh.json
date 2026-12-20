@@ -1,0 +1,102 @@
+{
+  "lesson": "38-calling-conventions-and-stack-frames",
+  "title": "Calling Conventions and Stack Frames: System V, Windows x64, and AArch64",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "同一個 C 函式 double mixed(int i, double d, long long l, float f) 分別為 Linux x86-64 與 Windows x64 編譯。哪些暫存器存放這四個參數？",
+      "options": [
+        "兩者都用 edi、xmm0、rsi、xmm1，因為兩種 ABI 都依序填入整數與 SSE 清單",
+        "System V：edi、xmm0、rsi、xmm1。Microsoft x64：ecx、xmm1、r8、xmm3（每個位置一個槽位）",
+        "System V 把 d 與 f 放在堆疊上傳遞",
+        "兩者都用 ecx、xmm0、rdx、xmm1，因為兩種 ABI 的整數清單都從 rcx 與 rdx 開始"
+      ],
+      "correct": 1,
+      "explanation": "psABI 3.2.3 從兩個分開的暫存器清單分配 INTEGER 與 SSE 類別。Microsoft 慣例是位置式的：第 k 個參數使用槽位 k 的 RCX/RDX/R8/R9 或 XMM0 到 XMM3，所以槽位 1 的 double 進 XMM1，槽位 3 的 float 進 XMM3。"
+    },
+    {
+      "stage": "check",
+      "question": "在 -O2 下，Microsoft x64 建置的 eight_args 沒有序言，從 0x28(%rsp) 讀取它的第五個參數。0x28 從哪裡來？",
+      "options": [
+        "框指標偏移，加上序言在本體之前推入的已保存 rbp",
+        "從堆疊指標往上數五個 8 位元組的參數槽位，每個參數一個槽位",
+        "編譯器為了讓載入落在 16 位元組邊界上而選擇的對齊填補",
+        "8 個位元組的返回位址，加上四個暫存器參數的 32 位元組影子儲存區"
+      ],
+      "correct": 3,
+      "explanation": "進入時 0(%rsp) 是返回位址，8(%rsp) 到 39(%rsp) 是四個歸位槽。因此第一個堆疊參數從 40 開始，也就是 0x28。"
+    },
+    {
+      "stage": "check",
+      "question": "System V 上 -O2 的 keeps 以 pushq %rbp; pushq %r14; pushq %rbx 開頭，接著在沒有 subq 的情況下呼叫 ext。為什麼呼叫時堆疊是對齊的？",
+      "options": [
+        "24 個位元組的 push 加上 8 位元組的返回位址是 32，是 16 的倍數",
+        "被呼叫的 ext 會在自己的序言裡、使用堆疊之前重新對齊堆疊",
+        "每道 pushq 都讓堆疊保持 16 位元組對齊，所以不論推入幾次都是對齊的",
+        "紅區吸收了未對齊的部分，所以呼叫不需要 subq"
+      ],
+      "correct": 0,
+      "explanation": "psABI 3.2.2 規定進入時 (%rsp + 8) 是 16 的倍數。三次 push 讓深度達到 24，而 24 + 8 = 32，所以呼叫點不需要 subq 就已對齊。"
+    },
+    {
+      "stage": "check",
+      "question": "AArch64 keeps 的序言是 stp x29, x30, [sp, #-0x30]!; str x21, [sp, #0x10]; mov x29, sp; stp x20, x19, [sp, #0x20]。框記錄在哪裡？",
+      "options": [
+        "在框的頂部、緊鄰呼叫者，位於所有被呼叫者保存暫存器槽位之上",
+        "序言之後位於 sp+0 與 sp+8：x29 在較低的位址，x30 在上方，x29 指向它",
+        "哪裡都沒有：保存 x21 與 x20 的函式根本不需要框記錄",
+        "在 x19 與 x20，因為 x20 與 x19 的 stp 最後才儲存記錄"
+      ],
+      "correct": 1,
+      "explanation": "前索引的 stp 把 x29 存到新的 sp、把 x30 存到 sp+8，而 mov x29, sp 讓 x29 指向這一對。同一個函式的 Apple arm64 建置則把記錄放在框的頂部。"
+    },
+    {
+      "stage": "check",
+      "question": "在 -O0 下，System V 建置的 eight_args 在沒有 subq 的情況下，把六個參數暫存器存到 -0x8(%rbp) 到 -0x30(%rbp)。是什麼讓這些儲存合法？",
+      "options": [
+        "它們位在 rsp 下方 128 位元組的紅區裡，而這個葉函式沒有任何會覆寫它們的呼叫",
+        "序言之後 rbp 指向 rsp 下方 48 個位元組，所以這些儲存位在 rsp 之上",
+        "呼叫者在呼叫之前就配置了這 48 個位元組，作為它傳出區域的一部分",
+        "這些儲存寫進呼叫者的框，而被呼叫者在返回之前擁有那個框"
+      ],
+      "correct": 0,
+      "explanation": "紅區是 %rsp 之外、訊號處理常式不會修改的 128 個位元組。同一個函式的 Microsoft 與 AArch64 Linux 建置則改用 subq 或 sub sp 配置空間，因為那些 ABI 沒有紅區。"
+    },
+    {
+      "stage": "post",
+      "question": "struct big big_ret(long long seed) 傳回一個 32 位元組的結構。每種 ABI 怎麼傳回它？",
+      "options": [
+        "三者都用四個暫存器傳回，因為每種 ABI 都有四個結果暫存器",
+        "緩衝區位址放在 rdi（seed 移到 rsi）、rcx（seed 移到 rdx），或 x8（seed 留在 x0）",
+        "System V 與 Microsoft x64 用 rax:rdx 傳回，AArch64 用 x0:x1 傳回",
+        "三者都在返回位址上方的堆疊上、呼叫者的框中傳回"
+      ],
+      "correct": 1,
+      "explanation": "psABI 3.2.3 把 32 位元組的聚合型別歸為 MEMORY 類別，並把位址放在 %rdi 傳入，就像它是第一個參數。Microsoft 把真正的參數在 RCX 中的隱藏指標之後往右移一位。AAPCS64 6.9 使用間接結果暫存器 x8，x0 到 x7 不受影響。"
+    },
+    {
+      "stage": "post",
+      "question": "radare2 6.2.4 在 System V 上為 -O2 的 eight_args 列出七個參數：rdi、rsi、rdx、r8、r9 與兩個堆疊槽位。漏掉的是哪一個參數，為什麼？",
+      "options": [
+        "rcx，因為它唯一的讀取是 leaq (%rdx,%rcx), %rax 的索引",
+        "r9，因為 r9 是被呼叫者保存的，而工具會略過被呼叫者保存的暫存器",
+        "第二個堆疊槽位，因為 rsp 上方 16 個位元組在框之外",
+        "沒有漏掉，因為這個函式只從它的輸入讀取了七個值"
+      ],
+      "correct": 0,
+      "explanation": "原始碼有八個參數，而位元組在一道 lea 裡讀了 %rcx 一次。這一課的分析器把基底與索引暫存器算成讀取，找到了全部六個暫存器參數。工具輸出跟原始碼不一致，所以要把它記成一項待驗證的發現。"
+    },
+    {
+      "stage": "post",
+      "question": "Windows 目的檔中 keeps 的 .xdata 項目是 01 07 04 00 07 32 03 30 02 70 01 60。它說了什麼？",
+      "options": [
+        "版本 1、框暫存器 rbp 偏移 0x70，以及 rbx、rdi、rsi 三次 push",
+        "版本 1、7 位元組的 prolog、在偏移 7 配置 8 個位元組，然後 push rbx、rdi、rsi",
+        "版本 1、7 位元組的 prolog，以及三次存進影子儲存區的非易變保存",
+        "版本 1、7 位元組的 prolog、在偏移 7 配置 32 個位元組，然後 push rbx、rdi、rsi"
+      ],
+      "correct": 3,
+      "explanation": "UNWIND_CODE 位元組 0x32 是 op 2（UWOP_ALLOC_SMALL）搭配 info 3，所以是 3*8+8 = 32 個位元組。位元組 0x30、0x70、0x60 是 op 0（UWOP_PUSH_NONVOL）搭配暫存器編號 3、7、6：rbx、rdi、rsi。這與從位元組讀出的序言 56 57 53 48 83 ec 20 相符。"
+    }
+  ]
+}

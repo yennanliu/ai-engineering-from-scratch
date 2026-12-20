@@ -3,7 +3,7 @@
 > Chameleon 與 Emu3 把全部身家押在離散詞元上。它們行得通，但量化瓶頸是看得見的 —— 影像品質在連續空間的擴散模型之下就停滯了。Transfusion（Meta，Zhou 等人，2024 年 8 月）押了反方向的注：讓影像維持連續、徹底捨棄 VQ-VAE，然後用兩個損失訓練同一個 Transformer。文字詞元吃下一個詞元預測。影像 patch 吃流匹配／擴散損失。兩個目標最佳化的是同一組權重。Stable Diffusion 3 底下的那套架構（MMDiT）是它的近親。這一課會讀 Transfusion 的主張、做一個玩具版的雙損失訓練器，並追一遍那個讓單一 Transformer 能同時幹兩份活的注意力遮罩。
 
 **類型：** 實作
-**程式語言：** Python (stdlib, two-loss trainer on MNIST-scale toy)
+**程式語言：** Python, TypeScript (stdlib, two-loss trainer on MNIST-scale toy)
 **先修單元：** 階段 12 · 11（Chameleon）、階段 8（生成式 AI）
 **時間：** 約 180 分鐘
 

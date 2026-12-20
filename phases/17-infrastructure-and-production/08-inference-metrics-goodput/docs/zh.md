@@ -3,7 +3,7 @@
 > 有五個指標決定一次推論部署能不能用。TTFT 是預填加排隊加網路。TPOT（常以 ITL 的名義回報，不過各工具對 ITL 是否計入第一個詞元看法不一）是記憶體受限的每詞元解碼成本。端到端延遲是 TTFT 加上 TPOT 乘以輸出長度。吞吐量是整個機隊加總的每秒詞元數。但對產品而言真正要緊的是 goodput —— 同時滿足每一項 SLO 的請求比例。高吞吐量配低 goodput，代表你在處理那些永遠來不及送到使用者手上的詞元。2026 年 Llama-3.1-8B-Instruct 在 TRT-LLM 上的參考數字：平均 TTFT 162 毫秒、平均 TPOT 7.33 毫秒、平均端到端 1,093 毫秒。永遠要報 P50、P90、P99 —— 絕不要只報平均。還要小心量測陷阱：GenAI-Perf 在計算 ITL 時排除 TTFT，LLMPerf 則納入它；兩套工具對同一趟執行的 TPOT 會給出不同答案。
 
 **類型：** 學習
-**程式語言：** Python (stdlib, toy percentile calculator and goodput reporter)
+**程式語言：** Python, TypeScript (stdlib, toy percentile calculator and goodput reporter)
 **先修單元：** 階段 17 · 04（服務引擎內部）
 **時間：** 約 60 分鐘
 

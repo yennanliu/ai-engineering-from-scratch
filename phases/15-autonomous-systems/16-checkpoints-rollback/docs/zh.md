@@ -3,7 +3,7 @@
 > 每一次圖狀態轉移都持久化。當某個 worker 崩潰時，它的租約到期，另一個 worker 從最新的檢查點接手。Cloudflare Durable Objects 把狀態撐住數小時到數週。先提議後提交（第 15 課）替每個行動定義一份回捲計畫。事後查證把迴圈收攏。歐盟 AI 法案第 14 條讓高風險系統的有效人類監督成為強制 —— 實務上這意味著檢查點必須可查詢、回捲必須演練過，而稽核軌跡必須撐得過一次部署。那個尖銳的失敗模式是：沒有冪等鍵與前置條件檢查，一次暫時性失敗之後的重試，就可能把一項已核准的行動執行兩次。事後查證正是抓到它的東西。
 
 **類型：** 學習
-**程式語言：** Python (stdlib, checkpoint and rollback state machine)
+**程式語言：** Python (stdlib, checkpoint and rollback state machine), TypeScript
 **先修單元：** 階段 15 · 12（持久執行）、階段 15 · 15（先提議後提交）
 **時間：** 約 60 分鐘
 

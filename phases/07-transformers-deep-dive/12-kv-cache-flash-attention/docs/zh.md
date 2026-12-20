@@ -3,7 +3,7 @@
 > 訓練是平行的，卡在 FLOP 上。推論是序列的，卡在記憶體頻寬上。瓶頸不同，招數也不同。
 
 **類型：** 實作
-**程式語言：** Python
+**程式語言：** Python, Rust
 **先修單元：** 階段 7 · 02（自注意力）、階段 7 · 05（完整的 Transformer）、階段 7 · 07（GPT）
 **時間：** 約 75 分鐘
 
@@ -129,7 +129,7 @@ flash-attention-memory
 iso-machine {"machine":"kv-cache"}
 ```
 
-請看 `code/main.py`。我們會實作：
+請看 `code/main.py`，或它的 Rust 移植版 `code/main.rs`。執行 Rust 版本：`rustc --edition 2021 -O code/main.rs -o /tmp/lesson && /tmp/lesson`。我們會實作：
 
 1. 一個天真的 $O(N^2)$ 增量式解碼器。
 2. 一個帶 KV 快取的 $O(N)$ 解碼器。

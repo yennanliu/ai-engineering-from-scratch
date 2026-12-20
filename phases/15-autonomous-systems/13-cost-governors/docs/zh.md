@@ -3,7 +3,7 @@
 > 某家中型電商的代理，在團隊啟用「訂單追蹤」技能之後，每月 LLM 成本從 1,200 美元跳到 4,800 美元。那不是計價的臭蟲。那是一個代理找到了一個新迴圈，並在裡面持續花錢。Microsoft 的 Agent Governance Toolkit（2026 年 4 月 2 日）把針對這一類的防禦編纂了下來：逐請求的 `max_tokens`、逐任務的詞元與金額預算、逐日／逐月上限、迭代上限、分層模型路由、提示詞快取、脈絡開窗、對昂貴行動的 HITL 檢查點、預算破表時的斷路開關。Anthropic 的 Claude Code Agent SDK 以不同名稱出貨同一批原語。財務速度限制 —— 例如 10 分鐘內超過 50 美元就切斷存取 —— 比每月上限更快抓到迴圈。
 
 **類型：** 學習
-**程式語言：** Python (stdlib, layered cost-governor simulator)
+**程式語言：** Python (stdlib, layered cost-governor simulator), TypeScript
 **先修單元：** 階段 15 · 10（權限模式）、階段 15 · 12（持久執行）
 **時間：** 約 60 分鐘
 

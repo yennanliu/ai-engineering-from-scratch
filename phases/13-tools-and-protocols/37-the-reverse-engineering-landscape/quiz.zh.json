@@ -1,0 +1,78 @@
+{
+  "lesson": "37-the-reverse-engineering-landscape",
+  "title": "The Reverse Engineering Landscape: History, Tool Families, and How a Decompiler Is Built",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "radare2、rizin、angr 和 Ghidra 都打開 ledger-x86_64-O1.o 並回報四個函式，但在其中三個工具裡，grade 分別位於 0x08000050、0x400010 和 0x100010。是什麼造成了這三個位址？",
+      "options": [
+        "這個目的檔被編譯了三次，而編譯器每次建置都把 grade 放在不同位置",
+        "每個工具都替可重定位目的檔挑自己的基底，所以 grade 在三個基底下都保持位移 0x10",
+        "符號表存了三個備選位址，每個工具在載入時各挑一個",
+        "其中兩個工具反組譯了錯的區段，那些位址其實屬於 .rodata"
+      ],
+      "correct": 1,
+      "explanation": "可重定位目的檔沒有載入位址。radare2 和 rizin 把檔案映射在 0x08000000，angr 在 0x400000，Ghidra 在 0x100000。減掉 .text 的基底後，每個工具得到的都是同一個位移 0x10。"
+    },
+    {
+      "stage": "check",
+      "question": "在 ledger-x86_64-O0.o 上，測試框架回報 grade 在 radare2 裡有 3 個區塊，在 rizin 和 angr 裡有 8 個，在 Ghidra 裡有 9 個。哪一個敘述符合擷取到的證據？",
+      "options": [
+        "angr 比 Ghidra 找到更多程式碼，因為它把對齊用的填充位元組解碼成 case 區塊，並各算成一個區塊",
+        "radare2 解碼了每個 case 區塊，但因為它們共用同一個跳躍目標，就把它們合併成一個區塊",
+        "Ghidra 在 jmp rax 處切開 switch，rizin 把五個 case 解析成一個 switch_op，而 radare2 停在間接跳躍前",
+        "四個數量來自四個不同的函式，是測試框架把各工具的輸出搞混了"
+      ],
+      "correct": 2,
+      "explanation": "這些數量來自同樣的位元組。差別在於每個工具沿著 jmp rax 追了多遠：radare2 停下，rizin 和 Ghidra 透過重定位讀出表格，angr 保留了 case 區塊，卻把跳躍導向一個無法解析的節點。"
+    },
+    {
+      "stage": "check",
+      "question": "pypcode 把 sub rsp, 0x10 提升成九個會寫入 CF、OF、SF、ZF 和 PF 的運算，而 pyvex 把它提升成七個陳述式，帶著 PUT(cc_op) = 0x8，完全沒有旗標。這個差異代表什麼？",
+      "options": [
+        "P-code 和 VEX 對 x86-64 上減法的語意意見不一",
+        "P-code 即時寫入每個旗標，而 VEX 保留一個條件碼 thunk，等到有人讀取時才延遲計算旗標",
+        "pyvex 弄丟了旗標，它對這條指令的提升不完整，所以輸出不能用",
+        "兩次提升用了不同的運算元大小，P-code 是 64 位元，VEX 是 32 位元"
+      ],
+      "correct": 1,
+      "explanation": "兩次提升都是完整的。SLEIGH 在指令當下就寫入旗標。VEX 記下 cc_op、cc_dep1、cc_dep2、cc_ndep，並在用到某個旗標的分支處才延遲求值。"
+    },
+    {
+      "stage": "check",
+      "question": "在 sweep-trap.o 上，llvm-objdump 在 lookup 裡列出 8 個指令起點，而 radare2、rizin 和 Ghidra 列出 6 個。多出來的兩個起點是從哪裡來的？",
+      "options": [
+        "llvm-objdump 把重定位項目印成指令，而其他三個工具把它們從指令清單裡藏起來",
+        "線性掃描把 plus_one 之後、lookup 之前的填充 nop 算成兩個額外的指令起點",
+        "線性掃描把表格位元組 31 c0 90 48 解碼成 xorl、nop，以及一個吞掉真正 addl 的 REX 前綴",
+        "radare2、rizin 和 Ghidra 跳過了兩條合法的指令，因為它們停在第一個 jmp"
+      ],
+      "correct": 2,
+      "explanation": "測試框架回報線性掃描多出起點 0x10、0x12、0x13，並少了 0x14 的起點。三個建圖工具都讓 0x10 到 0x14 保持未認領，測試框架把這個範圍判定為函式內的資料。"
+    },
+    {
+      "stage": "post",
+      "question": "Ghidra 把 -O1 的 grade 反編譯成 param_1 / 10 - 6，而 angr 把同樣的位元組反編譯成 (a0 * 1717986919) >> 0x22。這個差異是哪個管線階段造成的？",
+      "options": [
+        "反組譯器：兩個工具在 0x13 解碼出不同的指令",
+        "載入器：angr 套用了重定位，而 Ghidra 讓常數維持未解析",
+        "資料流階段的項改寫：Ghidra 的規則把乘法加位移的慣用寫法折疊成除法，angr 的規則則保留原樣",
+        "輸出器，因為 angr 用十進位印常數、Ghidra 用十六進位，這改變了運算式的形狀"
+      ],
+      "correct": 2,
+      "explanation": "兩個工具解碼出的都是同樣的乘以 0x66666667 的 imul 和右移 34 的 sar。Ghidra 的化簡迴圈把那個慣用寫法改寫成除法；angr 的 AIL 化簡不會，所以提升後的算術就一路到了輸出器。"
+    },
+    {
+      "stage": "post",
+      "question": "一位隊友提議：誰回報的基本區塊最多就信誰，因為區塊越多代表找到的程式碼越多。哪一個擷取到的結果反駁了這條規則？",
+      "options": [
+        "radare2 對 -O0 的 grade 回報 3 個區塊，這讓它成為唯一正確的工具，因為區塊越少代表錯誤越少",
+        "對同樣的邊，Ghidra 回報 9 個區塊而 rizin 回報 8 個，所以區塊數量測的是切分邊界的啟發式規則，而不是找到多少程式碼",
+        "每個工具在每個素材上回報的區塊數都相同，所以擷取到的結果無法反駁這條規則",
+        "llvm-objdump 作為線性掃描回報了最多區塊，所以這條規則會正確地把它選為最好的工具"
+      ],
+      "correct": 1,
+      "explanation": "Ghidra 多出來的區塊是在 jmp rax 處因標籤而切開的，而 angr 多出來的函式是對齊位元組。指令起點、邊與位元組帳目上的一致才是證據；單一數量不是。"
+    }
+  ]
+}

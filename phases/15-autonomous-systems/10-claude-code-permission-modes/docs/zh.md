@@ -3,7 +3,7 @@
 > 一道權限階梯 —— 從「每個行動都審查」到「什麼都核准」的分級自主性 —— 就是執行環境用來治理「自主代理可以不問就做什麼」的方式。本課的實作範例 Claude Code 暴露六種這樣的模式：「plan」在每個行動之前都問，「default」（UI 上標為「Manual」）只在有風險時問，「acceptEdits」自動核准檔案寫入但仍會確認 shell 執行，而「bypassPermissions」什麼都核准。Auto Mode —— 也就是 `auto` 這個權限模式 —— 用一個獨立的分類器模型取代逐行動核准，它會在每個行動執行前先審查，並擋下任何超出請求範圍的升級行為。行動預算則透過 `max_turns` 與 `max_budget_usd` 強制執行。`auto` 是否可用取決於方案、組織是否啟用、模型與供應商 —— 而 Anthropic 明白表示，光靠那個分類器並不足夠。
 
 **類型：** 學習
-**程式語言：** Python (stdlib, two-stage classifier simulator)
+**程式語言：** Python (stdlib, two-stage classifier simulator), TypeScript
 **先修單元：** 階段 15 · 01（長時程代理）、階段 15 · 09（寫程式代理的版圖）
 **時間：** 約 45 分鐘
 

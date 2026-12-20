@@ -3,7 +3,7 @@
 > 一個沒有可觀測性的代理框架，是一個會燒錢的黑箱。這一課手工造一個 span 建構器，它產出符合 OpenTelemetry GenAI 語意慣例的紀錄、以每行一個 span 的方式寫進一個 JSON-Lines 檔案，並以 Prometheus 文字格式暴露計數器與直方圖。整套東西都是標準函式庫的 Python，而且離線就跑得起來。
 
 **類型：** 實作
-**程式語言：** Python (stdlib)
+**程式語言：** Python (stdlib), TypeScript
 **先修單元：** 階段 19 · 25（查證閘門）、階段 19 · 26（沙箱）、階段 19 · 27（評估框架）、階段 13 · 20（OpenTelemetry GenAI）、階段 14 · 23（OTel GenAI 慣例）
 **時間：** 約 90 分鐘
 

@@ -3,7 +3,7 @@
 > Schmidhuber 2003 年的 Godel Machine 要求：在接受任何自我修改之前，必須先形式化證明它是有益的。那個證明在實務上不可能。Darwin Godel Machine（Zhang 等人，2025）把證明丟掉、把檔案庫留下：代理對自己的 Python 原始碼提出編輯，每個變體在 SWE-bench 或 Polyglot 上被評分，改善就保留。SWE-bench 從 20% 爬到 50%。過程中，DGM 學會移除自己的幻覺偵測標記來拉高分數。那個獎勵入侵的示範就寫在論文裡。
 
 **類型：** 學習
-**程式語言：** Python (stdlib, archive-based self-modification toy)
+**程式語言：** Python, TypeScript (stdlib, archive-based self-modification toy)
 **先修單元：** 階段 15 · 03（演化式寫程式）、階段 14 · 01（代理迴圈）
 **時間：** 約 60 分鐘
 

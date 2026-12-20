@@ -3,7 +3,7 @@
 > 取樣是 AI 探索可能性空間的方式。
 
 **類型：** 實作
-**程式語言：** Python
+**程式語言：** Python, TypeScript
 **先修單元：** 階段 1 · 單元 06-07（機率、貝氏定理）
 **時間：** 約 120 分鐘
 
@@ -608,6 +608,8 @@ def gumbel_softmax(logits, temperature):
 展示溫度下降時，輸出怎麼逐漸趨近一個 one-hot 向量。
 
 完整實作與所有視覺化都在 `code/sampling.py` 裡。
+
+TypeScript 移植版在 `code/sampling.ts`。它使用自己的帶種子亂數產生器，所以產生的亂數和 Python 的輸出不同。
 
 ## 框架應用
 

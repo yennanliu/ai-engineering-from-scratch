@@ -3,7 +3,7 @@
 > 基於梯度的 RL 要修好一個失敗模式，得跑上千次試驗、配一整座 GPU 叢集。Reflexion（Shinn 等人，NeurIPS 2023）用自然語言做到：每次試驗失敗後，代理寫下一段反思、存進情節記憶，並讓下一次試驗以那份記憶為條件。這就是 Letta 的 sleep-time compute、Claude Code 的 CLAUDE.md 學習紀錄，以及 pro-workflow 的 learn-rule 背後的模式。
 
 **類型：** 實作
-**程式語言：** Python (stdlib)
+**程式語言：** Python (stdlib), TypeScript
 **先修單元：** 階段 14 · 01（代理迴圈）、階段 14 · 02（ReWOO）
 **時間：** 約 60 分鐘
 

@@ -3,7 +3,7 @@
 > 三份值得從頭到尾研讀的生產級參考，各自展示多代理工程的不同切片。**Anthropic 的 Research 系統**（orchestrator-worker、15 倍詞元、相對單一代理 Opus 4 高 90.2%、彩虹式部署）是那個典範的 supervisor 案例。**MetaGPT／ChatDev**（把 SOP 編碼成軟體工程的角色特化；ChatDev 的「溝通式去幻覺」；MacNet 透過 DAG 延伸到 1000 個以上的代理，arXiv:2406.07155）是那個典範的角色分解案例。**OpenClaw／Moltbook**（原名 Clawdbot，Peter Steinberger 於 2025 年 11 月推出；改名兩次；到 2026 年 3 月有 24.7 萬 GitHub 星數；本地 ReAct 迴圈代理；Moltbook 是一個只有代理的社群網路，上線幾天內就有約 230 萬個代理帳號，於 2026-03-10 被 Meta 收購）展示了族群規模下會發生什麼：浮現的經濟活動、提示詞注入風險、國家層級的監管（中國在 2026 年 3 月限制政府電腦使用 OpenClaw）。**2026 年 4 月的框架版圖：** LangGraph 與 CrewAI 在生產環境領先；AG2 是社群版的 AutoGen 存續；Microsoft AutoGen 進入維護模式（併入 Microsoft Agent Framework，2026 年 2 月 RC）；OpenAI Agents SDK 是 Swarm 的生產接班人；Google ADK（2025 年 4 月）是 A2A 原生的新進者。每個主要框架現在都出貨 MCP 支援；多數也出貨 A2A。這一課把每個案例從頭到尾讀一遍、把共同樣式蒸餾出來，好讓你替下一套生產系統挑對參考。
 
 **類型：** 學習（總結）
-**程式語言：** —
+**程式語言：** Python, TypeScript
 **先修單元：** 階段 16 全部（第 01-24 課）
 **時間：** 約 90 分鐘
 

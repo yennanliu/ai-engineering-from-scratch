@@ -1,0 +1,78 @@
+{
+  "lesson": "32-program-anatomy-elf-from-scratch",
+  "title": "Program Anatomy: An ELF Reader From Scratch",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "哪一條規則適用於第 32 到 36 課的每個分析目標？",
+      "options": [
+        "目標是你自己寫、自己編譯的程式",
+        "目標是附有公開原始碼對應表的程式",
+        "目標是小於 1 MB 的程式",
+        "目標是安裝在你機器上的任何程式"
+      ],
+      "correct": 0,
+      "explanation": "本系列只分析你擁有的程式碼。這讓每一課都落在 17 U.S.C. 1201(f)、Directive 2009/24/EC、Sega 與 Connectix 的授權規則之內。"
+    },
+    {
+      "stage": "check",
+      "question": "可重定位目的檔中的一個符號 st_value 為 0x10、st_shndx 為 2，而第 2 個區段的 sh_offset 為 0x40、sh_addr 為 0。它的位元組在檔案的哪裡？",
+      "options": [
+        "在檔案偏移 0x50，即區段偏移加上值",
+        "在檔案偏移 0x42，即區段索引加上值",
+        "在檔案偏移 0x10，因為 st_value 就是檔案偏移",
+        "在檔案偏移 0x40，即它所在區段的開頭"
+      ],
+      "correct": 0,
+      "explanation": "在目的檔中，st_value 是符號所在區段內的偏移。檔案偏移是 sh_offset + st_value - sh_addr，這裡是 0x40 + 0x10 - 0 = 0x50。"
+    },
+    {
+      "stage": "check",
+      "question": ".rela.text 中的一筆紀錄寫著 offset 0x36、R_X86_64_PC32、.rodata+0x10，而存放該欄位的 lea 指令結束於 0x3a。連結之後，這個 lea 指向哪裡？",
+      "options": [
+        "指向 .rodata+0x36，即該欄位的偏移",
+        "指向 .rodata+0x10，加數就是目標",
+        "指向 .text+0x10，重定位一律指進被修補的區段",
+        "指向 .rodata+0x14，因為 S + A - P 是加在指令結尾上的"
+      ],
+      "correct": 3,
+      "explanation": "處理器把存入的值加上 0x3a。存入的值是 S + A - P，其中 P = 0x36，所以結果是 .rodata + 0x10 + 4 = .rodata + 0x14。"
+    },
+    {
+      "stage": "check",
+      "question": "ELF 載入器讀取哪個結構，來把可執行檔對應進記憶體？",
+      "options": [
+        "字串表，透過 e_shstrndx 找到",
+        "程式標頭表，透過 e_phoff 找到",
+        "符號表，透過 .symtab 找到",
+        "區段標頭表，透過 e_shoff 找到"
+      ],
+      "correct": 1,
+      "explanation": "程式標頭是執行視圖。去除符號的可執行檔可以完全沒有區段標頭表，照樣能執行。"
+    },
+    {
+      "stage": "post",
+      "question": "Mach-O 讀取器如何從一個 nlist_64 項目求出函式的長度？",
+      "options": [
+        "讀取 n_desc 欄位，它以位元組為單位存放函式大小",
+        "取同一區段中下一個符號的位址，減去這一個的位址",
+        "從包含該符號的 section_64 紀錄讀取大小",
+        "從 LC_SYMTAB 命令讀取大小，每個符號一個欄位"
+      ],
+      "correct": 1,
+      "explanation": "nlist_64 只有 n_strx、n_type、n_sect、n_desc 與 n_value，沒有大小欄位。在目的檔中，ELF 的 st_size 在 Mach-O 裡沒有對應的東西。"
+    },
+    {
+      "stage": "post",
+      "question": "為什麼本課的測試拿讀取器跟擷取下來的 llvm-objdump 文字比對，而不是直接執行那個工具？",
+      "options": [
+        "因為擷取下來的文字解析起來比每次測試都執行工具更快",
+        "因為沒有 Linux sysroot，llvm-objdump 就讀不了可重定位的目的檔",
+        "因為這樣的比對在任何機器上都能執行，而且比對基準不會漂移",
+        "因為課程禁止使用任何外部工具，包括編譯器"
+      ],
+      "correct": 2,
+      "explanation": "fixture 存放的是某個已知工具版本的輸出。測試不需要安裝任何工具，之後的工具新版本也改變不了讀取器被拿來比對的基準。"
+    }
+  ]
+}

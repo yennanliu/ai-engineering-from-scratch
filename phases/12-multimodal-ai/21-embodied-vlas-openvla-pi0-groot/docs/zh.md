@@ -3,7 +3,7 @@
 > 第一次有模型從網站上讀出食譜、然後在廚房機器人上把它執行出來，是 RT-2（Google DeepMind，2023 年 7 月）。RT-2 把動作離散化成文字詞元，用網路資料加上機器人動作資料共同微調一個 VLM，並證明了網路規模的視覺—語言知識能遷移到機器人控制上。OpenVLA（2024 年 6 月）出貨了開放的 7B 參考實作。Physical Intelligence 的 π0 系列（2024 到 2025）加上了流匹配的動作專家。NVIDIA 的 GR00T N1（2025 年 3 月）則為人形機器人交付了可規模化的雙系統（System 1／System 2）控制。VLA 這個基本單位 —— 視覺—語言—動作，一個會看、會讀、會動作的單一模型 —— 正是本階段的理解模型，與階段 15 自主系統之間的橋樑。
 
 **類型：** 學習
-**程式語言：** Python (stdlib, action tokenizer + VLA inference skeleton)
+**程式語言：** Python (stdlib, action tokenizer + VLA inference skeleton), TypeScript
 **先修單元：** 階段 12 · 05（LLaVA）、階段 15（自主系統，供參照）
 **時間：** 約 180 分鐘
 

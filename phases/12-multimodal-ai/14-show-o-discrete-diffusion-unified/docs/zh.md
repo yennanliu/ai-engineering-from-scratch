@@ -3,7 +3,7 @@
 > Transfusion 把連續與離散表徵混在一起。Show-o（Xie 等人，2024 年 8 月）則走了另一條路：文字詞元用因果的下一個詞元預測，影像詞元則用 MaskGIT 精神的遮罩式離散擴散。兩者都待在同一個 Transformer 裡，共用一個混合式注意力遮罩。成果是在一個骨幹、每個模態一個分詞器、一套損失公式（把下一個詞元預測延伸成遮罩預測）之下，統一了 VQA、文字生圖、影像修補與混合模態生成。這一課會走一遍 Show-o 的設計 —— 為什麼遮罩式離散擴散是一種平行、少步數的影像生成器 —— 並與 Transfusion 和 Emu3 做對照。
 
 **類型：** 學習
-**程式語言：** Python (stdlib, masked-discrete-diffusion sampler)
+**程式語言：** Python, TypeScript (stdlib, masked-discrete-diffusion sampler)
 **先修單元：** 階段 12 · 13（Transfusion）
 **時間：** 約 120 分鐘
 

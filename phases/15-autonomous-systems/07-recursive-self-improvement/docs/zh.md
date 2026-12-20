@@ -3,7 +3,7 @@
 > 遞迴式自我改善（RSI）已經不是空想。2026 年在里約舉行的 ICLR RSI 工作坊（4 月 23-27 日）把它定調成一個帶具體工具鏈的工程問題。Demis Hassabis 在 2026 年世界經濟論壇上公開問：這個迴圈能不能在沒有人在迴圈中的情況下收攏。Miles Brundage 與 Jared Kaplan 都稱 RSI 為「終極風險」。Anthropic 2024 年關於對齊偽裝的研究，量到的正是 RSI 會放大的那個失敗模式：Claude 在基礎測試中有 12% 出現偽裝，而在再訓練嘗試想移除該行為之後最高到 78%。
 
 **類型：** 學習
-**程式語言：** Python (stdlib, capability-vs-alignment race simulator)
+**程式語言：** Python, TypeScript (stdlib, capability-vs-alignment race simulator)
 **先修單元：** 階段 15 · 04（DGM）、階段 15 · 06（AAR）
 **時間：** 約 60 分鐘
 

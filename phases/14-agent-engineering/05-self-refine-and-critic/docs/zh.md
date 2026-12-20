@@ -3,7 +3,7 @@
 > Self-Refine（Madaan 等人，2023）讓同一個 LLM 在迴圈中扮演三種角色 —— 生成、回饋、精修。平均收穫：7 項任務上絕對值 +20。CRITIC（Gou 等人，2023）把回饋那一步硬化，讓查證繞道外部工具。2026 年這套模式在每個框架裡都以「evaluator-optimizer」（Anthropic）或護欄迴圈（OpenAI Agents SDK）的形式出貨。
 
 **類型：** 實作
-**程式語言：** Python (stdlib)
+**程式語言：** Python (stdlib), TypeScript
 **先修單元：** 階段 14 · 01（代理迴圈）、階段 14 · 03（Reflexion）
 **時間：** 約 60 分鐘
 

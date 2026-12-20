@@ -3,7 +3,7 @@
 > 影片不是一疊照片。一段 5 秒的片段有因果順序、動作動詞與事件時序，而這些是影像模型表徵不出來的。Video-LLaMA（Zhang 等人，2023 年 6 月）出貨了第一個帶視聽接地的開放影片 LLM。VideoChat 與 Video-LLaVA 把這套模式擴大。到了 2025 年，Qwen2.5-VL 時間對齊的 M-RoPE 補上了與前沿專有模型之間的落差。每一套系統解決時間詞元的方式都不同 —— 逐片段的 Q-former、逐畫格的 concat-pool、逐詞元的時間對齊 M-RoPE。這一課會讀這些模式，做一個均勻對動態的畫格取樣器，並在時間接地任務上做評測。
 
 **類型：** 實作
-**程式語言：** Python (stdlib, frame sampler + temporal-grounding evaluator)
+**程式語言：** Python (stdlib, frame sampler + temporal-grounding evaluator), TypeScript
 **先修單元：** 階段 12 · 08（LLaVA-OneVision）
 **時間：** 約 180 分鐘
 

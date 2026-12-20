@@ -3,7 +3,7 @@
 > 聊天歷史是易失的。儲存庫是持久的。工作台把代理狀態存在有版本控管的檔案裡，好讓下一個工作階段、下一個代理與下一位審查者，都讀同一份真值來源。
 
 **類型：** 實作
-**程式語言：** Python (stdlib + `jsonschema` optional)
+**程式語言：** Python (stdlib + `jsonschema` optional), TypeScript
 **先修單元：** 階段 14 · 32（最小工作台）
 **時間：** 約 60 分鐘
 

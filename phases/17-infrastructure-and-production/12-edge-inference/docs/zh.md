@@ -3,7 +3,7 @@
 > 邊緣的核心限制是記憶體頻寬，不是運算。行動裝置的 DRAM 落在 50-90 GB/s；資料中心的 HBM3 超過 2-3 TB/s —— 30-50 倍的落差。解碼是記憶體受限的，所以這個落差是決定性的。2026 年的版圖分成四路。Apple M4/A18 的 Neural Engine 峰值 38 TOPS，配統一記憶體（不用 CPU↔NPU 複製）。Qualcomm 的 Snapdragon X Elite／8 Gen 4 Hexagon 打到 45 TOPS。WebGPU + WebLLM 在 M3 Max 上跑 Llama 3.1 8B（Q4）約 41 tok/s（大約是原生的 70-80%）；1.76 萬 GitHub 星數、相容 OpenAI 的 API、約 70-75% 的行動覆蓋率。NVIDIA Jetson Orin Nano Super（8GB）裝得下 Llama 3.2 3B／Phi-3；AGX Orin 透過 vLLM 跑 gpt-oss-20b 約 40 tok/s；Jetson T4000（JetPack 7.1）是 AGX Orin 的 2 倍。TensorRT Edge-LLM 支援 EAGLE-3、NVFP4、分塊預填 —— 在 CES 2026 上由 Bosch、ThunderSoft、MediaTek 展示。
 
 **類型：** 學習
-**程式語言：** Python (stdlib, toy bandwidth-bound decode simulator)
+**程式語言：** Python, TypeScript (stdlib, toy bandwidth-bound decode simulator)
 **先修單元：** 階段 17 · 04（服務引擎內部）、階段 17 · 09（生產級量化）
 **時間：** 約 60 分鐘
 

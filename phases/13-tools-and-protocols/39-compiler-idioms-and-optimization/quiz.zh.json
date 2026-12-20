@@ -1,0 +1,90 @@
+{
+  "lesson": "39-compiler-idioms-and-optimization",
+  "title": "Compiler Idioms: What Optimization Does to Your Code and How to Read It Back",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "一個以 -O2 編譯的函式含有 imulq $0x24924925, %rax, %rax; shrq $0x20, %rax; subl %eax, %edi; shrl %edi; addl %edi, %eax; shrl $0x2, %eax。它計算的是什麼？",
+      "options": [
+        "x % 7",
+        "x * 613566757，接著做一次總和檢查碼",
+        "x / 613566757",
+        "對無號 x 計算 x / 7，使用一段修正序列"
+      ],
+      "correct": 3,
+      "explanation": "ceil(2^35 / 7) = 0x124924925 放不進 32 位元。編譯器乘上低 32 位元，再透過相減、位移、相加、位移這段序列把被除數加回來，這是 Granlund-Montgomery 方法的加法形式。"
+    },
+    {
+      "stage": "check",
+      "question": "辨識器在一個有號除法裡讀到魔術數字 0x66666667 與總位移量 34。它如何證明除數是 10 而不是 5？",
+      "options": [
+        "它無法證明：0x66666667 有歧義",
+        "它接受 10，因為 magic_numbers(10, signed) 回傳 0x66666667 配位移 34，而 5 需要位移 33",
+        "它用一個樣本輸入執行該函式，挑出與輸出相符的除數",
+        "它在一張已知魔術數字的固定表格裡查這個常數，不檢查位移量"
+      ],
+      "correct": 1,
+      "explanation": "除數由乘數與總位移量共同決定。divisor_from_magic 會為每個候選值重新計算最小的有效位移量，並接受常數相符的那一個。"
+    },
+    {
+      "stage": "check",
+      "question": "-O2 下的 table_switch 是 cmpl $6, %edi; ja; 帶 R_X86_64_PC32 .rodata+0x24 的 leaq (%rip), %rcx; movl (%rcx,%rax,4), %eax; retq。case 值在哪裡？有幾個？",
+      "options": [
+        "位於 .rodata+0x28 的七個 32 位元字組：也就是加數加 4，直接從目的檔讀出",
+        "在比較鏈的立即值運算元裡，每條 cmpl 指令一個值",
+        "在 .rela.rodata 的重定位項目裡，其加數存放著七個 case 值",
+        "在跳躍之後的五個程式碼區塊裡，表格列出的每個 case 值各一個"
+      ],
+      "correct": 0,
+      "explanation": "這是 LLVM 的查找表降低方式。表格存放的是值。它的位元組在目的檔裡已是最終值，所以表格不需要重定位。邊界檢查給出 6 + 1 個項目。"
+    },
+    {
+      "stage": "check",
+      "question": "在 -O0 下，測試資料 div10u 編譯成 divl %ecx，而同一個目的檔裡的 digest 卻用 imulq $0x66666667 除以 10。哪一項觀察能解釋這個差異？",
+      "options": [
+        "divl 在 -O0 下比較快",
+        "兩個函式由不同版本的編譯器編譯，其中一個早於 FastISel",
+        "FastISel 產生硬體除法，而 digest 的 switch 區塊交給了 SelectionDAG，由它產生乘法",
+        "digest 使用無號算術，而在 x86-64 上，無號除法在 -O0 下會編譯成魔術數字乘法"
+      ],
+      "correct": 2,
+      "explanation": "測試資料 idioms-x86_64-nofastisel-O0 顯示，一旦停用快速選擇器，每個除法都是乘法。這個慣用模式來自指令選擇器，不需要任何最佳化 pass。"
+    },
+    {
+      "stage": "post",
+      "question": "在 x86-64 上，digest 的 switch 在 -O1 是查找表，在 -O2 是跳躍表。對 -O1 的表格，辨識器回報了什麼原始碼裡沒有字面寫出的東西？",
+      "options": [
+        "五個程式碼位址，switch 包含的每個 case 各一個",
+        "項目 1、2、4、8、8，與原始碼 switch 的寫法完全相同，沒有倍數",
+        "預設值 -1",
+        "項目 16、32、64、128、128：後面的乘以 16 被折疊進了表格"
+      ],
+      "correct": 3,
+      "explanation": "編譯器把 band * 16 搬進了表格的值。辨識器把表格與原始碼的 case 值比較（允許差一個常數倍數），並回報 foldedFactor 16。"
+    },
+    {
+      "stage": "post",
+      "question": "-O2 下的 sum_n 含有 andl $0x7ffffff8、cmpl $7 配 ja、兩個 paddd 累加器、addq $0x20，以及第二個帶 addl (%rdi,%rdx,4) 的迴圈。正確的解讀是什麼？",
+      "options": [
+        "原始碼裡兩個不相關的迴圈，第一個以 8 個 int 為一塊加總，第二個計算剩下的部分",
+        "一個每次迭代清除 32 個位元組的 memset，再一次一個 int 地清除尾端",
+        "一個原始碼迴圈：每次迭代處理 8 個 int 的向量化本體，使用兩個 4 lane 的累加器，外加一個純量餘數迴圈",
+        "一個把本體複製 32 份的展開迴圈，再用一張跳躍表挑選進入點"
+      ],
+      "correct": 2,
+      "explanation": "遮罩把迭代次數向下捨入到 8 的倍數，守衛在元素少於 8 個時跳過向量本體，兩個累加器就是交錯因子，餘數迴圈則收尾最後 0 到 7 個元素。"
+    },
+    {
+      "stage": "post",
+      "question": "angr 10.0.3 把 div10u 印成 a0 / 10，把 div10s 印成 v1 = a0 * 1717986919; return ((long long)(v1) >> 0x22) + (v1 >> 63);。Ghidra 12.1.4 把 grade 印成 param_1 / 10 - 6。這告訴你反編譯器輸出的什麼特性？",
+      "options": [
+        "angr 對 div10s 是錯的，因為正確的反編譯器會把這個慣用模式折疊成單純的除法",
+        "慣用模式的折疊是逐條規則的選擇，所以同一個結構可能在一個工具裡被折疊，在另一個工具裡維持原始樣貌",
+        "有號除法無法被折疊，因為位移與符號位元的相加沒有對應的原始碼",
+        "Ghidra 是靠樣式猜出除數的，沒有檢查位元組中的乘數與位移量"
+      ],
+      "correct": 1,
+      "explanation": "Ghidra 的 RuleDivOpt 把乘法與位移形式轉成 INT_SDIV。angr 折疊了無號形式，有號形式則保留為算術。兩種輸出都正確；只是只有一種好讀，而魔術數字推導能證明它們代表哪一個原始碼運算式。"
+    }
+  ]
+}

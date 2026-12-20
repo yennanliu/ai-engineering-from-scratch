@@ -3,7 +3,7 @@
 > 2026 年的推論市場已經不再只是租 GPU 時數。它分岔成自訂晶片（Groq、Cerebras、SambaNova）、GPU 平台（Baseten、Together、Fireworks、Modal），以及以 API 為先的市集（Replicate、DeepInfra）。Fireworks 自 2026 年 5 月 1 日起把每張 GPU 的價格調漲每小時 1 美元，而 40 億美元估值加上每天 10 兆以上詞元，告訴你這套靠量驅動的模式行得通。Baseten 在 2026 年 1 月完成 3 億美元 E 輪、估值 50 億美元。競爭定位的規則很簡單：Fireworks 最佳化延遲、Together 最佳化目錄廣度、Baseten 最佳化企業級的細緻度、Modal 最佳化 Python 原生的開發體驗、Replicate 最佳化多模態覆蓋、Anyscale 最佳化分散式 Python。這一課給你一張可以直接交給創辦人的矩陣。
 
 **類型：** 學習
-**程式語言：** Python (stdlib, toy per-call economics comparator)
+**程式語言：** Python, TypeScript (stdlib, toy per-call economics comparator)
 **先修單元：** 階段 17 · 01（託管 LLM 平台）、階段 17 · 04（服務引擎內部）
 **時間：** 約 60 分鐘
 

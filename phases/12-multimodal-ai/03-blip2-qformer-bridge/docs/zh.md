@@ -3,7 +3,7 @@
 > CLIP 能對齊影像與文字，卻沒辦法生成字幕、回答問題，或撐起一段對話。BLIP-2（Salesforce，2023）用一座小小的可訓練橋樑解決了這件事：32 個可學習的 query 向量，透過交叉注意力去關注一個凍結 ViT 的特徵，然後直接插進一個凍結 LLM 的輸入串流。1.88 億參數的橋樑，把 ViT-g/14 接到了凍結的 LLM 上，最大到 11B 的 Flan-T5-XXL。一路到 2026 年，每一個以 adapter 為基礎的 VLM —— MiniGPT-4、InstructBLIP、LLaVA 的表親們 —— 都是它的後裔。這一課會讀 Q-Former 的架構、解釋它的兩階段訓練，並做一個玩具版，把視覺詞元餵進一個凍結的文字解碼器。
 
 **類型：** 實作
-**程式語言：** Python (stdlib, cross-attention + learnable-query demo)
+**程式語言：** Python, TypeScript (stdlib, cross-attention + learnable-query demo)
 **先修單元：** 階段 12 · 02（CLIP）、階段 7（Transformers）
 **時間：** 約 180 分鐘
 

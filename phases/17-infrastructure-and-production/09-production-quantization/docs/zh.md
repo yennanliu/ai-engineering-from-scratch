@@ -3,7 +3,7 @@
 > 量化格式不是一個放諸四海的選擇 —— 它是硬體、服務引擎與工作負載的函數。GGUF 的 Q4_K_M 或 Q5_K_M 統治 CPU 與邊緣，透過 llama.cpp 與 Ollama 交付。當你需要在同一個基礎模型上做多 LoRA 時，GPTQ 在 vLLM 裡勝出。配上 Marlin-AWQ 核心的 AWQ，在 7B 等級模型上交出約 741 tok/s，且在 INT4 中 Pass@1 最好 —— 那是 2026 年資料中心生產的預設。FP8 在 Hopper、Ada 與 Blackwell 上仍是中間地帶 —— 幾乎無損且廣泛支援。NVFP4 與 MXFP4（Blackwell 的微縮放）很激進，需要逐區塊驗證。有兩個陷阱會咬到團隊：校準資料集必須與部署領域相符，以及 KV 快取與權重量化是分開的 —— 那句「我的模型現在只有 4 GB 了」的 AWQ 教訓，忘了生產批次大小下那 10-30 GB 的 KV 快取。
 
 **類型：** 學習
-**程式語言：** Python (stdlib, toy memory and throughput comparison across formats)
+**程式語言：** Python, TypeScript (stdlib, toy memory and throughput comparison across formats)
 **先修單元：** 階段 10 · 13（量化基礎）、階段 17 · 04（服務引擎內部）
 **時間：** 約 75 分鐘
 

@@ -3,7 +3,7 @@
 > 傳統 RAG 把 PDF 解析成文字、切成區塊、把區塊嵌入、存成向量。每一步都在流失訊號：OCR 丟掉圖表資料，切塊打斷表格列，文字嵌入無視圖片。ColPali（Faysse 等人，2024 年 7 月）問了一個更簡單的問題：為什麼要抽取文字？直接用 PaliGemma 把頁面影像嵌入，用 ColBERT 式的後期互動做檢索，把文件所承載的版面、圖片、字型與格式訊號通通留下來。公開的基準數據：在視覺豐富的文件上，端到端準確率比文字 RAG 高 20% 到 40%。ColQwen2、ColSmol 與 VisRAG 延伸了這套模式。這一課會讀視覺原生 RAG 的主張，並做一個迷你的類 ColPali 索引器。
 
 **類型：** 實作
-**程式語言：** Python (stdlib, multi-vector indexer + MaxSim scorer)
+**程式語言：** Python (stdlib, multi-vector indexer + MaxSim scorer), TypeScript
 **先修單元：** 階段 11（LLM 工程 —— RAG 基礎）、階段 12 · 05（LLaVA）
 **時間：** 約 180 分鐘
 

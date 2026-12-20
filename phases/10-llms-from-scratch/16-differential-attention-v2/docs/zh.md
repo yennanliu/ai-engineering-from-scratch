@@ -3,7 +3,7 @@
 > softmax 注意力會把一小撮機率散到每一個不匹配的詞元上。在 10 萬個詞元的尺度下，這些雜訊會累積起來把訊號淹掉。Differential Transformer（Ye 等人，ICLR 2025）的解法是把注意力算成兩個 softmax 的差，把共用的雜訊底噪減掉。DIFF V2（Microsoft，2026 年 1 月）則是給生產堆疊用的重寫版：解碼延遲追平基準 Transformer、不需要自訂 kernel、與 FlashAttention 相容。這一課從 V1 一路走到 V2，並附上一個你能用 stdlib Python 跑起來的差分運算玩具實作。
 
 **類型：** 實作
-**程式語言：** Python (stdlib)
+**程式語言：** Python (stdlib), Rust
 **先修單元：** 階段 7 · 02（自注意力）、階段 7 · 15（注意力變體）、階段 10 · 14（架構逐段走讀）
 **時間：** 約 60 分鐘
 

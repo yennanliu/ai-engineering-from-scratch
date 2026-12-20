@@ -3,7 +3,7 @@
 > 對有快取的 LLM 推論而言，輪詢式負載平衡是主動有害的。一個沒落在「持有它前綴」那個節點上的請求，要付出完整的預填成本 —— 在長提示詞上 P50 大約 800 毫秒，而命中快取只要約 80 毫秒。2026 年的生產模式是一個知快取的路由器（用 Rust 寫的 vLLM Router、llm-d 的 router），它消費 KV 快取事件，並依前綴雜湊比對來路由。近期研究（GORGO）把跨區域網路延遲當成路由目標函數中的一個明確項。商用的「跨區域推論」產品（Bedrock 的 cross-region inference、GKE 的多叢集閘道）把推論當成不透明的東西 —— 它們處理的是可用性，不是 TTFT。JPMorgan 與 Mayo Clinic 在 2024 年 11 月做過 us-east-1 的故障轉移，約 22 分鐘完成。災難復原的現實是：32% 的 LLM 災難復原失敗，是因為團隊備份了權重，卻忘了分詞器檔案或量化設定。
 
 **類型：** 學習
-**程式語言：** Python (stdlib, toy prefix-cache-aware router simulator)
+**程式語言：** Python, TypeScript (stdlib, toy prefix-cache-aware router simulator)
 **先修單元：** 階段 17 · 04（vLLM 服務）、階段 17 · 06（SGLang RadixAttention）
 **時間：** 約 60 分鐘
 

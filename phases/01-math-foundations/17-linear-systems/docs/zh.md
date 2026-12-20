@@ -3,7 +3,7 @@
 > 解 $Ax = b$ 是數學裡最古老的問題，而它今天還在跑你的神經網路。
 
 **類型：** 實作
-**程式語言：** Python
+**程式語言：** Python, TypeScript
 **先修單元：** 階段 1 · 單元 01（線性代數直覺）、02（向量與矩陣）、03（矩陣轉換）
 **時間：** 約 120 分鐘
 
@@ -546,6 +546,7 @@ print(f"Ridge weights (sklearn): {ridge_sk.coef_}")
 
 這一課產出：
 - `code/linear_systems.py` —— 從零實作的高斯消去法、LU 分解、Cholesky 分解、最小平方與 ridge 迴歸
+- `code/linear_systems.ts` —— 同一份檔案的 TypeScript 移植版。由於 TypeScript 沒有 NumPy，它改為與從零寫的小型參考解算器互相比對
 - 一個可執行的示範，說明正規方程與 sklearn 的 LinearRegression 會得到相同的權重
 
 ## 練習
