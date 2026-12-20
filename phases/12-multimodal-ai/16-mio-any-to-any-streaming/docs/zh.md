@@ -3,7 +3,7 @@
 > GPT-4o 出貨了一項多數開放模型複製不來的產品：一個能聽見語音、看見影片，並即時說話回應的代理程式。到 2024 年底，開放生態系給出的答案是 MIO（Wang 等人，2024 年 9 月）。MIO 把文字、影像、語音與音樂都分詞，在交錯的序列上訓練單一個因果 Transformer，並能從任一模態生成到任一模態。AnyGPT（Zhan 等人，2024 年 2 月）是那個概念驗證；MIO 是規模擴大版；Unified-IO 2（Allen AI，2023 年 12 月）則是帶視覺 + 動作接地的表親。這一課會讀任意對任意這套模式 —— 四個分詞器、一個 Transformer，以及對串流友善的解碼。
 
 **類型：** 學習
-**程式語言：** Python (stdlib, four-modality token allocator + streaming decode loop)
+**程式語言：** Python, TypeScript (stdlib, four-modality token allocator + streaming decode loop)
 **先修單元：** 階段 12 · 11（Chameleon）、階段 6（語音與音訊）
 **時間：** 約 120 分鐘
 
