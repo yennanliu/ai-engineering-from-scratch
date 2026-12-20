@@ -3,7 +3,7 @@
 > 一個代理呼叫了五個工具、三台 MCP 伺服器與兩個子代理。你需要一條橫跨這一切的追蹤。OpenTelemetry 的 GenAI 語意慣例（v1.37 起屬性已穩定）是 2026 年的標準，Datadog、Langfuse、Arize Phoenix、OpenLLMetry 與 AgentOps 都原生支援。這一課會替那些必要屬性命名、走過 span 階層（代理 → LLM → 工具），並出貨一個你可以接到任何 OTel 匯出器上的 stdlib span 產生器。
 
 **類型：** 實作
-**程式語言：** Python (stdlib, OTel span emitter)
+**程式語言：** Python (stdlib, OTel span emitter), TypeScript
 **先修單元：** 階段 13 · 07（MCP 伺服器）、階段 13 · 08（MCP 客戶端）
 **時間：** 約 75 分鐘
 
