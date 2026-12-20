@@ -204,7 +204,7 @@ def pre_tokenize(text):
     return [match.group() for match in GPT2_PATTERN.finditer(text)]
 ```
 
-`regex` 模組支援 Unicode 屬性跳脫（`\p{L}` 表示字母，`\p{N}` 表示數字）。標準函式庫的 `re` 模組不支援，所以我們退回到 ASCII 字元類別。要做生產級的多語分詞器，請安裝 `regex`。
+`regex` 模組支援 Unicode 屬性跳脫（`\p{L}` 表示字母，`\p{N}` 表示數字）。標準函式庫的 `re` 模組不支援，所以退路改用 `\w` 拼出同樣的字元類別：`[^\W\d_]` 比對任何 Unicode 字母，`\d` 比對任何 Unicode 數字。要做生產級的多語分詞器，請安裝 `regex`。
 
 試試看：
 
