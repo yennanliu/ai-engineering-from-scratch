@@ -3,7 +3,7 @@
 > 語音代理在 2026 年是一等的生產類別。Pipecat 給你一條 Python 的框架式管線（VAD → STT → LLM → TTS → 傳輸）。LiveKit Agents 則透過 WebRTC 把 AI 模型橋接到使用者身上。高階堆疊的生產延遲目標落在端到端 450–600 毫秒。
 
 **類型：** 學習
-**程式語言：** Python (stdlib)
+**程式語言：** Python (stdlib), TypeScript
 **先修單元：** 階段 14 · 01（代理迴圈）、階段 14 · 12（工作流模式）
 **時間：** 約 60 分鐘
 
