@@ -3,7 +3,7 @@
 > 你在第 04 課從零打造了一個 GPT-2 Small。2026 年的前沿開放模型就是同一個家族，只多了五、六項具體改動。用 RMSNorm 取代 LayerNorm。用 SwiGLU 取代 GELU。用 RoPE 取代學習式位置編碼。用 GQA 或 MLA 取代完整的 MHA。到了大規模就上專家混合。你已經會的數學涵蓋了其中 95%。本課把 Llama 3、DeepSeek-V3、Mixtral、Qwen 與 Gemma 並排來讀，指名每個架構分岔的確切那一行。
 
 **類型：** 學習
-**程式語言：** Python (stdlib)
+**程式語言：** Python (stdlib), Rust
 **先修單元：** 階段 10 · 第 04、05、12 課（預訓練、擴展、推論）
 **時間：** 約 45 分鐘
 
