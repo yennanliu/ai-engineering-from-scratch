@@ -3,7 +3,7 @@
 > 傳統 A/B 測試不是為非決定性的 LLM 打造的。那個關鍵區別是：評測回答「這模型做得了這件事嗎？」；A/B 測試回答「使用者在乎嗎？」兩者都必要；靠感覺出貨的時代結束了。2026 年該測什麼：提示詞工程（措辭）、模型選擇（GPT-4 對 GPT-3.5 對開源；準確率對成本對延遲）、生成參數（temperature、top-p）。真實案例：某個聊天機器人的獎勵模型變體帶來 +70% 的對話長度與 +30% 的留存；Nextdoor 的 AI 主旨行實驗在調整獎勵函式後帶來 +1% 點擊率；可汗學院的 Khanmigo 在「延遲對數學正確率」這條軸上反覆迭代。平台分佈：**Statsig**（2025 年 9 月被 OpenAI 以 11 億美元收購）—— 序貫測試、CUPED、一站式。**GrowthBook** —— 開源、倉儲原生、貝氏 + 頻率論 + 序貫三種引擎、CUPED、SRM 檢查、Benjamini-Hochberg + Bonferroni 校正。你依「偏不偏好倉儲 SQL」以及「被 OpenAI 收購對你的組織要不要緊」來挑。
 
 **類型：** 學習
-**程式語言：** Python (stdlib, toy sequential test simulator)
+**程式語言：** Python, TypeScript (stdlib, toy sequential test simulator)
 **先修單元：** 階段 17 · 13（可觀測性）、階段 17 · 20（漸進式部署）
 **時間：** 約 60 分鐘
 
