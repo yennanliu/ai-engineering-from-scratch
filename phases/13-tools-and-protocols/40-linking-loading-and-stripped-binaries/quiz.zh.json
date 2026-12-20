@@ -1,0 +1,90 @@
+{
+  "lesson": "40-linking-loading-and-stripped-binaries",
+  "title": "Linking, Loading, and Stripped Binaries: PLT, GOT, Imports, Fixups, and Function Identification",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "一個可重定位目的檔在每次呼叫上都帶著 R_X86_64_PLT32，包括呼叫同一次連結中另一個目的檔所定義的函式。這筆紀錄對最終的可執行檔說明了什麼？",
+      "options": [
+        "每次呼叫都會經過一個 PLT 項目，即使呼叫的是同一次連結中其他地方定義的函式",
+        "這個目的檔是用 -fno-plt 建置的，所以每次呼叫都已經是到目標的直接距離",
+        "這個函式位於共享函式庫中，所以最終連結必須讓呼叫經過一個 PLT 項目",
+        "只說明這個欄位是一個呼叫位移；如果符號在輸入中有定義，連結器會把它變成直接呼叫"
+      ],
+      "correct": 3,
+      "explanation": "自 binutils 2.31 與 LLVM 7 起，編譯器對所有呼叫都產生 PLT32。決定權在連結編輯器，這就是為什麼這一課的規劃會在同一個目的檔裡找到四次直接呼叫與兩個 PLT 符號。"
+    },
+    {
+      "stage": "check",
+      "question": "在 tiny-dyn-x86_64 中，puts 的 .got.plt 槽位在檔案裡存放 0x206，而 puts@plt 從 0x200 開始，內容是 jmpq *slot(%rip)。第一次呼叫時會發生什麼？",
+      "options": [
+        "程式會當掉，因為 0x206 不是 libc 內的位址，所以第一次呼叫時跳躍就會出錯",
+        "呼叫由連結編輯器解析",
+        "它落在 0x206 的 pushq $0 上，經由 PLT0 進入動態連結器，再由解析器把 puts 寫進槽位",
+        "槽位裡已經存放著 puts 的位址"
+      ],
+      "correct": 2,
+      "explanation": "psABI 5.2 說，槽位一開始存放的是緊接著的 pushq 的位址。第一次呼叫走經過 PLT0 與解析器的長路徑，之後的每次呼叫只需一次間接跳躍。"
+    },
+    {
+      "stage": "check",
+      "question": "ledger_main 中位於 0x100004038 的字組，在檔案裡的內容是 0x8010000000000007。它是什麼？",
+      "options": [
+        "dyld 在把節區段映射進記憶體之前，為該頁面驗證的程式碼簽章雜湊",
+        "一個指向核心記憶體的指標，dyld 用它呼叫核心的系統呼叫表",
+        "一個鏈式修補：第 63 位元表示綁定，序數 7 指名 _puts，dyld 在載入時寫入它的位址",
+        "_puts 的樁的位址，dyld 不改動它，並以延遲方式透過它呼叫"
+      ],
+      "correct": 2,
+      "explanation": "dyld_chained_ptr_64_bind 包含 ordinal:24、addend:8、next:12 與 bind:1。匯入表的第 7 個項目是函式庫序數為 2 的 _puts，也就是 /usr/lib/libSystem.B.dylib。"
+    },
+    {
+      "stage": "check",
+      "question": "在 tiny-x86_64.exe 中，位於 RVA 0x2040 的 IAT 存放 0x2058 與 0x2060，它們是 .rdata 內的 RVA。為什麼這些不是 puts 與 exit 的位址？",
+      "options": [
+        "這些函式是由這個映像本身匯出的",
+        "puts 與 exit 是依序數呼叫的",
+        "載入之前，IAT 與存放 hint/name RVA 的查找表內容相同；載入器會把它覆寫成位址",
+        "映像已損壞，所以載入器會拒絕它，IAT 的值完全無法解讀"
+      ],
+      "correct": 2,
+      "explanation": "PE Format 頁面說，在綁定之前 IAT 與查找表相同，之後會被覆寫成 32 位元或 64 位元的位址。每個項目的第 63 位元為零，代表透過 hint/name 項目依名稱匯入。"
+    },
+    {
+      "stage": "check",
+      "question": "不加選項執行 strip 之後，nm 對 libledger.stripped.dylib 印不出任何符號。一份新的 main.c 仍然能連結它，程式也能執行。為什麼？",
+      "options": [
+        "這個 dylib 有簽章，而程式碼簽章為連結編輯器另外存了一份符號名稱",
+        "strip 只是對 nm 隱藏符號，並把完整的符號表留在 LC_SYMTAB 裡給連結編輯器用",
+        "編譯新的 main.c 時，這些函式被內嵌進了 main，所以不需要任何符號",
+        "連結編輯器與 dyld 讀取的是匯出字典樹，而 strip 會保留它；綁定不使用 LC_SYMTAB"
+      ],
+      "correct": 3,
+      "explanation": "這一課顯示 LC_SYMTAB 有 0 筆紀錄，而 dyld_info -exports 仍然在原本的偏移列出四個函式。只有全域符號服務於動態連結，而字典樹攜帶著它們。"
+    },
+    {
+      "stage": "post",
+      "question": "在 static-arm64-O2.stripped 上，掃描 stp x29, x30, [sp, #-0x10]! 在 5 個函式中找到 0 個，掃描 sub sp, sp, #imm 找到 5 個中的 1 個。LC_FUNCTION_STARTS 找到 5 個中的 5 個。是什麼造成這個差異？",
+      "options": [
+        "漏掉的四個函式不是真正的函式，所以起點表把對齊填充也當成了項目",
+        "LC_FUNCTION_STARTS 是由 nm 重建的",
+        "掃描只看得到被產生出來的序言，而四個葉函式沒有堆疊框；起點表則涵蓋每一個函式",
+        "掃描跑錯了區段，五個函式中只有一個真正位於 __text"
+      ],
+      "correct": 2,
+      "explanation": "在 -O0，sub sp 掃描找到全部五個，因為每個函式都有堆疊框。在 -O2，percent_change、grade、total 與 grade_label 都是葉函式，所以只有起點表與 bl 目標能找到它們。"
+    },
+    {
+      "stage": "post",
+      "question": "在 -O2 下，grade 與 grade_label 的 FLIRT 形狀簽章有相同的 32 位元組樣式，以及涵蓋四個位元組的相同 CRC16。比對器如何正確地為這兩個函式命名？",
+      "options": [
+        "它挑檔案中的第一個簽章，並用那一個名稱為兩個函式命名",
+        "它做不到，兩者都維持未命名，因為相同的 CRC 無法區分",
+        "它比較兩者不同之處的尾端位元組：第 44 個位元組在 grade 中是 0x20，在 grade_label 中是 0x28",
+        "它使用去除符號的二進位檔的符號表，讀出原本的函式名稱"
+      ],
+      "correct": 2,
+      "explanation": "Hex-Rays 記載的順序相同：樣式、CRC16，接著是尾端位元組與被參照的名稱。grade_label 內嵌了 grade，所以前 36 個位元組是共用的，只有尾端能區分它們。"
+    }
+  ]
+}
