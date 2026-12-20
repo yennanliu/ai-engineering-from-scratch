@@ -25,6 +25,8 @@ on:
       - "scripts/test_pages_aliases.mjs"
       - "scripts/pages_i18n.mjs"
       - "scripts/test_pages_i18n.mjs"
+      - "scripts/pages_base.mjs"
+      - "scripts/test_pages_base.mjs"
       - ".github/workflows/pages.yml"
   pull_request:
     branches: [main]
@@ -35,6 +37,8 @@ on:
       - "scripts/test_pages_aliases.mjs"
       - "scripts/pages_i18n.mjs"
       - "scripts/test_pages_i18n.mjs"
+      - "scripts/pages_base.mjs"
+      - "scripts/test_pages_base.mjs"
       - "site/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
@@ -73,6 +77,8 @@ jobs:
         run: node --test scripts/test_pages_aliases.mjs
       - name: zh-Hant layer injection
         run: node --test scripts/test_pages_i18n.mjs
+      - name: base-path rewrite
+        run: node --test scripts/test_pages_base.mjs
 
   # Runs on pull requests too, so a change that breaks the site build fails
   # its PR instead of the first deploy after merge.
@@ -144,6 +150,14 @@ jobs:
       # site/i18n-pages/) after the build, so upstream's templates stay untouched.
       - name: load the zh-Hant layer on every page
         run: node scripts/pages_i18n.mjs
+
+      # Fork-only. Upstream links root-relative (href="/favicon.svg", "/learn/…"),
+      # which escapes this site's /<repo>/ base path. Runs last, so it also
+      # covers the tags pages_i18n.mjs just added.
+      - name: keep links inside the Pages base path
+        env:
+          PAGES_BASE: /${{ github.event.repository.name }}/
+        run: node scripts/pages_base.mjs
 
       - name: no alias replaced a real page
         run: |

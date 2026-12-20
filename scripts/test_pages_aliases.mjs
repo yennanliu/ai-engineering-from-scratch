@@ -251,23 +251,6 @@ test('every lesson gets a /learn/<phase>/<lesson> stub that keeps the visitor qu
   assert.match(html, /location\.search \? "&" \+ location\.search\.slice\(1\) : ""/);
 });
 
-test('progress.js lesson links stop escaping the /<repo>/ base path', () => {
-  const root = fixtureRoot({ rewrites: [] });
-  const out = freshDir('aifs-alias-progress-');
-  writeFileSync(join(out, 'progress.js'), "function f(m) {\n    return '/learn/' + m;\n}\n");
-  runGenerator(out, root);
-  const js = readFileSync(join(out, 'progress.js'), 'utf8');
-  assert.ok(!js.includes("'/learn/' +"), js);
-  assert.match(js, /new URL\('\.', document\.querySelector\('script\[src\*="progress\.js"\]'\)\.src\)\.pathname/);
-  runGenerator(out, root);
-  assert.equal(readFileSync(join(out, 'progress.js'), 'utf8'), js, 'a second run changed progress.js again');
-});
-
-test('the real progress.js still has the line the Pages build rewrites', () => {
-  assert.ok(readFileSync(join(SITE, 'progress.js'), 'utf8').includes("return '/learn/' +"),
-    'upstream changed how progress.js builds lesson links; update pages_aliases.mjs');
-});
-
 test('--check fails on a stub whose target is missing and passes once it exists', () => {
   const root = fixtureRoot({ rewrites: [{ source: '/catalog', destination: '/catalog.html' }] });
   const out = freshDir('aifs-alias-check-');
@@ -276,4 +259,19 @@ test('--check fails on a stub whose target is missing and passes once it exists'
   assert.throws(() => execFileSync('node', [script, '--check', out], { stdio: 'pipe' }));
   writeFileSync(join(out, 'catalog.html'), '<h1>Catalog</h1>');
   assert.match(execFileSync('node', [script, '--check', out], { encoding: 'utf8' }), /all 1 alias stubs resolve/);
+});
+
+test('a literal path in vercel.json routes gets a stub, regex routes do not', () => {
+  const root = fixtureRoot({
+    routes: [
+      { src: '/blogs(?:\\.html)?/', status: 308, headers: { Location: '/blogs' } },
+      { src: '/blogs', methods: ['GET', 'HEAD'], dest: '/api/blogs' },
+      { src: '/(blog|guides)/([a-z0-9][a-z0-9-]*)/?', dest: '/api/writing?path=/$1/$2/' },
+    ],
+    rewrites: [],
+  });
+  const out = freshDir('aifs-alias-routes-');
+  runGenerator(out, root);
+  assert.equal(stubTarget(readFileSync(join(out, 'blogs', 'index.html'), 'utf8')), '../blogs.html');
+  assert.ok(!execFileSync('find', [out, '-name', '*(*'], { encoding: 'utf8' }).trim());
 });

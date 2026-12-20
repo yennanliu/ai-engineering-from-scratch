@@ -51,6 +51,7 @@ delete them to tidy an upstream diff):
 |---|---|
 | `.github/workflows/pages.yml` | the entire GitHub Pages deployment |
 | `scripts/pages_aliases.mjs` | `/catalog`, `/glossary`, `/path`, `/roadmap`, `/about` clean URLs |
+| `scripts/pages_base.mjs` (+ test) | every root-relative link on Pages: favicons, `/learn/…`, `/phase/…`, header menu links (they would escape the `/<repo>/` base path and 404) |
 | `scripts/pages_i18n.mjs` (+ test), `site/i18n-pages/` | the zh-Hant dictionary and language toggle on every page `pages.yml` builds, and per-page string tables (e.g. `learning-paths`) |
 | `.gitignore` alias-stub block | leaves generated redirect stubs untracked-but-dirty |
 | `CLAUDE.md` | this file |
@@ -74,9 +75,11 @@ Upstream files that carry a fork edit. Expect them in sync conflicts and keep th
 `.github/workflows/pages.yml` (fork-only) mirrors `vercel.json`'s `buildCommand` minus its two
 Vercel-only steps (`fetch-translation-coverage`, inside `site/prebuild.js`, and `clean-urls`). When a
 sync changes that `buildCommand`, update `pages.yml` to match. Upstream links lessons as
-`/learn/<phase>/<lesson>`; `scripts/pages_aliases.mjs` writes one stub per lesson for that and
-rewrites the built `progress.js` so those links keep the `/<repo>/` base path. A test fails if
-upstream changes the `progress.js` line it rewrites.
+`/learn/<phase>/<lesson>`; `scripts/pages_aliases.mjs` writes one stub per lesson for that.
+Upstream also links root-relative everywhere, so `scripts/pages_base.mjs` runs last in the Pages
+build: it prefixes the base path in every built HTML file, patches the link builders listed in its
+`JS_PATCHES` (`progress.js`, `projects.js`), loads `pages-base.js` to fix links rendered at runtime,
+and drops Vercel Analytics. A test fails if upstream changes a line `JS_PATCHES` rewrites.
 
 Before merging any branch into `main`, check that it deletes nothing:
 `git diff --diff-filter=D --name-only main..<branch>` must come back empty (once `main` no
