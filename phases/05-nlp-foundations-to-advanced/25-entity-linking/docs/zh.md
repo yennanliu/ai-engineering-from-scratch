@@ -3,7 +3,7 @@
 > NER 找到了 "Paris"。實體連結要決定的是：Paris, France？Paris Hilton？Paris, Texas？還是 Paris（那位特洛伊王子）？沒有連結，你的知識圖譜就一直是模稜兩可的。
 
 **類型：** 實作
-**程式語言：** Python
+**程式語言：** Python, TypeScript
 **先修單元：** 階段 5 · 06（NER）、階段 5 · 24（指代消解）
 **時間：** 約 60 分鐘
 

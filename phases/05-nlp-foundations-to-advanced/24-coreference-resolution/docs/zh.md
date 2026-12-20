@@ -3,7 +3,7 @@
 > "She called him. He did not answer. The doctor was at lunch." 三個指稱、兩個人，而且沒有一個人被指名。指代消解負責搞清楚誰是誰。
 
 **類型：** 學習
-**程式語言：** Python
+**程式語言：** Python, TypeScript
 **先修單元：** 階段 5 · 06（NER）、階段 5 · 07（詞性標註與句法剖析）
 **時間：** 約 60 分鐘
 

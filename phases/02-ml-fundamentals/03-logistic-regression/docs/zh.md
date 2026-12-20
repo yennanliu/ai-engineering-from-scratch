@@ -3,7 +3,7 @@
 > 邏輯迴歸把一條直線折成 S 形曲線，用機率來回答是或不是的問題。
 
 **類型：** 實作
-**程式語言：** Python
+**程式語言：** Python, Julia, Rust
 **先修單元：** 階段 2 · 01-02（什麼是 ML、線性迴歸）
 **時間：** 約 90 分鐘
 
@@ -503,6 +503,7 @@ print(f"\nClassification Report:\n{classification_report(y_te, y_pred)}")
 
 這一課會產出：
 - `code/logistic_regression.py` —— 從零打造的邏輯迴歸，含各項指標
+- `code/main.rs` —— 同樣的程式碼的 Rust 版，只用標準函式庫。用 `rustc --edition 2021 code/main.rs && ./main` 執行
 
 ## 練習
 

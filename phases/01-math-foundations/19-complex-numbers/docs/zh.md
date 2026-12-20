@@ -3,7 +3,7 @@
 > -1 的平方根並不虛幻。它是旋轉、頻率，以及半個訊號處理領域的關鍵。
 
 **類型：** 學習
-**程式語言：** Python
+**程式語言：** Python, TypeScript
 **先修單元：** 階段 1 · 單元 01-04（線性代數、微積分）
 **時間：** 約 60 分鐘
 
@@ -427,7 +427,7 @@ freqs = np.fft.fftfreq(128, d=1/128)
 
 ## 產出交付
 
-執行 `code/complex_numbers.py` 產生 `outputs/skill-complex-arithmetic.md`。
+執行 `code/complex_numbers.py` 或 `npx tsx code/complex_numbers.ts` 產生 `outputs/skill-complex-arithmetic.md`。
 
 ## 練習
 

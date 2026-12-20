@@ -3,7 +3,7 @@
 > 每個訊號都是正弦波的總和。傅立葉轉換告訴你是哪些正弦波。
 
 **類型：** 實作
-**程式語言：** Python
+**程式語言：** Python, TypeScript
 **先修單元：** 階段 1 · 單元 01-04、19（複數）
 **時間：** 約 90 分鐘
 
@@ -426,7 +426,7 @@ spectrogram = np.abs(Zxx) ** 2
 
 ## 產出交付
 
-執行 `code/fourier.py` 來產生 `outputs/prompt-spectral-analyzer.md`。
+執行 `code/fourier.py` 來產生 `outputs/prompt-spectral-analyzer.md`。TypeScript 版本 `code/fourier.ts` 會寫出同一個檔案。
 
 ## 練習
 

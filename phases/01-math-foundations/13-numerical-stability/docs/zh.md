@@ -3,7 +3,7 @@
 > 浮點數是一層會漏的抽象。它會在訓練途中咬你一口，而你完全不會預先察覺。
 
 **類型：** 實作
-**程式語言：** Python
+**程式語言：** Python, TypeScript
 **先修單元：** 階段 1 · 單元 01-04
 **時間：** 約 120 分鐘
 
@@ -558,7 +558,7 @@ check_tensor("bad",  [1.0, float('nan'), 3.0])
 check_tensor("ugly", [1.0, float('inf'), 3.0])
 ```
 
-完整實作與所有邊界情況的示範，請看 `code/numerical.py`。
+完整實作與所有邊界情況的示範，請看 `code/numerical.py`。`code/numerical.ts` 是它的 TypeScript 移植版，函式與示範都相同。
 
 ## 產出交付
 
