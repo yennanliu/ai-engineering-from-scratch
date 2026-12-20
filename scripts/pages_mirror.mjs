@@ -12,9 +12,10 @@
  *      following its links;
  *   2. removes the sitemap*.xml files, which list upstream's URLs only;
  *   3. adds a one-line "About this edition" note at the end of every real
- *      page (S7): what this copy is, where the original lives, where to send
- *      translation fixes. Its sentences are keys in site/i18n.zh-Hant.js, so
- *      the note reads in zh-Hant when the page does.
+ *      page (S7): what this copy is, where the original lives, and a link that
+ *      opens a new translation issue on the fork (S3). Its sentences are
+ *      keys in site/i18n.zh-Hant.js, so the note reads in zh-Hant when the
+ *      page does.
  *
  * A page that already says noindex (404, playground…) keeps its own tag.
  * Canonical links are left pointing at upstream on purpose: with noindex they
@@ -37,6 +38,8 @@ const HEADER = /<script\b[^>]*\bsrc="[^"]*header\.js(?:\?[^"]*)?"/i;
 
 export const ORIGINAL = 'https://aiengineeringfromscratch.com/';
 export const FORK = 'https://github.com/yennanliu/ai-engineering-from-scratch';
+// Issues are on for the fork (2026-12-20), so fixes go straight to a new issue.
+export const FIXES = `${FORK}/issues/new?labels=translation&title=${encodeURIComponent('[zh-Hant] ')}`;
 // Each sentence is its own text node, so i18n.js can translate it by key.
 export const NOTE_STRINGS = {
   about: 'About this edition:',
@@ -48,7 +51,7 @@ export const NOTE_MARK = 'data-fork-edition';
 export const NOTE = `<aside ${NOTE_MARK} style="max-width:72rem;margin:2rem auto 1rem;padding:0 1.25rem;font-size:.8125rem;opacity:.75;line-height:1.6">`
   + `<strong>${NOTE_STRINGS.about}</strong> <span>${NOTE_STRINGS.body}</span> `
   + `<a href="${ORIGINAL}" rel="noopener">${NOTE_STRINGS.original}</a> · `
-  + `<a href="${FORK}" rel="noopener">${NOTE_STRINGS.fixes}</a></aside>`;
+  + `<a href="${FIXES}" rel="noopener">${NOTE_STRINGS.fixes}</a></aside>`;
 
 export function markPage(html) {
   let out = html;
