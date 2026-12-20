@@ -3,7 +3,7 @@
 > Gallegos、Rossi、Barrow、Tanjim、Kim、Dernoncourt、Yu、Zhang、Ahmed（Computational Linguistics 2024，arXiv:2309.00770）。這份 2024 年的基礎綜述區分了表徵傷害（刻板印象、抹除）與分配傷害（資源分配不均），並把評估指標分類成以嵌入為基礎、以機率為基礎，或以生成文字為基礎。2024-2025 年的實證：An 等人（PNAS Nexus，2025 年 3 月）在 GPT-3.5 Turbo、GPT-4o、Gemini 1.5 Flash、Claude 3.5 Sonnet、Llama 3-70B 上，針對 20 種入門職缺的自動化履歷評估，量測性別 x 種族的交織偏差。WinoIdentity（COLM 2025，arXiv:2508.07111）替交織身分引入以不確定性為基礎的公平性評估。Yu 與 Ananiadou 2025 在 MLP 層中辨識出性別神經元；Ahsan 與 Wallace 2025 用 SAE 揭露臨床上的種族偏差；Zhou 等人 2024（UniBias）操弄注意力頭來去偏。後設批評（arXiv:2508.11067）：十年的文獻不成比例地聚焦在二元性別偏差上。
 
 **類型：** 實作
-**程式語言：** Python (stdlib, toy embedding-based bias probe)
+**程式語言：** Python, TypeScript (stdlib, toy embedding-based bias probe)
 **先修單元：** 階段 05（詞嵌入）、階段 18 · 01（指令遵循）
 **時間：** 約 60 分鐘
 
