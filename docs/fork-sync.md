@@ -160,14 +160,16 @@ node --test scripts/test_pages_aliases.mjs
 ### 4. Verify locally before pushing
 
 ```bash
-python3 scripts/audit_lessons.py
-for t in site/test_*.js; do node --test "$t" 2>&1 | grep -q '^# fail 0' || echo "FAIL $t"; done
-for t in scripts/test_*.py; do python3 "$t" >/dev/null 2>&1 || echo "FAIL $t"; done
+scripts/check-local.sh                 # or name sections: audit site scripts gates
 ```
 
-Three Python tests also fail on unmodified upstream and can be ignored locally:
-`test_agent_readiness` (needs a build), `test_book_rendering` (needs pandoc), and `test_link_check`
-(run it as `python3 -m unittest scripts.test_link_check`).
+It runs the lesson audit, every `site/test_*.js`, every `scripts/test_*`, and the zh-Hant gates from
+`fork-tooling.yml`, and keeps going past failures. Its summary lists what failed and where the logs
+are. Tests that need a toolchain the machine lacks (rustc, go, julia, pandoc, Chrome) show as SKIP
+with the missing tool. `test_agent_readiness` is skipped too, because it needs a full build. A
+`python3` shim on PATH that is broken is replaced for the run by a working one.
+`scripts/check-local.sh --tools` prints the toolchain report only. When a new upstream test shells
+out to another toolchain, add it to `needs()` in the script.
 
 Pages build, from a clean worktree, the same steps as `pages.yml`:
 
