@@ -3,7 +3,7 @@
 > 統一多模態模型有一道躲不掉的張力。理解要的是語意特徵 —— SigLIP 或 DINOv2 那種富含概念層級資訊的輸出向量。生成要的是利於重建的編碼 —— 能組回清晰像素的 VQ 詞元。這兩個目標在單一編碼器裡並不相容。Janus（DeepSeek，2024 年 10 月）與 Janus-Pro（DeepSeek，2025 年 1 月）主張，解法就是別再硬撐了：把兩個編碼器解耦。任務之間共享 Transformer 主體，但理解走 SigLIP、生成走 VQ 分詞器。在 70 億參數下，Janus-Pro 在 GenEval 上勝過 DALL-E 3，同時在 MMMU 上追平 LLaVA。這一課會讀，為什麼一個編碼器辦不到的事，兩個編碼器就辦得到。
 
 **類型：** 實作
-**程式語言：** Python (stdlib, dual-encoder routing + shared-body signal)
+**程式語言：** Python, TypeScript (stdlib, dual-encoder routing + shared-body signal)
 **先修單元：** 階段 12 · 13（Transfusion）、階段 12 · 14（Show-o）
 **時間：** 約 120 分鐘
 

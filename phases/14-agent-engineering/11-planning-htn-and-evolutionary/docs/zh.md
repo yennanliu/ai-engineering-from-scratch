@@ -3,7 +3,7 @@
 > 符號式規劃處理那些計畫必須可證明正確的情況。演化式程式碼搜尋處理那些適應度函數是機器可檢核的情況。ChatHTN（2025）與 AlphaEvolve（2025）展示了各自跟 LLM 配對後能解鎖什麼。
 
 **類型：** 實作
-**程式語言：** Python (stdlib)
+**程式語言：** Python (stdlib), TypeScript
 **先修單元：** 階段 14 · 02（ReWOO 與 Plan-and-Execute）
 **時間：** 約 75 分鐘
 

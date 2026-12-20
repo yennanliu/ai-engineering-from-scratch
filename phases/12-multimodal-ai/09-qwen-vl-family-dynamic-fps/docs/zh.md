@@ -3,7 +3,7 @@
 > Qwen-VL 家族 —— Qwen-VL（2023）、Qwen2-VL（2024）、Qwen2.5-VL（2025）、Qwen3-VL（2025）—— 是 2026 年最具影響力的開放視覺—語言模型血脈。每一代都押下了一個決定性的架構賭注，而開放生態系的其他人在十二個月內就抄了過去：靠 M-RoPE 實現的原生動態解析度、搭配絕對時間對齊的動態 FPS 取樣、ViT 裡的視窗注意力，以及結構化的代理程式輸出格式。到了 Qwen3-VL，這份配方已經穩定下來：一個吃原生長寬比輸入的 2D-RoPE-ViT 編碼器、一個接進大型 Qwen3 語言基礎模型的 MLP 投影器，以及把 OCR、接地與代理程式行為當成一級目標來強調的訓練階段。這一課會按時間順序讀完這個家族，好讓你明白每一個旋鈕為什麼會擺在它現在的位置。
 
 **類型：** 學習
-**程式語言：** Python (stdlib, M-RoPE encoder + dynamic-FPS sampler)
+**程式語言：** Python, TypeScript (stdlib, M-RoPE encoder + dynamic-FPS sampler)
 **先修單元：** 階段 12 · 06（patch-n'-pack）
 **時間：** 約 120 分鐘
 

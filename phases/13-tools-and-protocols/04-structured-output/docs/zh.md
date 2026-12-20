@@ -3,7 +3,7 @@
 > 「好聲好氣地請模型回傳 JSON」有 5% 到 15% 的失敗率，就算是前沿模型也一樣。結構化輸出用受限解碼補上這道落差：模型會被實實在在地阻止吐出任何違反 schema 的詞元。OpenAI 的嚴格模式、Anthropic 帶 schema 定型的工具使用、Gemini 的 `responseSchema`、Pydantic AI 的 `output_type`，以及 Zod 的 `.parse`，是同一個想法的五種表面形式。這一課會做出 schema 驗證器與嚴格模式契約，往後每一條生產級抽取管線學習者都會用到。
 
 **類型：** 實作
-**程式語言：** Python (stdlib, JSON Schema 2020-12 subset)
+**程式語言：** Python, TypeScript (stdlib, JSON Schema 2020-12 subset)
 **先修單元：** 階段 13 · 02（函數呼叫深入剖析）
 **時間：** 約 75 分鐘
 

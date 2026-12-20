@@ -3,7 +3,7 @@
 > 當模型看不出何時該用它時，一個正確的工具就會靜默失效。在 StableToolBench 與 MCPToolBench++ 這類基準上，命名、描述與參數形狀會造成 10 到 20 個百分點的工具選擇準確率擺盪。這一課會替那些設計規則命名 —— 正是它們區分開「模型能穩定挑中的工具」與「模型會誤觸的工具」。
 
 **類型：** 學習
-**程式語言：** Python (stdlib, tool schema linter)
+**程式語言：** Python, TypeScript (stdlib, tool schema linter)
 **先修單元：** 階段 13 · 01（工具介面）、階段 13 · 04（結構化輸出）
 **時間：** 約 45 分鐘
 

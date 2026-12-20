@@ -3,7 +3,7 @@
 > DeepMind 的 Flamingo（2022）做到了兩件別人還沒做到的事。它證明了單一模型可以處理任意交錯的影像、影片與文字序列。它也證明了 VLM 能在脈絡中學習 —— 給一段帶三組 (影像, 字幕) 範例的少樣本提示詞，模型就能替一張新影像寫字幕，完全不用做任何梯度更新。機制是：帶閘門的交叉注意力層，插進凍結 LLM 既有的層與層之間，搭配一個從零開始的可學習 tanh 閘門，讓 LLM 的文字能力在初始化時原封不動。這一課會走一遍 Flamingo 的 Perceiver resampler 與帶閘門交叉注意力架構 —— 它是 Gemini 交錯輸入與 Idefics2 視覺詞元的祖先。
 
 **類型：** 學習
-**程式語言：** Python (stdlib, gated cross-attention + Perceiver resampler demo)
+**程式語言：** Python, TypeScript (stdlib, gated cross-attention + Perceiver resampler demo)
 **先修單元：** 階段 12 · 03（BLIP-2 Q-Former）
 **時間：** 約 120 分鐘
 

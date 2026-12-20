@@ -3,7 +3,7 @@
 > 被供應商鎖定的代價很貴。不同的工具呼叫工作負載，適合不同的模型。路由閘道給你單一的 API 表面、重試、故障轉移、成本追蹤與護欄。2026 年由三種原型主導：LiteLLM（開源自架）、OpenRouter（託管 SaaS）、Portkey（生產級，2026 年 3 月開源）。這一課會替那些決策準則命名，並走過一個 stdlib 的路由閘道。
 
 **類型：** 學習
-**程式語言：** Python (stdlib, routing + failover + cost tracker)
+**程式語言：** Python (stdlib, routing + failover + cost tracker), TypeScript
 **先修單元：** 階段 13 · 02（函數呼叫）、階段 13 · 17（閘道）
 **時間：** 約 45 分鐘
 

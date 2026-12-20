@@ -3,7 +3,7 @@
 > 2024 到 2026 年的開放權重 VLM 文獻，是一片消融實驗表格構成的森林。Apple 的 MM1 測了 13 種影像編碼器、連接器與資料配方的組合。Allen AI 的 Molmo 證明了細緻的人工字幕勝過 GPT-4V 蒸餾。Cambrian-1 跑了 20 種以上的編碼器比較。Idefics2 把五軸設計空間形式化。Prismatic VLMs 在一個受控基準上比較了 27 種訓練配方。從這一片雜訊之中，有一小組結論跨論文成立：影像編碼器比連接器架構更要緊，資料配方又比這兩者都更要緊，而細緻的人工字幕勝過蒸餾出來的合成資料。這一課會替你把那些表格讀完，你就不必自己讀了。
 
 **類型：** 學習 + 實驗
-**程式語言：** Python (stdlib, ablation table parser + recipe picker)
+**程式語言：** Python, TypeScript (stdlib, ablation table parser + recipe picker)
 **先修單元：** 階段 12 · 05（LLaVA 基準線）
 **時間：** 約 180 分鐘
 
