@@ -1,0 +1,78 @@
+{
+  "lesson": "36-rebuild-and-prove-equal",
+  "title": "Rebuild and Prove Equal: Differential Tests, Byte Comparison, and the Evidence Loop",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "一份重建的 percent_change 通過了四個手寫測試。這證明了什麼？",
+      "options": [
+        "重建版在那四個輸入上與原版一致，僅此而已",
+        "在同一個編譯器上，重建版編譯出與原版相同的位元組",
+        "反編譯器的輸出對函式裡的每一條路徑都正確",
+        "重建版在每個輸入上都等於原版，包括溢位的情況"
+      ],
+      "correct": 0,
+      "explanation": "一組測試只證明在它所包含的輸入上意見一致。零值、負值、捨入與溢位的格子，才是重建版會分歧的地方。"
+    },
+    {
+      "stage": "check",
+      "question": "原版以 32 位元 int 計算 (after - before) * 100 / before。重建版使用 64 位元的中間值。兩者在哪裡不同？",
+      "options": [
+        "永遠不會，因為轉回 int 會消除差異",
+        "在 32 位元乘積會繞回、且 before 不是 1 或 -1 的輸入上",
+        "在每個 before 為負的輸入上",
+        "當 before 為零時"
+      ],
+      "correct": 1,
+      "explanation": "原版除的是繞回後的 32 位元乘積。重建版除的是精確的 64 位元乘積，之後才截斷。當 before 等於 1 或 -1 時，兩者在截斷後一致。"
+    },
+    {
+      "stage": "check",
+      "question": "兩個 x86-64 ELF 目的檔裡的 grade 持有相同的 46 個程式碼位元組，包括重定位欄位裡的零位元組。為什麼位元組比較仍然不夠？",
+      "options": [
+        "加數存在 .rela.text 紀錄裡，而它所指向的表可能不同",
+        "機器碼裡從不出現零位元組，所以比較一定漏掉了它們",
+        "函式大小存在 .rodata 裡，兩個目的檔在那裡可能不一致",
+        "RELA 目的檔無法逐位元組比較，因為它們的區段沒有順序"
+      ],
+      "correct": 0,
+      "explanation": "在 RELA 目的檔裡，欄位位元組是零，加數在重定位紀錄中。先遮蔽欄位、比較紀錄的形狀，再讀出並比較目標處的常數。"
+    },
+    {
+      "stage": "check",
+      "question": "網格裡有 before = -1 與 after = 536870911。編譯好的 x86-64 原版以 INT_MIN / -1 執行 idiv。會發生什麼事？",
+      "options": [
+        "它回傳 INT_MIN",
+        "它引發除法錯誤，行程收到 SIGFPE",
+        "它回傳 0，因為編譯器的防護處理了這種情況",
+        "它回傳 INT_MAX"
+      ],
+      "correct": 1,
+      "explanation": "當商放不進去時，x86-64 的 idiv 會引發 #DE。AArch64 的 sdiv 對同樣的運算元回傳 INT_MIN，所以預言機取決於架構。"
+    },
+    {
+      "stage": "post",
+      "question": "2026 年那份關於 LLM 反編譯器精修的研究，在建置成功率從 75% 升到 90% 時量測到了什麼？",
+      "options": [
+        "行為相符率上升了同樣的幅度",
+        "該研究沒有量測行為",
+        "可讀性下降，行為不變",
+        "行為相符率從 74% 掉到 62%"
+      ],
+      "correct": 3,
+      "explanation": "Liu、Raff 與 Micinski（arXiv 2609.05370）發現，捏造出來的型別、被呼叫者與防護條件讓更多候選版本能夠編譯，但在模糊測試的輸入上與原版相符的卻變少了。"
+    },
+    {
+      "stage": "post",
+      "question": "因為主機沒有 C 編譯器，第一條腿無法執行。第二條腿對兩個函式都通過了。證明的狀態是什麼？",
+      "options": [
+        "unknown，因為未經驗證的主張永遠不會彙總成 pass",
+        "pass，因為每個實際執行的主張都通過了",
+        "pass，因為位元組相等意味著行為相等",
+        "fail，因為有一條腿沒有執行"
+      ],
+      "correct": 0,
+      "explanation": "fail 優先，其次是 unknown。沒有被檢查的主張維持 unknown，而 unknown 永遠不會變成 pass。"
+    }
+  ]
+}
