@@ -3,7 +3,7 @@
 > 現代服務引擎的吞吐量，靠的是三項會複利的預設值，不是單一招式。PagedAttention 永遠開著。連續批次在解碼迭代之間，把新請求注入到活躍批次裡。分塊預填把長提示詞切片，好讓解碼詞元不會餓死。三個全開，一張 H100 SXM5 上的 Llama 3.3 70B FP8 在 128 併發下可推到 2,200-2,400 tok/s —— 大約比 vLLM 自己的預設高 25%，也是天真 PyTorch 迴圈的 3-4 倍。這一課把 vLLM —— 這三項技術的參考引擎 —— 的排程器與注意力核心讀到你畫得出圖的程度，並以 `code/main.py` 裡一個玩具版連續批次器收尾，它排程預填與解碼的方式跟 vLLM 一樣。
 
 **類型：** 學習
-**程式語言：** Python (stdlib, toy continuous batching scheduler)
+**程式語言：** Python, TypeScript (stdlib, toy continuous batching scheduler)
 **先修單元：** 階段 17 · 01（模型服務）、階段 11（LLM 工程）
 **時間：** 約 75 分鐘
 
@@ -28,9 +28,9 @@ vLLM 一次解決三個問題。PagedAttention 阻止 KV 快取碎片化像經�
 
 一份 KV 快取每個序列是 `num_layers × 2 × num_heads × head_dim × seq_len × bytes_per_element`。以 Llama 3.3 70B 在 8192 詞元、BF16 來算，大約是每個序列 1.25 GB。若你替每個請求都預留 8192 個槽位，而平均請求只用 1500 個詞元，你就浪費掉大約 82% 預留的 HBM。經典批次要付這筆浪費。
 
-PagedAttention 從作業系統的虛擬記憶體借來這個構想。KV 快取不是逐序列連續的。它以固定大小的區塊配置（預設 16 個詞元）。每個序列有一張區塊表，把它的邏輯詞元位置對映到實體區塊 ID。當一個序列長過它已配置的區塊時，就再加一個區塊。它結束時，區塊就回到池子裡。
+PagedAttention 從作業系統的虛擬記憶體借來這個構想。KV 快取不是逐序列連續的。它以固定大小的區塊配置（vLLM v0.34.0 預設 64 個詞元；ROCm 的 `ROCM_ATTN` 後端則是 16）。每個序列有一張區塊表，把它的邏輯詞元位置對映到實體區塊 ID。當一個序列長過它已配置的區塊時，就再加一個區塊。它結束時，區塊就回到池子裡。
 
-碎片化從 60-80%（經典）掉到 4% 以下（PagedAttention）。你不用旗標去啟用 PagedAttention —— 它是 vLLM 唯一出貨的配置器。那個旋鈕是 `--gpu-memory-utilization`（預設 0.9），它告訴 vLLM 在載入權重與活化值之後，要替 KV 區塊保留多少 HBM。
+碎片化從 60-80%（經典）掉到 4% 以下（PagedAttention）。你不用旗標去啟用 PagedAttention —— 它是 vLLM 唯一出貨的配置器。那個旋鈕是 `--gpu-memory-utilization`，也就是單一 vLLM 執行個體總共可以使用的 GPU HBM 比例：KV 區塊拿到的是這份額度扣掉權重與活化值之後剩下的部分，所以設成 0.5 就是把整個執行個體限制在半張卡。在 vLLM v0.34.0 中，搭配可擴充 KV 快取時它預設為 1.0——這個機制在 CUDA 與 ROCm 上預設開啟，會依實測的可用記憶體決定快取大小；搭配較舊、以估算決定大小的方式時則預設為 0.92。在一般使用可擴充快取的情況下，不要設定它。這個上限有一個例外：設定了 `--kv-cache-memory-bytes` 時，vLLM 會把 KV 快取定為那麼多位元組，並忽略 `--gpu-memory-utilization`，此時 0.5 就不再把執行個體限制在半張卡。
 
 ### 迭代層級上的連續批次
 
@@ -132,7 +132,7 @@ tensor-parallel
 | ITL | 「詞元間延遲」 | 連續兩個解碼詞元之間的時間；由批次大小主導 |
 | Goodput | 「滿足 SLO 的吞吐量」 | 每秒仍達到 TTFT 與 ITL 目標的請求數（階段 17 · 08 以請求所占比例來回報它） |
 | V1 scheduler | 「那個新排程器」 | vLLM 2026 年的排程器；以分塊預填執行連續批次處理 |
-| `--gpu-memory-utilization` | 「那個記憶體旋鈕」 | 扣掉權重與活化值後，替 KV 區塊保留的 HBM 比例 |
+| `--gpu-memory-utilization` | 「那個記憶體旋鈕」 | 單一執行個體總共可使用的 HBM 比例；KV 區塊拿到扣掉權重與活化值後剩下的部分。設定 `--kv-cache-memory-bytes` 時會被忽略 |
 
 ## 延伸閱讀
 
