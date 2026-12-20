@@ -46,6 +46,15 @@ function fixtureRoot(vercelJson) {
   return root;
 }
 
+function generated(file) {
+  try {
+    execFileSync('git', ['check-ignore', '-q', file], { cwd: ROOT, stdio: 'ignore' });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 function stubTarget(html) {
   const match = html.match(/<meta http-equiv="refresh" content="0; url=([^"]+)">/);
   return match ? match[1] : null;
@@ -80,6 +89,9 @@ test('every generated stub points at a file that actually ships in site/', () =>
     // Resolve the target the way a browser would: relative to the stub's own
     // directory on the deployed site, which is site/<slug>/.
     const resolved = resolve(SITE, slug, target);
+    // A gitignored destination (site/hubs/…) is written by the build, which
+    // this job does not run; pages.yml checks those stubs against the build.
+    if (!existsSync(resolved) && generated(resolved)) continue;
     assert.ok(
       existsSync(resolved),
       `/${slug} redirects to ${target}, which does not exist in site/`
@@ -254,4 +266,14 @@ test('progress.js lesson links stop escaping the /<repo>/ base path', () => {
 test('the real progress.js still has the line the Pages build rewrites', () => {
   assert.ok(readFileSync(join(SITE, 'progress.js'), 'utf8').includes("return '/learn/' +"),
     'upstream changed how progress.js builds lesson links; update pages_aliases.mjs');
+});
+
+test('--check fails on a stub whose target is missing and passes once it exists', () => {
+  const root = fixtureRoot({ rewrites: [{ source: '/catalog', destination: '/catalog.html' }] });
+  const out = freshDir('aifs-alias-check-');
+  runGenerator(out, root);
+  const script = join(root, 'scripts', 'pages_aliases.mjs');
+  assert.throws(() => execFileSync('node', [script, '--check', out], { stdio: 'pipe' }));
+  writeFileSync(join(out, 'catalog.html'), '<h1>Catalog</h1>');
+  assert.match(execFileSync('node', [script, '--check', out], { encoding: 'utf8' }), /all 1 alias stubs resolve/);
 });

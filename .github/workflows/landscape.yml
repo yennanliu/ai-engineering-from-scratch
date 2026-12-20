@@ -39,8 +39,10 @@ jobs:
         run: node site/build-landscape.js --check
       - name: Check logo links
         run: node site/build-landscape.js --check --remote
+      # Fork: an upstream sync carries entries upstream already admitted, and
+      # their live star counts or visibility can drift below the bar since.
       - name: Check stars for added or changed entries
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' && !startsWith(github.head_ref, 'sync/upstream-')
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |

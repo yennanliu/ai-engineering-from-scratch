@@ -22,6 +22,7 @@
  * skipped, since a directory stub cannot serve it.
  *
  * Run: node scripts/pages_aliases.mjs [outDir]   # default: site/
+ *      node scripts/pages_aliases.mjs --check [outDir]   # every stub in outDir resolves
  */
 
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -29,7 +30,9 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const OUT = resolve(process.argv[2] ?? join(ROOT, 'site'));
+const ARGS = process.argv.slice(2);
+const CHECK = ARGS.includes('--check');
+const OUT = resolve(ARGS.find((arg) => !arg.startsWith('--')) ?? join(ROOT, 'site'));
 
 // noindex: the stub is plumbing. The destination page carries the canonical.
 const stub = (target) => `<!doctype html>
@@ -123,6 +126,26 @@ const lessonStub = (target) => `<!doctype html>
 <script>location.replace(${JSON.stringify(target)} + (location.search ? "&" + location.search.slice(1) : "") + location.hash);</script>
 <p>Redirecting to <a href="${target}">${target}</a>…</p>
 `;
+
+if (CHECK) {
+  const broken = [];
+  let stubs = 0;
+  for (const rel of filesUnder(OUT)) {
+    if (!rel.endsWith('index.html')) continue;
+    const html = readFileSync(join(OUT, rel), 'utf8');
+    if (!html.includes(STUB_MARK)) continue;
+    stubs++;
+    const target = (html.match(/<meta http-equiv="refresh" content="0; url=([^"]+)">/) || [])[1];
+    const file = target && resolve(OUT, dirname(rel), target.split(/[?#]/)[0]);
+    if (!file || !existsSync(file)) broken.push(`/${dirname(rel)} -> ${target}`);
+  }
+  if (broken.length) {
+    console.error(`${broken.length} of ${stubs} alias stubs point at missing files:\n  ${broken.join('\n  ')}`);
+    process.exit(1);
+  }
+  console.log(`all ${stubs} alias stubs resolve`);
+  process.exit(0);
+}
 
 let count = 0;
 for (const { source, destination, has } of rewrites) {

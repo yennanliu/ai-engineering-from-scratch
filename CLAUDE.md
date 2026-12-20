@@ -66,6 +66,7 @@ Upstream files that carry a fork edit. Expect them in sync conflicts and keep th
 | File | Fork edit |
 |---|---|
 | `.github/workflows/interviews.yml` | Skips "PR leaves the generated READMEs to main" on `sync/upstream-*` branches: a sync brings in upstream's already-generated `interviews/**/README.md`. Name sync branches `sync/upstream-YYYY-MM`. |
+| `.github/workflows/landscape.yml` | Skips "Check stars for added or changed entries" on `sync/upstream-*` branches: it re-checks upstream's own entries against live GitHub stars, which drift (2026-12: `genmoai/mochi` went private, `getkimchi/kimchi` fell under 2,500). |
 | `.github/workflows/translate.yml` | Push trigger guarded to upstream only; this fork does not use the `translations` branch. |
 | `.github/workflows/build-book.yml` | Also builds the zh-Hant edition. |
 | `.github/workflows/cheatsheets-generate.yml`, `practice-generate.yml` | **Deleted on purpose**: they spend an Anthropic API key to author upstream content, which this fork receives by syncing. A modify/delete conflict on either resolves with `git rm`. `interviews-generate.yml` and `translate.yml` stay because upstream tests read them; both are inert here. |

@@ -140,6 +140,11 @@ jobs:
           test -s site/interviews/index.html
           ! grep -q '<title>Redirecting…</title>' site/interviews/index.html
 
+      # The validate job can only check stubs aimed at committed files; this
+      # one sees the pages the build generated (site/hubs/…) as well.
+      - name: every alias stub resolves in the built site
+        run: node scripts/pages_aliases.mjs --check
+
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with:
