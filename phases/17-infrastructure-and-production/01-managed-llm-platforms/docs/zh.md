@@ -3,7 +3,7 @@
 > 三家超大規模雲端業者，三種截然不同的策略。AWS Bedrock 是一個模型市集 —— Claude、Llama、Titan、Stability、Cohere 全在同一組 API 之後。Azure OpenAI 是與 OpenAI 的獨家合作，加上供專屬容量用的預配吞吐量單位（PTU）。Vertex AI 則以 Gemini 為先，長脈絡與多模態的故事講得最好。2026 年 Artificial Analysis 量到，在 Llama 3.1 405B 等級的部署上，Azure OpenAI 中位數約 50 毫秒、Bedrock 約 75 毫秒 —— PTU 解釋了這個落差，因為專屬容量勝過共享的隨需容量。判準不是「哪個最快」，而是「哪個模型目錄與 FinOps 表面跟我的產品相符」。這一課教你在把取捨寫下來的前提下做選擇，而不是靠感覺。
 
 **類型：** 學習
-**程式語言：** Python (stdlib, toy cost-and-latency comparator)
+**程式語言：** Python, TypeScript (stdlib, toy cost-and-latency comparator)
 **先修單元：** 階段 11（LLM 工程）、階段 13（工具與協定）
 **時間：** 約 60 分鐘
 
