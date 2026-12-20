@@ -3,7 +3,7 @@
 > DP-SGD 仍然是標準做法 —— 注入雜訊的梯度更新提供形式化的 (epsilon, delta) 保證。它在運算、記憶體與效用上的開銷都很可觀；參數高效的 DP 微調（LoRA + DP-SGD）是 2025 年常見的組態（ACM 2025）。有兩批彼此拉扯的證據：以誘餌為基礎的成員推論（Duan 等人，2024）回報對語言模型的成效有限；而訓練資料萃取（Carlini 等人，2021；Nasr 等人，2025）卻救回了大量逐字記憶。調和之道（arXiv:2503.06808，2025 年 3 月）：落差出在「量的是什麼」—— 是插入的誘餌，還是「最容易被萃取出來的」資料。新的誘餌設計讓「不需影子模型的、以損失為基礎的成員推論」成為可能，並產出了第一份「在真實資料上訓練、且有實際 DP 保證之 LLM」的非平凡 DP 稽核。替代方案：PMixED（arXiv:2403.15638）—— 在推論時透過對下一詞元分布做專家混合來達成隱私化預測；以及 DP 合成資料生成（Google Research 2024）。正在浮現的攻擊：透過 LLM 回饋做差分隱私逆轉 —— 信心分數的外洩。
 
 **類型：** 實作
-**程式語言：** Python (stdlib, DP-SGD noise-injection and ε-δ accountant demonstration)
+**程式語言：** Python, TypeScript (stdlib, DP-SGD noise-injection and ε-δ accountant demonstration)
 **先修單元：** 階段 01 · 09（資訊理論）、階段 10 · 01（大模型訓練）
 **時間：** 約 60 分鐘
 
