@@ -1,0 +1,90 @@
+{
+  "lesson": "42-dynamic-analysis-of-your-own-program",
+  "title": "Dynamic Analysis of Your Own Program: Debuggers, Traces, and Confirming Static Claims",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "你在自己程式的某個建置中，對 bump、classify 與 sum_balances 設了中斷點，執行到結束，而每個中斷點都回報 hit count = 0。這次執行證明了什麼？",
+      "options": [
+        "在這份原始碼的任何建置中，程式都沒有這些名稱的函式",
+        "在這個建置中，對這組輸入，這三個函式的非內聯副本都沒有執行",
+        "中斷點被設在程式碼區段內錯誤的位址上",
+        "這三個函式是死碼，移除它們不會改變任何行為"
+      ],
+      "correct": 1,
+      "explanation": "命中次數是對某個建置之某一次執行的觀察。在 -O2 下，編譯器把三個函式內聯，並把結果折疊成常數，所以匯出的副本從未執行。這些函式仍然在符號表中。"
+    },
+    {
+      "stage": "check",
+      "question": "在 bump 中斷點上，lldb 印出 x0 = 0x16fdfe008、x1 = 0x5，而 memory read -s4 -fx -c8 $x0 印出 0x00000073 0x000000fa 0x00000009 0x00000000 0x00000000 0x3ff40000 0x00000719 0x00000001。第二個字組確認了哪項靜態主張？",
+      "options": [
+        "balance 位在偏移量 4 且存放 250，正如 DW_AT_data_member_location 0x04 所說",
+        "rate 是 float，因為它的高位字組 0x3ff40000 看起來像 32 位元浮點數",
+        "x1 存放結構指標、x0 存放數量，與呼叫順序相符",
+        "結構長 16 位元組，因為這次讀取印出了八個字組"
+      ],
+      "correct": 0,
+      "explanation": "這些字組是從 a 開始的結構位元組。字組 1 位在偏移量 4，存放 0xfa = 250，與 frame variable a->balance 相符。字組 4 與 5 是偏移量 16 的 IEEE-754 double 1.25，字組 6 與 7 是偏移量 24 的 label 指標。"
+    },
+    {
+      "stage": "check",
+      "question": "在 -O0 下的 classify 中，第一個條件分支是 tbz w8, #0x1f, 0x100000504，落空路徑在 0x1000004f4。對一個 balance 為 -40 的帳戶，執行停在 0x1000004f4。第 33 課的邊主張是被確認還是被推翻？",
+      "options": [
+        "被推翻，因為對這個 -40 的餘額，往 0x100000504 的分支沒有成立",
+        "被確認：tbz 在位元 31 為零時分支，所以負的餘額會落空",
+        "未觀察到，因為 tbz 不是條件分支，只是單純的位元測試",
+        "被推翻，因為 -40 小於 200，而第一個測試是與 200 比較"
+      ],
+      "correct": 1,
+      "explanation": "tbz 是「測試位元，為零則分支」。-40 的位元 31 為 1，所以分支不成立，執行落空。靜態主張說成立邊對應 balance >= 0、落空邊對應 balance < 0，這正是停止點所顯示的。"
+    },
+    {
+      "stage": "check",
+      "question": "watchpoint set variable a->balance 回報 size = 4、type = m，而 watchpoint list 印出 Number of supported hardware watchpoints: 4。lldb 為什麼要回報一個數量？",
+      "options": [
+        "因為這個數量是被監看的位元組數，對結構中的 int 成員而言是四",
+        "因為 macOS 同時只允許四個除錯器，每個只能設一個監看點",
+        "因為監看點使用每個核心的除錯暫存器，例如 x86-64 上的 DR0 到 DR3，所以數量是固定的",
+        "因為監看點是以軟體實作的，lldb 限制數量以維持行程速度"
+      ],
+      "correct": 2,
+      "explanation": "硬體監看點會把每一次記憶體存取與一小組位址暫存器比較。x86-64 有四個，arm64 的實作有 2 到 64 個，而這台機器回報 4 個。槽位用完時，lldb 會拒絕下一個監看點。"
+    },
+    {
+      "stage": "post",
+      "question": "你在 bump 中斷點上用 process save-core --style stack 儲存了一個核心檔。用 lldb -c 載入後顯示 balance = 250，但 label = \"\"，而指標 0x100000719 完好。發生了什麼事？",
+      "options": [
+        "lldb 無法從核心檔印出字串，所以任何 char 指標都顯示為空字串",
+        "核心檔損毀了，所以 lldb 正確讀到整數欄位，卻丟掉了字串位元組",
+        "程式在中斷點之前從未設定 label，所以 lldb 為它印出空字串",
+        "字串位在 __TEXT 中，而堆疊式核心檔不包含它，所以指標保留下來，但它的位元組沒有"
+      ],
+      "correct": 3,
+      "explanation": "堆疊式核心檔儲存的是堆疊與被修改過的記憶體，這裡是 49152 位元組。字面值 \"savings\" 是二進位檔中的唯讀資料。lldb 會警告這種核心檔可能不會顯示二進位檔，而 --style full 會納入所有行程記憶體。"
+    },
+    {
+      "stage": "post",
+      "question": "在 Apple silicon 上，為什麼 clang -g -o account account.c 產生的二進位檔，不需要任何額外的簽署步驟就能被 lldb 除錯？",
+      "options": [
+        "因為 Command Line Tools 會對 clang 建置的任何二進位檔停用 System Integrity Protection",
+        "因為連結器會對 arm64 輸出做 ad-hoc 簽署，二進位檔沒有強化，也沒有會阻擋除錯的權限",
+        "因為 lldb 忽略程式碼簽章，並以 root 使用者的 task_for_pid 權利附加",
+        "因為二進位檔帶有連結器加上的 com.apple.security.cs.debugger 權限"
+      ],
+      "correct": 1,
+      "explanation": "codesign -dvvv 顯示 Signature=adhoc 與 flags=0x20002(adhoc,linker-signed)，且沒有任何權限。除錯器那一側由 debugserver 負責，Apple 以自己的私有權限簽署了它。只有沒有 get-task-allow 的強化二進位檔才會拒絕提供 task port。"
+    },
+    {
+      "stage": "post",
+      "question": "對使用 Apple silicon Mac 的學習者而言，關於以 rr 錄製與重播，下列哪個敘述正確？",
+      "options": [
+        "rr 可以在 macOS 上的 Docker 中執行，因為 Docker 在那裡以輕量虛擬機器執行 Linux 核心",
+        "從 5.9.0 起，rr 在 macOS 上取代了 lldb，並透過系統除錯器介面 API 錄製",
+        "rr 在 macOS 上執行並以 dtrace 錄製，再透過 lldb 自己的引擎重播追蹤",
+        "rr 只支援 Linux，而且需要硬體效能計數器，而 macOS 上沒有任何虛擬化方案提供這些計數器"
+      ],
+      "correct": 3,
+      "explanation": "rr 在 Linux 上以 perf 計數器錄製，支援 Intel、AMD Zen，或特定的 AArch64 核心，包括在 Linux 下的 Apple M 系列。它自己的 wiki 說 macOS 上沒有任何虛擬化方案支援效能計數器虛擬化，這就排除了這台機器上的 Docker 與 Colima 虛擬機器。"
+    }
+  ]
+}
