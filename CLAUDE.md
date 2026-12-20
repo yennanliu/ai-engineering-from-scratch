@@ -6,23 +6,35 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 This checkout is **`yennanliu/ai-engineering-from-scratch`**, a fork of `rohitg00/ai-engineering-from-scratch`.
 
-**Always branch, open pull requests, and merge inside this fork.** Every PR targets
+**ALWAYS make PRs in <https://github.com/yennanliu/ai-engineering-from-scratch>.** Branch, open
+pull requests, and merge inside this fork. Every PR, including an upstream sync, targets
 `yennanliu/ai-engineering-from-scratch` → its own `main`
-(<https://github.com/yennanliu/ai-engineering-from-scratch/pulls>). Never open a PR against
-`rohitg00/…` unless the user explicitly asks to contribute upstream.
+(<https://github.com/yennanliu/ai-engineering-from-scratch/pulls>). `rohitg00/…` is a read-only
+source: fetch from the `upstream` remote, never push to it or open a PR against it, unless the user
+explicitly asks to contribute upstream.
+
+Syncing from upstream means: branch `sync/upstream-YYYY-MM` from `main`, merge `upstream/main`,
+repair the fork layers, push to `origin`, and open the PR in this fork. `docs/fork-sync.md` is the
+runbook.
 
 **Every change lands through a PR in this fork — not a direct push to `main`.** Work on a branch,
 push the branch, and open the PR against this fork's `main`.
 
-⚠️ **`gh` cannot create that PR.** The CLI is authenticated as a different account
-(`jerryliu7777`) that has read-only access here, while `git push` succeeds because it uses the
-repo owner's SSH identity. `gh pr create` therefore fails with
-`GraphQL: must be a collaborator (createPullRequest)` — the same reason `gh pr close` fails on
-upstream PRs. Don't retry it; push the branch and hand over the compare link instead:
+**Create the PR yourself, as `yennanliu`.** `gh`'s active account is `jerryliu7777`, which is
+read-only here, so a plain `gh pr create` fails with `must be a collaborator`. The owner account
+`yennanliu` is also logged in to `gh`, so pass its token for the one call without switching accounts:
 
+```bash
+git push -u origin <branch>
+GH_TOKEN=$(gh auth token --user yennanliu) gh pr create \
+  --repo yennanliu/ai-engineering-from-scratch --base main --head <branch> \
+  --title "…" --body-file <file>
 ```
-https://github.com/yennanliu/ai-engineering-from-scratch/compare/main...<branch>?expand=1
-```
+
+Always pass `--repo yennanliu/ai-engineering-from-scratch`. Without it, `gh` may offer `rohitg00`
+as the base. Use the same `GH_TOKEN=…` prefix for other write calls on this fork's PRs (comment,
+merge, close). The compare link is the fallback only if that token is missing:
+`https://github.com/yennanliu/ai-engineering-from-scratch/compare/main...<branch>?expand=1`.
 
 Three things go wrong when a PR is aimed upstream instead:
 
@@ -54,17 +66,23 @@ Upstream files that carry a fork edit. Expect them in sync conflicts and keep th
 | File | Fork edit |
 |---|---|
 | `.github/workflows/interviews.yml` | Skips "PR leaves the generated READMEs to main" on `sync/upstream-*` branches: a sync brings in upstream's already-generated `interviews/**/README.md`. Name sync branches `sync/upstream-YYYY-MM`. |
+| `.github/workflows/landscape.yml` | Skips "Check stars for added or changed entries" on `sync/upstream-*` branches: it re-checks upstream's own entries against live GitHub stars, which drift (2026-12: `genmoai/mochi` went private, `getkimchi/kimchi` fell under 2,500). |
 | `.github/workflows/translate.yml` | Push trigger guarded to upstream only; this fork does not use the `translations` branch. |
 | `.github/workflows/build-book.yml` | Also builds the zh-Hant edition. |
 | `.github/workflows/cheatsheets-generate.yml`, `practice-generate.yml` | **Deleted on purpose**: they spend an Anthropic API key to author upstream content, which this fork receives by syncing. A modify/delete conflict on either resolves with `git rm`. `interviews-generate.yml` and `translate.yml` stay because upstream tests read them; both are inert here. |
 
 `.github/workflows/pages.yml` (fork-only) mirrors `vercel.json`'s `buildCommand` minus its two
-Vercel-only steps. When a sync changes that `buildCommand`, update `pages.yml` to match.
+Vercel-only steps (`fetch-translation-coverage`, inside `site/prebuild.js`, and `clean-urls`). When a
+sync changes that `buildCommand`, update `pages.yml` to match. Upstream links lessons as
+`/learn/<phase>/<lesson>`; `scripts/pages_aliases.mjs` writes one stub per lesson for that and
+rewrites the built `progress.js` so those links keep the `/<repo>/` base path. A test fails if
+upstream changes the `progress.js` line it rewrites.
 
 Before merging any branch into `main`, check that it deletes nothing:
 `git diff --diff-filter=D --name-only main..<branch>` must come back empty (once `main` no
 longer has the two deleted generator workflows above, a sync that re-adds them is the thing to
-catch, not a deletion).
+catch, not a deletion). On a sync branch, a path may appear only if upstream deleted it too:
+`git log -1 --diff-filter=D upstream/main -- <path>` names the upstream commit.
 
 ## What this repo is
 
