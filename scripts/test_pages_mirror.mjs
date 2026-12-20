@@ -5,7 +5,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { markPage, NOTE_MARK, NOTE_STRINGS, ROBOTS } from './pages_mirror.mjs';
+import { FIXES, markPage, NOTE_MARK, NOTE_STRINGS, ROBOTS } from './pages_mirror.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PAGE = '<!DOCTYPE html>\n<html><head>\n<meta charset="utf-8">\n<link rel="canonical" href="https://aiengineeringfromscratch.com/">\n</head><body>\n<script src="header.js"></script>\n<footer class="site-footer">x</footer>\n</body></html>\n';
@@ -72,4 +72,9 @@ test('the CLI marks pages and removes sitemaps', () => {
   assert.ok(!existsSync(join(dir, 'sitemap.xml')));
   assert.ok(!existsSync(join(dir, 'sitemap-lessons.xml')));
   assert.ok(existsSync(join(dir, 'robots.txt')));
+});
+
+test('translation fixes open a new issue on the fork', () => {
+  assert.match(FIXES, /^https:\/\/github\.com\/yennanliu\/ai-engineering-from-scratch\/issues\/new\?/);
+  assert.ok(markPage(PAGE).includes(`href="${FIXES}"`));
 });
