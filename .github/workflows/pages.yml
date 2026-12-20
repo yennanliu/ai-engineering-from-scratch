@@ -25,6 +25,8 @@ on:
       - "scripts/test_pages_aliases.mjs"
       - "scripts/pages_i18n.mjs"
       - "scripts/test_pages_i18n.mjs"
+      - "scripts/pages_mirror.mjs"
+      - "scripts/test_pages_mirror.mjs"
       - ".github/workflows/pages.yml"
   pull_request:
     branches: [main]
@@ -35,6 +37,8 @@ on:
       - "scripts/test_pages_aliases.mjs"
       - "scripts/pages_i18n.mjs"
       - "scripts/test_pages_i18n.mjs"
+      - "scripts/pages_mirror.mjs"
+      - "scripts/test_pages_mirror.mjs"
       - "site/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
@@ -72,6 +76,8 @@ jobs:
         run: node --test scripts/test_pages_aliases.mjs
       - name: zh-Hant layer injection
         run: node --test scripts/test_pages_i18n.mjs
+      - name: noindex mirror marking
+        run: node --test scripts/test_pages_mirror.mjs
 
   # Runs on pull requests too, so a change that breaks the site build fails
   # its PR instead of the first deploy after merge.
@@ -134,6 +140,12 @@ jobs:
       # site/i18n-pages/) after the build, so upstream's templates stay untouched.
       - name: load the zh-Hant layer on every page
         run: node scripts/pages_i18n.mjs
+
+      # Fork-only. This copy mirrors aiengineeringfromscratch.com: noindex every
+      # page (canonical links keep naming the original), drop upstream's
+      # sitemaps, and add an "About this edition" note (docs/site-review.md S2, S7).
+      - name: mark the build as a noindex mirror
+        run: node scripts/pages_mirror.mjs
 
       - name: no alias replaced a real page
         run: |
