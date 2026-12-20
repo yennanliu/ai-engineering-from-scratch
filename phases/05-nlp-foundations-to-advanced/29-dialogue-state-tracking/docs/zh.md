@@ -3,7 +3,7 @@
 > 「I want a cheap restaurant in the north... actually make it moderate... and add Italian.」三輪對話，三次狀態更新。對話狀態追蹤（DST）負責讓槽位—值字典保持同步，訂位才會成功。
 
 **類型：** 實作
-**程式語言：** Python
+**程式語言：** Python, TypeScript
 **先修單元：** 階段 5 · 17（聊天機器人）、階段 5 · 20（結構化輸出）
 **時間：** 約 75 分鐘
 
