@@ -1,0 +1,102 @@
+{
+  "lesson": "41-recovering-data-and-types",
+  "title": "Recovering Data and Types: Structs, Arrays, C++ Objects, and DWARF",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "列表顯示 addl 0x4(%rax), %ecx，而 %rax 存放的是第一個參數。這道指令證明了參數型別的什麼？",
+      "options": [
+        "它指向一個在偏移量 4 有 4 位元組欄位的物件，沒有名稱，也沒有結構大小",
+        "參數是一個 int，因為 addl 指令從它的位址讀取了四個位元組",
+        "它指向一個結構，其偏移量 4 的欄位是名為 balance 的 4 位元組整數",
+        "物件長 8 位元組，因為偏移量 4 的欄位就是最後四個位元組"
+      ],
+      "correct": 0,
+      "explanation": "位移量給出偏移量，l 後綴給出寬度。名稱、結構大小與其他成員都不在這些位元組裡。"
+    },
+    {
+      "stage": "check",
+      "question": "對 struct account { char kind; int balance; short code; double rate; const char *label; } 套用 System V 規則。成員偏移量與大小各是多少？",
+      "options": [
+        "0、8、16、24、32，大小 40，所有成員都對齊到 8",
+        "0、1、5、7、15，大小 23，成員緊密排列",
+        "0、4、8、12、16，大小 24，因為每個成員都對齊到 4",
+        "0、4、8、16、24，大小 32，每個成員都放在放得下的最低偏移量"
+      ],
+      "correct": 3,
+      "explanation": "int 需要 4，所以放在 4；double 需要 8，所以放在 16；指標接在 24；而 32 已經是 8 的倍數。其中有九個位元組是填充。"
+    },
+    {
+      "stage": "check",
+      "question": "在 -O2 下，一個迴圈從某個指標讀取偏移量 4、36、68、100、132、164、196 與 228 處的 4 位元組值，每一輪把指標推進 256。處理階段應該回報什麼？",
+      "options": [
+        "一個至少 232 位元組、沒有陣列的結構中有八個 4 位元組欄位",
+        "步幅為 4（偏移量的最大公因數），以及一個欄位",
+        "偏移量 4 上的一個 4 位元組欄位，步幅 32；這個迴圈被展開了 8 次",
+        "步幅 256 與偏移量 4 上的一個欄位，迴圈沒有展開"
+      ],
+      "correct": 2,
+      "explanation": "相隔 d 位元組的同寬度存取，若迴圈步進為 k 乘以 d 且有 k 個不同偏移量，就是同一個元素存取的 k 份副本。折疊後得到一個欄位與步幅 32。"
+    },
+    {
+      "stage": "check",
+      "question": "在可重定位的 -g 目標檔中，.debug_str_offsets 的每個項目在檔案裡都是零。讀取器要如何找到形式為 DW_FORM_strx1 的 DW_AT_name 所對應的字串？",
+      "options": [
+        "從 .debug_line_str 中，以屬性本身所存的位元組偏移量讀取字串",
+        "先套用重定位，再讀取位於 str_offsets_base + 4 * index 的項目，它是指向 .debug_str 的偏移量",
+        "把索引直接當成 .debug_str 中的位元組偏移量，中間不查任何表",
+        "在 .debug_str 中搜尋成員名稱，取第一個相符的字串"
+      ],
+      "correct": 1,
+      "explanation": "在可重定位目標檔中，字串偏移量表存放的是佔位值。重定位的 addend 帶著真正的偏移量，而值為 8 的 str_offsets_base 會跳過表頭。"
+    },
+    {
+      "stage": "check",
+      "question": "describe 包含 movq (%rdi), %rax，接著是 callq *0x10(%rax)。對 Rect 而言，這次呼叫會抵達哪個虛擬函式？",
+      "options": [
+        "解構子，因為槽位 0 是第一個項目，而 0x10 被讀成刪除型版本",
+        "不執行程式就無法得知，因為 vtable 是在執行期選定的",
+        "Rect::area()，因為 0x10 除以 8 是槽位 2，而 vtable 的重定位把槽位 2 指派給 area",
+        "Rect::name()，因為 0x10 是 vtable 中 typeinfo 指標之後的第二個項目"
+      ],
+      "correct": 2,
+      "explanation": "vptr 存放的是位址點，位於符號之後 16 位元組，在到頂端的偏移量與 typeinfo 指標之後。槽位 0 與 1 是兩個解構子，槽位 2 是 area，槽位 3 是 name。"
+    },
+    {
+      "stage": "post",
+      "question": "Itanium 修飾名稱 _ZNK4Rect4areaEv 編碼了什麼？",
+      "options": [
+        "Rect::area() const：巢狀名稱、K 表示 const、帶長度前綴的名稱、v 表示沒有參數",
+        "Rect 的 vtable，以 area 為第一個虛擬槽位，由巢狀前綴命名",
+        "Rect::area(void*)",
+        "帶一個參數的 area(Rect)，其中 K 把 Rect 引數標記為 const 值"
+      ],
+      "correct": 0,
+      "explanation": "Itanium C++ ABI 第 5.1 節：特殊名稱 _ZTV、_ZTI 與 _ZTS 分別是 vtable、typeinfo 與 typeinfo 名稱；一般函式則先編碼其巢狀名稱，再編碼參數型別。"
+    },
+    {
+      "stage": "post",
+      "question": "沒有 DWARF 的 Ghidra 對 bump 印出 *(int *)(param_1 + 4)。哪一個單一改變會讓它印出 a->balance？",
+      "options": [
+        "啟用積極的指令搜尋器後重新執行自動分析",
+        "把一個在偏移量 4 有 int 成員的結構型別套用到參數上",
+        "把 bump 的反編譯器呼叫慣例換成另一種",
+        "把 param_1 改名為 a"
+      ],
+      "correct": 1,
+      "explanation": "兩個目標檔中的指令完全相同。只要參數有可用的資料型別，無論來自 DWARF 還是分析者，反編譯器的輸出就會改變。"
+    },
+    {
+      "stage": "post",
+      "question": "處理階段從三個建置還原出 struct account 的五個欄位與大小 32。下列哪一項仍然無法從指令中還原？",
+      "options": [
+        "每個欄位的寬度，載入與儲存指令不會顯示它",
+        "陣列的元素步幅，索引縮放把它完全藏起來了",
+        "成員名稱、const 限定詞，以及偏移量 24 所指向的型別",
+        "哪個欄位存放浮點值，即使有 SSE 暫存器搬移"
+      ],
+      "correct": 2,
+      "explanation": "寬度來自助憶符，步幅來自迴圈，浮點數來自 SSE 純量指令。名稱與限定詞只存在於原始碼與 DWARF 中，而被指向的型別只知道是「相隔 1 位元組的元素」。"
+    }
+  ]
+}
