@@ -3,7 +3,7 @@
 > 後面每一項對 RLHF 的批評，反對的都是這條管線。在你研究最佳化壓力如何扭曲一個代理指標之前，你得先看見那個代理指標。InstructGPT（Ouyang 等人，2022）定義了那套參考架構：在指令－回應配對上做監督式微調、用成對偏好排序訓練一個獎勵模型，然後拿 PPO 對著獎勵模型跑、並對 SFT 策略加上 KL 懲罰。一個 1.3B 的 InstructGPT 贏過了 175B 的 GPT-3。就是那一個結果，讓 2026 年每一家前沿實驗室至今仍在出貨 RLHF 形狀的訓練後管線。
 
 **類型：** 學習
-**程式語言：** Python (stdlib, toy three-stage pipeline)
+**程式語言：** Python (stdlib, toy three-stage pipeline), TypeScript
 **先修單元：** 階段 10 · 06（SFT）、階段 10 · 07（RLHF）、階段 10 · 08（DPO）
 **時間：** 約 45 分鐘
 
