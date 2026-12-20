@@ -198,8 +198,8 @@ Check:
 git push -u origin sync/upstream-YYYY-MM
 ```
 
-`gh pr create` fails here (see `CLAUDE.md`), so open the PR from
-`https://github.com/yennanliu/ai-engineering-from-scratch/compare/main...sync/upstream-YYYY-MM?expand=1`.
+Then open the PR in this fork as `yennanliu` (see `CLAUDE.md`):
+`GH_TOKEN=$(gh auth token --user yennanliu) gh pr create --repo yennanliu/ai-engineering-from-scratch --base main --head sync/upstream-YYYY-MM …`.
 
 Watch CI with a slow poll, at least 90 seconds apart. Polling every 30 seconds while the agents
 worked used up the 5,000/hour GitHub API limit in 2026-11. `gh run rerun <id> --failed` works only

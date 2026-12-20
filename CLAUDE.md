@@ -20,15 +20,21 @@ runbook.
 **Every change lands through a PR in this fork — not a direct push to `main`.** Work on a branch,
 push the branch, and open the PR against this fork's `main`.
 
-⚠️ **`gh` cannot create that PR.** The CLI is authenticated as a different account
-(`jerryliu7777`) that has read-only access here, while `git push` succeeds because it uses the
-repo owner's SSH identity. `gh pr create` therefore fails with
-`GraphQL: must be a collaborator (createPullRequest)` — the same reason `gh pr close` fails on
-upstream PRs. Don't retry it; push the branch and hand over the compare link instead:
+**Create the PR yourself, as `yennanliu`.** `gh`'s active account is `jerryliu7777`, which is
+read-only here, so a plain `gh pr create` fails with `must be a collaborator`. The owner account
+`yennanliu` is also logged in to `gh`, so pass its token for the one call without switching accounts:
 
+```bash
+git push -u origin <branch>
+GH_TOKEN=$(gh auth token --user yennanliu) gh pr create \
+  --repo yennanliu/ai-engineering-from-scratch --base main --head <branch> \
+  --title "…" --body-file <file>
 ```
-https://github.com/yennanliu/ai-engineering-from-scratch/compare/main...<branch>?expand=1
-```
+
+Always pass `--repo yennanliu/ai-engineering-from-scratch`. Without it, `gh` may offer `rohitg00`
+as the base. Use the same `GH_TOKEN=…` prefix for other write calls on this fork's PRs (comment,
+merge, close). The compare link is the fallback only if that token is missing:
+`https://github.com/yennanliu/ai-engineering-from-scratch/compare/main...<branch>?expand=1`.
 
 Three things go wrong when a PR is aimed upstream instead:
 
