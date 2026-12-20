@@ -3,7 +3,7 @@
 > Li 等人，〈The WMDP Benchmark: Measuring and Reducing Malicious Use With Unlearning〉（ICML 2024，arXiv:2403.03218）。橫跨生物安全（1,520 題）、資安（2,225 題）與化學（412 題）的 4,157 道選擇題。題目落在「黃區」—— 鄰近的賦能知識，經多位專家審查與 ITAR/EAR 法遵過濾。雙重用途：既是兩用能力的代理評估，也是遺忘學習的基準（配套的 RMU 方法能壓低 WMDP 表現、同時保住通用能力）。2024-2025 年這個領域的敘事：2024 年 OpenAI/Anthropic 的早期評估回報相對於網路搜尋只有「輕微提升」；到 2025 年 4 月，OpenAI 的 Preparedness Framework v2 表示模型「正處在能實質協助新手製造已知生物威脅的臨界點上」。Anthropic 的生物武器取得實驗顯示 2.53 倍的提升，不足以排除 ASL-3。
 
 **類型：** 學習
-**程式語言：** Python (stdlib, WMDP-shaped uplift evaluation harness)
+**程式語言：** Python, TypeScript (stdlib, WMDP-shaped uplift evaluation harness)
 **先修單元：** 階段 18 · 16（紅隊工具）、階段 14（代理工程）
 **時間：** 約 60 分鐘
 
