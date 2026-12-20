@@ -119,7 +119,12 @@ The 2026-11 mechanical pass predates the trailer; `LEGACY_NO_SYNC` in the script
 
 ```bash
 python3 scripts/i18n_curriculum.py && python3 scripts/test_i18n_curriculum.py
+python3 scripts/i18n_curriculum.py --check     # glossary terms whose English changed or that are new
 ```
+
+A glossary term whose English changed is dropped from the dictionary (it shows in English) until it
+is retranslated in `GLOSSARY_ZH`. After translating, run `--record` to fingerprint the new English,
+then regenerate.
 
 If it exits with `phase N: X translations for Y lessons`, append zh-Hant titles to `TITLES_ZH[N]` in
 `scripts/i18n_curriculum.py`. To find the new or renamed lessons, compare `site/data.js` on `main`

@@ -1118,9 +1118,9 @@ window.I18N_ZH_HANT = {
   /* ── Glossary ────────────────────────────────────────────────── */
   "A training-memory technique that saves only selected forward-pass activations and recomputes the omitted ones during backpropagation.":
     "一種訓練記憶體技巧：前向傳播時只保存選定的活化值，反向傳播時再重新計算被省略的那些。",
-  "The nonlinear operation between layers.": "夾在層與層之間那個非線性的東西",
+  "The nonlinear operation between layers.": "層與層之間的非線性運算。",
   "An activation function is the nonlinear function a neural network applies to each layer's output, such as ReLU, GELU, or sigmoid. Without one, any stack of linear layers collapses into a single linear layer, so a 100-layer network could only draw straight decision boundaries. ReLU, the common default, is `max(0, x)`.":
-    "接在每個線性層之後、用來引入非線性的函式。少了它，不論疊多少線性層都會塌縮成單一線性轉換。最常見的是 ReLU、GELU 與 SiLU，選擇會直接影響訓練時梯度能否順利流動。",
+    "激活函式是神經網路套用在每一層輸出上的非線性函式，例如 ReLU、GELU 或 sigmoid。少了它，不論疊多少線性層都會塌縮成單一線性層，因此即使是 100 層的網路也只能畫出直線的決策邊界。最常見的預設選擇 ReLU 就是 `max(0, x)`。",
   "The optimizer you use without thinking about it.": "預設的最佳化器",
   "Adaptive Moment Estimation. It combines an exponential average of gradients with an exponential average of squared gradients, applies bias correction, and adapts the update scale per parameter. It is a useful baseline, but it still needs a suitable learning rate and schedule.":
     "Adaptive Moment Estimation（適應性動量估計）。結合動量（一階動量）與每個參數各自的適應性學習率（二階動量），並對初期步驟做偏差校正。多數任務不必怎麼調參就能用得不錯。",
@@ -1133,13 +1133,13 @@ window.I18N_ZH_HANT = {
   "A software system that lets a model select actions toward a goal, observe tool or environment results, and continue under an orchestration policy. An agent may use a loop, a state machine, a workflow engine, or human approvals. The model is one component, not the entire system.":
     "一個 while 迴圈：由 LLM 決定下一步要呼叫哪個工具，執行它，看結果，然後重複",
   "An agent harness is the software wrapped around a language model that turns it into a working agent. It assembles the context, exposes tools, runs the loop of model calls and tool results, manages state, enforces limits, records traces, and decides when the agent should continue, retry, ask, or stop. The model supplies decisions; the harness does everything else.":
-    "包在模型外的執行環境：組裝脈絡、開放工具、管理狀態、施加限制、記錄軌跡，並決定代理程式該繼續、重試、詢問，還是停止。",
+    "代理程式執行框架（agent harness）是包在語言模型外、把它變成能實際運作之代理程式的軟體。它負責組裝脈絡、開放工具、執行「模型呼叫與工具結果」的迴圈、管理狀態、施加限制、記錄軌跡，並決定代理程式該繼續、重試、詢問，還是停止。模型負責做決定，其餘一切都由執行框架處理。",
   "Information stored outside the model and selected for use in later agent steps, such as prior decisions, user preferences, task episodes, or verified facts.":
     "存放在模型之外、供後續步驟取用的資訊，例如先前的決策、使用者偏好、任務經歷或已驗證的事實。",
   "The explicit data an agent carries across steps, such as the current objective, completed actions, tool results, open questions, budgets, approvals, and artifact references.":
     "代理程式跨步驟攜帶的明確資料，例如當前目標、已完成的動作、工具結果、未解的問題、預算、核准，以及產出物的參照。",
   "An agent skill is a folder of instructions that teaches an AI agent how to do one kind of task. Its entry point is a `SKILL.md` file with a name and description, plus optional references, scripts, and assets. A compatible runtime shows the agent only the description at first and loads the full instructions when the task calls for them.":
-    "一個可被探索的程序性指令目錄，進入點是 `SKILL.md`，可另外附上參考文件、腳本與素材，讓相容的執行環境分階段載入。",
+    "代理技能是一個存放指令的資料夾，教 AI 代理程式如何完成某一類任務。它的進入點是一個帶有名稱與描述的 `SKILL.md` 檔案，另外可附上參考文件、腳本與素材。相容的執行環境一開始只讓代理程式看到描述，等任務需要時才載入完整指令。",
   "A documented analysis of how an AI system can affect people, organizations, and environments, including context, hazards, likelihood, impact, controls, residual risk, and monitoring responsibilities.":
     "一份書面分析，說明 AI 系統可能如何影響人、組織與環境，內容涵蓋情境、危害、發生機率、衝擊、控制措施、殘餘風險與監控責任。",
   "Making AI safe.": "讓 AI 變安全",
@@ -1156,11 +1156,13 @@ window.I18N_ZH_HANT = {
     "音訊編解碼器或斷詞器為音訊訊號的一小段或某項特徵所產生的離散識別碼，有時橫跨多個編碼簿。",
   "A durable, access-controlled record of security- or accountability-relevant events, including who or what acted, what changed, when it happened, and the resulting status.":
     "一份持久且受存取控管的紀錄，記載與安全或問責相關的事件，包含誰或什麼執行了動作、改了什麼、何時發生，以及結果狀態。",
-  "Automatic gradients.": "自動算梯度",
+  "An autoencoder is a neural network trained to copy its input to its output through a narrow middle layer. The encoder compresses the input into a small code, and the decoder reconstructs the input from that code. Because the code is smaller than the input, the network has to learn which features matter most.":
+    "自編碼器是一種神經網路，訓練目標是透過一個狹窄的中間層，把輸入複製到輸出。編碼器把輸入壓縮成小的編碼，解碼器再從這個編碼重建輸入。因為編碼比輸入小，網路必須學會哪些特徵最重要。",
+  "Automatic gradients.": "自動算梯度。",
   "Autograd is the part of a deep learning framework that computes derivatives for you. It records each operation on tensors during the forward pass as a graph, then applies the chain rule backward through that graph. One backward pass returns the gradient of the loss with respect to every parameter, even when there are millions.":
-    "記錄張量運算並以反向模式微分自動計算梯度的系統。PyTorch 的 autograd 會即時建構運算圖（動態圖），JAX 則採用函式轉換（grad）。這正是反向傳播得以實用的原因 —— 你只寫前向傳播，框架就把所有導數算出來。",
+    "Autograd 是深度學習框架中替你計算導數的部分。它在前向傳播時把每個張量運算記錄成一張圖，再沿著這張圖反向套用連鎖律。一次反向傳遞就能得到損失對每個參數的梯度，即使參數多達數百萬個也一樣。",
   "Automatic speech recognition (ASR) is the task of turning spoken audio into written text, also called speech-to-text. An ASR system converts the waveform into acoustic features, runs a neural network over them, and decodes the most likely word sequence. Quality is measured by word error rate, where under 5% is roughly human level for read speech.":
-    "把語音訊號轉成逐字稿的任務與系統流程，通常可附帶詞元或片段的時間戳與信心資訊。",
+    "自動語音辨識（ASR）是把口說音訊轉成文字的任務，也稱為語音轉文字。ASR 系統把波形轉成聲學特徵，用神經網路處理這些特徵，再解碼出最可能的詞序列。品質以詞錯誤率衡量，對朗讀語音而言，低於 5% 大約就是人類水準。",
   "The model generates one word at a time.": "AI 一次生成一個字",
   "A factorization in which each output token is predicted from the tokens that precede it. During generation, the selected token is appended to the sequence and becomes part of the next prediction's context.":
     "模型以先前所有詞元為條件預測下一個詞元，再把這個預測回饋為下一步的輸入。GPT、LLaMA 與 Claude 都是自迴歸模型。",
@@ -1170,14 +1172,18 @@ window.I18N_ZH_HANT = {
     "在明確的量測邊界下，使用者能取得所定義之可接受服務的互動次數或時間區間佔比。",
   "A flow-control mechanism that slows or rejects upstream work when a downstream component cannot process it safely at the current rate.":
     "一種流量控制機制：當下游元件無法以當前速率安全處理時，減緩或拒絕上游送來的工作。",
-  "How neural networks learn.": "神經網路學習的方式",
+  "How neural networks learn.": "神經網路學習的方式。",
   "Backpropagation is the algorithm that works out how much each weight in a neural network contributed to the error. It runs the chain rule backward from the loss through every layer and produces a gradient for every weight in a single backward pass. An optimizer then uses those gradients to update the weights.":
-    "一種演算法：沿著網路反向套用連鎖律，算出每個權重對誤差的貢獻有多大，再按比例調整權重",
+    "反向傳播是一種演算法，用來算出神經網路中每個權重對誤差貢獻了多少。它從損失出發，沿著每一層反向套用連鎖律，在一次反向傳遞中為每個權重產生梯度。接著由最佳化器利用這些梯度更新權重。",
   "How many examples are processed at once.": "一次餵幾筆資料",
   "The number of examples whose losses contribute to one gradient estimate before an optimizer update. Larger batches can improve hardware utilization and reduce gradient noise, but they require more memory and may need different learning-rate or scheduling choices.":
     "更新權重前，一次前向／反向傳播處理的訓練樣本數。批次越大梯度估計越穩定，但也吃更多記憶體。常見值：訓練 32-512，推論可更大。批次大小會與學習率互相影響 —— 批次加倍，學習率也加倍（線性縮放法則）。",
+  "Bayes' theorem is the rule for updating a probability when new evidence arrives. It states that `P(A|B) = P(B|A) * P(A) / P(B)`: the probability of A given B equals the probability of B given A, times the prior probability of A, divided by the overall probability of B.":
+    "貝氏定理是在新證據出現時更新機率的規則。它的內容是 `P(A|B) = P(B|A) * P(A) / P(B)`：給定 B 時 A 的機率，等於給定 A 時 B 的機率，乘以 A 的先驗機率，再除以 B 的整體機率。",
   "Overlap or information leakage between evaluation examples and data used to pretrain, tune, prompt, select, or otherwise improve the evaluated system.":
     "評測樣本與用來預訓練、微調、提示、選型或以其他方式改進受測系統的資料之間，出現重疊或資訊外洩。",
+  "The bias-variance tradeoff is the tension between two kinds of model error. Bias is error from a model too simple to capture the pattern, which is underfitting. Variance is error from a model so flexible that it changes with every training set, which is overfitting. Making a model more complex usually lowers bias and raises variance.":
+    "偏差與變異的權衡是兩種模型誤差之間的拉扯。偏差是模型太簡單、抓不到樣式所造成的誤差，也就是欠擬合。變異是模型太有彈性、隨每個訓練集而改變所造成的誤差，也就是過度擬合。讓模型更複雜，通常會降低偏差、提高變異。",
   "A lexical ranking function that scores a document from query-term matches while accounting for term rarity, repeated occurrences, and document length.":
     "一種詞彙式排序函式：依查詢詞的匹配情形為文件評分，同時考量詞的稀有度、重複出現次數與文件長度。",
   "A subword-tokenization method that repeatedly merges frequent adjacent units to construct a fixed vocabulary from training text.":
@@ -1190,7 +1196,7 @@ window.I18N_ZH_HANT = {
   "Intermediate reasoning used to decompose a task before producing an answer. A prompt can request a visible rationale, while some systems use internal reasoning that is not returned to the user.":
     "一種提示技巧：要求模型把推理步驟寫出來。因為每一步都會成為下一個詞元生成的條件，多步驟問題的正確率因此提升",
   "A checkpoint is a saved snapshot of state that lets a long-running process resume from a known point instead of starting over. In model training, a checkpoint stores the weights, optimizer state, scheduler state, and current step. In agent and workflow systems, it stores the operational state and references to the artifacts produced so far.":
-    "一份持久快照，用來從已知的邊界恢復。在工作流程中它保存運行狀態與產出物參照；在模型訓練中則可保存參數、最佳化器狀態、排程器狀態與訓練進度位置。",
+    "檢查點是一份儲存下來的狀態快照，讓長時間執行的流程能從已知的位置恢復，而不必從頭開始。在模型訓練中，檢查點保存權重、最佳化器狀態、排程器狀態與目前步數。在代理程式與工作流程系統中，它保存執行狀態，以及目前為止已產出之產出物的參照。",
   "A serving technique that divides a long prompt's prefill work into smaller schedulable pieces so prompt processing can interleave with decode work from other requests.":
     "一種服務技巧：把長提示的預填工作切成較小、可排程的片段，讓提示處理能與其他請求的解碼工作交錯進行。",
   "Splitting documents into pieces.": "把文件切成小塊",
@@ -1198,9 +1204,11 @@ window.I18N_ZH_HANT = {
     "在做嵌入以供檢索之前，先把文字切成片段。切塊大小決定搜尋結果的顆粒度：太小會失去脈絡，太大會稀釋相關性。常見策略：固定長度加重疊、依句子切，或語意切分。典型大小為 256-512 個詞元，重疊 10-20%。",
   "A reliability control that temporarily stops calls to a dependency after failures cross a threshold, then probes whether the dependency has recovered.":
     "一種可靠性控制：當對某依賴的失敗次數越過門檻後暫停呼叫，之後再探測它是否已恢復。",
-  "A neural network for images.": "處理圖片的 AI",
+  "CLIP score is a metric for how well a generated image matches its text prompt. It embeds the image and the prompt with a CLIP model and takes the cosine similarity of the two vectors. A higher score means closer agreement between picture and text. It measures prompt adherence, not image quality.":
+    "CLIP 分數是衡量生成圖片與其文字提示詞吻合程度的指標。它用 CLIP 模型為圖片與提示詞產生嵌入，再取兩個向量的餘弦相似度。分數越高，代表圖片與文字越一致。它衡量的是對提示詞的遵循程度，而不是圖片品質。",
+  "A neural network for images.": "處理圖片的神經網路。",
   "A convolutional neural network (CNN) is a neural network that slides small learned filters over its input to detect local patterns. Early layers find edges and textures; deeper layers combine them into shapes and objects. Because one filter is reused at every position, a CNN needs far fewer weights than a fully connected network. LeNet-5 had about 60,000.":
-    "使用卷積運算（讓濾波器在輸入上滑動）偵測局部樣式的神經網路。層層堆疊的卷積會依序偵測越來越複雜的特徵：邊緣、紋理、物體。",
+    "卷積神經網路（CNN）是一種神經網路，讓學習得到的小型濾波器在輸入上滑動，以偵測局部樣式。前面的層找出邊緣與紋理，較深的層再把它們組合成形狀與物體。因為同一個濾波器在每個位置都重複使用，CNN 所需的權重遠少於全連接網路。LeNet-5 大約只有 60,000 個。",
   "An agent specialized for software work that can inspect a repository, edit files, run development tools, and use their outputs to advance a scoped engineering task.":
     "專門處理軟體工作的代理程式，能檢視程式庫、編輯檔案、執行開發工具，並用工具輸出推進一項界定好的工程任務。",
   "A deliberate operation that semantically counteracts a completed side effect when the original operation cannot be rolled back atomically.":
@@ -1210,28 +1218,28 @@ window.I18N_ZH_HANT = {
   "Reducing the token footprint of source material while attempting to preserve the information required for a later model decision.":
     "縮減素材所佔的詞元量，同時盡量保住模型後續決策所需的資訊。",
   "Context engineering is the practice of deciding what information goes into a language model's context window at each step, and in what order. That covers system instructions, retrieved documents, tool definitions, conversation history, examples, and state. The window is limited, so every component competes for space: more tool definitions leave less room for history.":
-    "設計每一步提供給模型的完整資訊環境，包含指令、選定的檔案、檢索到的證據、工具結果、範例、狀態與輸出限制。",
+    "脈絡工程是決定每一步要把哪些資訊、以什麼順序放進語言模型脈絡視窗的實務做法。內容涵蓋系統指令、檢索到的文件、工具定義、對話歷史、範例與狀態。視窗大小有限，所以每個組成部分都在搶空間：工具定義越多，留給對話歷史的空間就越少。",
   "How much the model remembers.": "AI 能記住多少東西",
   "The maximum token capacity available to one model inference under a specific model and API contract. The capacity may include system instructions, messages, retrieved content, tool exchanges, and generated output, with provider-specific accounting and output limits.":
     "單次 API 呼叫能容納的最大詞元數（輸入加輸出）。它不是記憶 —— 而是每次呼叫都會歸零的固定大小緩衝區",
   "A serving scheduler that adds and removes generation requests at iteration boundaries instead of waiting for every request in a fixed batch to finish.":
     "一種服務排程器：在每次迭代的邊界加入或移除生成請求，而不必等固定批次裡的所有請求都跑完。",
-  "Learning by comparison.": "靠比較來學習",
+  "Learning by comparison.": "靠比較來學習。",
   "Contrastive learning trains a model by comparison instead of labels: it pulls the embeddings of matching pairs together and pushes non-matching pairs apart. CLIP is the best-known example. It learned from 400 million image and caption pairs, treating each image's own caption as the match and every other caption in the batch as a mismatch.":
-    "訓練時在嵌入空間裡把相似的配對拉近、不相似的配對推遠。CLIP 就是這樣做：用配對的圖文與不配對的圖文互相對照。",
-  "How similar two vectors are.": "兩個向量有多像",
+    "對比學習靠比較而非標籤來訓練模型：把相配配對的嵌入拉近，把不相配的配對推遠。最知名的例子是 CLIP。它從 4 億組圖片與說明文字配對中學習，把每張圖片自己的說明文字當作相配，批次中其他所有說明文字都當作不相配。",
+  "How similar two vectors are.": "兩個向量有多像。",
   "Cosine similarity measures how closely two vectors point in the same direction. It is the dot product of the vectors divided by the product of their lengths, and it ranges from -1 (opposite) through 0 (unrelated) to 1 (same direction). It ignores magnitude, which makes it the usual way to compare text embeddings.":
-    "兩個向量夾角的餘弦值：dot(a, b) / (||a|| * ||b||)。範圍從 -1（方向相反）到 1（方向相同）。忽略長度，只在乎方向。嵌入與語意搜尋的標準相似度指標。",
+    "餘弦相似度衡量兩個向量指向同一方向的程度。它是兩個向量的內積除以兩者長度的乘積，範圍從 -1（方向相反）經過 0（無關）到 1（方向相同）。它忽略向量大小，因此是比較文字嵌入的常用方法。",
   "Total system cost divided by the number of tasks that satisfy a defined success criterion, including retries, failed runs, tool use, and evaluation overhead.":
     "系統總成本除以達成既定成功標準的任務數；重試、失敗的執行、工具使用與評測開銷都要計入成本。",
   "Attention in which the query representation comes from one sequence or representation while keys and values come from another.":
     "一種注意力：query 表示來自某一個序列或表示，key 與 value 則來自另一個。",
-  "The classification loss.": "分類用的損失函式",
+  "The classification loss.": "分類用的損失函式。",
   "Cross-entropy is the loss function most classifiers and language models are trained with. It is the negative log of the probability the model gave to the correct answer, so confident correct predictions cost little and confident wrong ones cost a lot. Assigning 0.9 to the right class costs about 0.105; assigning 0.1 costs about 2.303.":
-    "衡量兩個機率分布的差距。分類任務為 -sum(y_true * log(y_pred))；語言模型則是正確下一個詞元的負對數機率。越低越好。困惑度就是 exp(交叉熵)。",
-  "GPU programming.": "GPU 程式設計",
+    "交叉熵是大多數分類器與語言模型訓練時使用的損失函式。它是模型給正確答案之機率的負對數，所以有把握且答對的預測代價很小，有把握卻答錯的預測代價很大。給正確類別 0.9 的機率，代價約為 0.105；只給 0.1，代價約為 2.303。",
+  "GPU programming.": "GPU 程式設計。",
   "CUDA (Compute Unified Device Architecture) is NVIDIA's platform and programming model for running general-purpose code on NVIDIA GPUs. Deep learning frameworks such as PyTorch and TensorFlow call CUDA libraries to run tensor operations in parallel on the GPU, which is why most model training runs on NVIDIA cards with a compatible CUDA version.":
-    "NVIDIA 的平行運算平台。讓你把矩陣運算同時丟到數千個 GPU 核心上執行。PyTorch 與 TensorFlow 底層都用 CUDA。",
+    "CUDA（Compute Unified Device Architecture）是 NVIDIA 的平台與程式設計模型，用來在 NVIDIA GPU 上執行通用程式碼。PyTorch 與 TensorFlow 等深度學習框架會呼叫 CUDA 函式庫，在 GPU 上平行執行張量運算，這也是為什麼大多數模型訓練都在搭配相容 CUDA 版本的 NVIDIA 顯示卡上進行。",
   "Making more training data.": "生出更多訓練資料",
   "Creating modified examples, such as transformed images, perturbed audio, or paraphrased text, to increase training diversity without collecting entirely new source data. It can reduce overfitting when the transformation preserves the task signal.":
     "對既有資料做修改後複製（旋轉圖片、加雜訊、改寫句子），在不蒐集新資料的前提下增加訓練集多樣性，可減少過度擬合。",
@@ -1255,11 +1263,13 @@ window.I18N_ZH_HANT = {
     "針對一份資料集所寫的結構化文件，涵蓋動機、組成、蒐集過程、前處理、用途、散布、維護與已知限制。",
   "Passing the remaining end-to-end time budget to downstream calls so each dependency knows how long the original request can still usefully wait.":
     "把端到端剩餘的時間預算往下游呼叫傳遞，讓每個依賴都知道原始請求還能有意義地等多久。",
+  "A decision tree is a model that makes predictions by asking a sequence of yes-or-no questions about the input, like a flowchart. Each internal node tests one feature against a threshold, each branch is an answer, and each leaf gives a prediction. Decision trees are built top-down by choosing, at each node, the split that best separates the data.":
+    "決策樹是一種模型，像流程圖一樣，對輸入依序提出一連串是非題來做預測。每個內部節點拿一個特徵與門檻值比較，每條分支是一個答案，每個葉節點給出一個預測。決策樹由上而下建構，在每個節點選擇最能把資料分開的切分方式。",
   "The iterative stage of autoregressive inference that generates new tokens one step at a time after the input prefix has been processed.":
     "自迴歸推論中的迭代階段：輸入前綴處理完之後，一步一個詞元地生成新內容。",
-  "The output side of a model.": "負責輸出的那半",
+  "The output side of a model.": "模型負責輸出的那一側。",
   "A decoder is the part of a model that turns an internal representation into output, usually one token at a time. In a transformer, a decoder block uses masked self-attention so each position sees only earlier positions. GPT-style language models are decoder-only: a single stack that reads the prompt and predicts the next token.":
-    "在 Transformer 中，解碼器使用因果（遮罩）自注意力，每個位置只能看到前面的位置。GPT 只有解碼器，BERT 只有編碼器，T5 兩者都有。",
+    "解碼器是模型中把內部表示轉換成輸出的部分，通常一次產生一個詞元。在 Transformer 中，解碼器區塊使用遮罩自注意力，讓每個位置只能看到前面的位置。GPT 這類語言模型是僅含解碼器的架構：單一堆疊同時讀取提示詞並預測下一個詞元。",
   "The algorithm that converts a model's sequence of next-token scores into selected tokens and a completed output.":
     "把模型輸出的下一個詞元分數序列，轉換成選定詞元與完整輸出的演算法。",
   "Using independent preventive, detective, and corrective controls at several system boundaries so one failed control does not determine the outcome.":
@@ -1268,9 +1278,9 @@ window.I18N_ZH_HANT = {
     "把一項界定好的子任務指派給另一個人或代理程式，同時交付所需的脈絡、權限、輸出契約與回報條件。",
   "First-stage retrieval that embeds queries and candidates into vector representations and ranks candidates by a similarity function.":
     "第一階段檢索：把查詢與候選項嵌入成向量表示，再依相似度函式為候選項排序。",
-  "A model that generates images from noise.": "從雜訊生出圖片的 AI",
+  "A model that generates images from noise.": "從雜訊生成圖片的模型。",
   "A diffusion model is a generative model that creates data by removing noise step by step. During training, real samples are corrupted with Gaussian noise over many small steps, often 1,000, and a neural network learns to predict the noise that was added. To generate, it starts from pure noise and denoises repeatedly until a clean sample remains.":
-    "訓練來反轉逐步加噪過程的模型 —— 它學會預測並移除雜訊，生成時則從純雜訊出發，反覆去噪",
+    "擴散模型是一種生成模型，透過一步步移除雜訊來生成資料。訓練時，真實樣本會在許多小步驟中（通常是 1,000 步）被高斯雜訊破壞，神經網路則學習預測被加入的雜訊。生成時，它從純雜訊出發反覆去噪，直到剩下乾淨的樣本。",
   "A serving architecture that runs prefill and decode work in separately provisioned worker pools and transfers the required attention state between them.":
     "一種服務架構：預填與解碼工作跑在各自配置的工作單元池裡，並在兩者之間傳輸所需的注意力狀態。",
   "A difference between the data distribution used to build or evaluate a system and the distribution it encounters after deployment.":
@@ -1278,21 +1288,27 @@ window.I18N_ZH_HANT = {
   "Preference training without a separate reward-model stage.": "更簡單的 RLHF",
   "A preference-optimization objective that trains a policy directly from preferred and rejected response pairs relative to a reference policy. It avoids running an explicit reward model and reinforcement-learning loop during this stage.":
     "一種訓練方法，完全跳過獎勵模型 —— 直接最佳化語言模型，讓它在成對的人類偏好中偏好較好的那個回應",
-  "Randomly turning off activations.": "隨機關掉一些神經元",
+  "DQN (deep Q-network) is a reinforcement learning algorithm that uses a neural network to estimate the value of each action in each state. It is Q-learning with a network in place of the lookup table, plus two additions that keep training stable: a replay buffer of past experience and a separate, slowly updated target network.":
+    "DQN（深度 Q 網路）是一種強化學習演算法，用神經網路估計每個狀態下每個動作的價值。它就是以網路取代查找表的 Q-learning，再加上兩項讓訓練保持穩定的機制：儲存過往經驗的重播緩衝區，以及一個獨立、緩慢更新的目標網路。",
+  "Randomly turning off activations.": "隨機關掉一些激活值。",
   "Dropout is a regularization method that sets a random fraction of a layer's activations to zero on each training step. With a rate of 0.5, half the units are dropped on every forward pass, so the network cannot depend on any single unit. At inference, dropout is switched off and every unit is used.":
-    "訓練時隨機把一部分激活值設為零，逼網路不去依賴任何單一神經元。推論時關閉。簡單但有效的正則化手段。",
+    "Dropout 是一種正則化方法，在每個訓練步驟中把某一層隨機一部分的激活值設為零。比率為 0.5 時，每次前向傳播都會丟掉一半的單元，網路因此無法依賴任何單一單元。推論時會關閉 dropout，所有單元都會被使用。",
   "Running a workflow so its state and completed steps survive process crashes, restarts, or long waits without redoing confirmed side effects.":
     "以某種方式執行工作流程，使其狀態與已完成的步驟能撐過行程崩潰、重啟或長時間等待，而不必重做已確認的副作用。",
   "A runtime policy that forms inference batches from queued requests according to compatible shapes, maximum size, priority, and allowed queue delay.":
     "一種執行期政策：依相容的張量形狀、最大批次大小、優先序與可容忍的排隊延遲，把佇列中的請求組成推論批次。",
+  "EAGLE-3 is a speculative decoding method that speeds up text generation from a large language model without changing its output distribution. A small draft network, trained on the large model's own hidden states, proposes several tokens ahead, and the large model checks them all in one forward pass. Accepted tokens are kept and the first rejected one is resampled.":
+    "EAGLE-3 是一種推測解碼方法，能在不改變大型語言模型輸出分布的前提下加快文字生成。一個以大模型自身隱藏狀態訓練出來的小型草稿網路會先提出往後數個詞元，再由大模型在一次前向傳播中全部檢查。被接受的詞元保留下來，第一個被拒絕的詞元則重新取樣。",
   "Combining raw or low-level representations from several modalities before most task-specific modeling occurs.":
     "在多數任務專屬的建模發生之前，就先把來自數個模態的原始或低階表示結合起來。",
-  "A matrix property used in PCA.": "PCA 用到的某個數學東西",
+  "A matrix property used in PCA.": "PCA 會用到的矩陣性質。",
   "An eigenvalue is the factor by which a matrix stretches one of its eigenvectors. If `A v = λ v` for a nonzero vector `v`, the matrix changes the length of `v` but not its direction, and `λ` is the eigenvalue. The matrix `[[2, 0], [0, 3]]` has eigenvalues 2 and 3, one for each axis.":
-    "對矩陣 A 而言，特徵值 lambda 滿足 Av = lambda*v（v 為某個向量）。它代表矩陣在該方向上把向量放大多少。特徵值大 = 資料變異量高的方向。",
-  "A vector that represents meaning.": "把文字變成數字的某種 AI 魔法",
+    "特徵值是矩陣把它某個特徵向量拉伸的倍數。若對某個非零向量 `v` 有 `A v = λ v`，矩陣只改變 `v` 的長度而不改變其方向，而 `λ` 就是特徵值。矩陣 `[[2, 0], [0, 3]]` 的特徵值為 2 與 3，每個軸各一個。",
+  "A vector that represents meaning.": "代表意義的向量。",
   "An embedding is a list of numbers, a dense vector, that represents the meaning of a piece of data such as a word, sentence, image, or user. A model learns the mapping so that similar items land close together. Text embedding models typically output 384 to 3,072 numbers per input, and you compare them with cosine similarity.":
-    "一種學習得到的映射，把離散項目（詞、圖片、使用者）對應到連續空間中的稠密向量，相似的項目會落在相近的位置",
+    "嵌入是一串數字，也就是一個稠密向量，用來代表一段資料的意義，例如一個詞、一個句子、一張圖片或一位使用者。模型學會這個映射，讓相似的項目落在相近的位置。文字嵌入模型通常為每筆輸入輸出 384 到 3,072 個數字，並用餘弦相似度互相比較。",
+  "An embedding model is a model that converts text, or images and audio, into a fixed-length vector of numbers that captures meaning. Similar inputs get nearby vectors. Unlike a chat model, it outputs no text: you send a passage and receive one vector, typically 384 to 3,072 numbers long. Embedding models power semantic search and RAG.":
+    "嵌入模型是把文字（或圖片與音訊）轉換成捕捉其意義之固定長度數字向量的模型。相似的輸入會得到相近的向量。與聊天模型不同，它不輸出文字：你送進一段文字，拿回一個向量，長度通常是 384 到 3,072 個數字。語意搜尋與 RAG 都靠嵌入模型驅動。",
   "The input side of a model.": "負責輸入的那半",
   "A component that transforms input into a representation. A transformer encoder commonly uses non-causal self-attention, subject to any masks, so each position can incorporate context from across the input.":
     "在 Transformer 中，編碼器使用雙向自注意力，每個位置都能看到所有位置。BERT 只有編碼器。適合理解類任務（分類、命名實體識別），但不適合生成。",
@@ -1315,24 +1331,26 @@ window.I18N_ZH_HANT = {
   "Give the model a few examples in the prompt.": "先給 AI 幾個例子",
   "In-context learning that includes a small set of demonstrations before the target input so the model can infer the desired task, format, or decision boundary.":
     "在請模型執行任務前，先在提示詞裡放少量輸入輸出範例，通常 3 到 5 個。模型會依這些範例做樣式比對，理解你要的格式與行為。與零樣本（不給範例）和微調（把上千筆範例烙進權重）相對。",
-  "Training a model on your data.": "用你自己的資料訓練 AI",
+  "Training a model on your data.": "用你的資料訓練模型。",
   "Fine-tuning means continuing to train an already pretrained model on a smaller, task-specific dataset so it adapts to a new task, style, or format. You can update all the weights or only a small added set. LoRA, the most common lightweight method, trains less than 1% of the parameters.":
-    "以預訓練模型的權重為起點，在較小的、特定任務的資料集上繼續訓練。只會更新既有權重，不會從零加入新知識",
+    "微調是指拿一個已經預訓練好的模型，在較小的、特定任務的資料集上繼續訓練，讓它適應新的任務、風格或格式。你可以更新全部權重，也可以只更新一小組額外加入的權重。最常見的輕量方法 LoRA 訓練的參數不到 1%。",
   "A test that can pass and fail across equivalent runs without a relevant change to the code or intended test environment.":
     "一個測試在等價的多次執行中時而通過、時而失敗，而程式碼或預期的測試環境並沒有相關改動。",
   "FlashAttention is a faster, more memory-efficient way to compute exact attention on a GPU. Standard attention builds the full matrix of scores between every pair of tokens, which grows with the square of the sequence length. FlashAttention processes that matrix in small tiles that fit in fast on-chip memory and never stores the whole thing.":
-    "一種精確的注意力演算法：用分塊計算減少加速器各層記憶體之間的資料搬運，同時避免在高頻寬記憶體中具體化完整的注意力矩陣。",
+    "FlashAttention 是在 GPU 上計算精確注意力的一種更快、更省記憶體的方法。標準注意力會建出每一對詞元之間完整的分數矩陣，大小隨序列長度的平方成長。FlashAttention 把這個矩陣切成能放進晶片上高速記憶體的小區塊來處理，從不儲存整個矩陣。",
   "A model using tools.": "會用工具的 AI",
   "A provider or application interface through which a model emits a structured request naming a tool and its arguments. Application code validates the request, performs the operation, and can return the result for another model step.":
     "讓 LLM 提出執行外部函式請求的結構化方式。你用 JSON Schema 定義工具，模型輸出結構化 JSON 指明要呼叫哪個函式、帶什麼參數，由你的程式執行，再把結果送回模型。這與代理程式不同 —— 函式呼叫是機制，代理程式是那個迴圈。",
-  "Two neural networks competing during training.": "兩個 AI 互相對打",
+  "Two neural networks competing during training.": "訓練時互相競爭的兩個神經網路。",
   "A GAN (generative adversarial network) is a generative model made of two networks trained against each other. The generator turns random noise into fake samples and the discriminator tries to tell fakes from real data. Training ends, in theory, when the discriminator can do no better than chance and outputs 0.5 for everything.":
-    "生成器網路試圖造出逼真的資料，判別器網路試圖分辨真假。兩者一起訓練：生成器越來越會騙過判別器，判別器也越來越會抓假貨。",
+    "GAN（生成對抗網路）是由兩個互相對抗訓練的網路組成的生成模型。生成器把隨機雜訊轉成假樣本，判別器則試圖分辨假樣本與真實資料。理論上，當判別器的表現不比亂猜好、對所有輸入都輸出 0.5 時，訓練就結束了。",
+  "Goodhart's law says that when a measure becomes a target, it ceases to be a good measure. Once people or algorithms are rewarded for a number, they find ways to raise the number that do not improve the thing it was meant to track. A model trained to maximize a rating can learn flattery instead of helpfulness.":
+    "古德哈特定律說：當一項指標變成目標，它就不再是好的指標。一旦人或演算法因某個數字而獲得獎勵，就會找到方法拉高這個數字，卻沒有改善這個數字原本要追蹤的事物。一個被訓練來最大化評分的模型，學到的可能是奉承而不是真正的幫助。",
   "The rate of completed requests that satisfy defined service constraints, such as both time-to-first-token and per-token latency objectives, under a stated workload.":
     "在既定工作負載下，達成所定義服務限制（例如首詞元時間與每詞元延遲兩項目標）的完成請求速率。",
-  "A generic name for any chatbot.": "ChatGPT」或「那個 AI",
+  "A generic name for any chatbot.": "任何聊天機器人的通稱。",
   "GPT stands for Generative Pre-trained Transformer. It is a decoder-only transformer trained to predict the next token in text, then adapted to follow instructions. Generative means it produces output, pre-trained means it first learns from a large general corpus, and transformer names the architecture. OpenAI's GPT models are the best-known family.":
-    "Generative Pre-trained Transformer（生成式預訓練 Transformer）—— 一種特定架構，以僅含解碼器的 Transformer 在大型文字語料上訓練，用來預測下一個詞元",
+    "GPT 是 Generative Pre-trained Transformer（生成式預訓練 Transformer）的縮寫。它是僅含解碼器的 Transformer，先訓練來預測文字中的下一個詞元，再調整成能遵循指示。Generative（生成式）表示它會產生輸出，pre-trained（預訓練）表示它先從大型通用語料中學習，Transformer 則是架構的名稱。OpenAI 的 GPT 模型是最知名的一族。",
   "Preserving a bounded core service when capacity or dependencies are impaired by reducing optional quality, features, freshness, or workload instead of failing every request.":
     "當容量或依賴受損時，靠降低非必要的品質、功能、新鮮度或工作量來保住一項有界的核心服務，而不是讓每個請求都失敗。",
   "The slope of the loss.": "斜率",
@@ -1342,9 +1360,9 @@ window.I18N_ZH_HANT = {
     "先把數個微批次的梯度加總或平均起來，再執行一次最佳化器更新。",
   "Limiting gradient values or their combined norm before an optimizer update when they exceed a chosen threshold.":
     "當梯度值或其整體範數超過選定門檻時，在最佳化器更新前先加以限制。",
-  "Walking downhill on the loss surface.": "AI 進步的方式",
+  "Walking downhill on the loss surface.": "沿著損失曲面往下走。",
   "Gradient descent is the algorithm that trains most machine learning models. It computes the gradient of the loss with respect to each weight, then moves every weight a small step in the opposite direction: `w = w - learning_rate * gradient`. Repeated thousands of times, the steps walk the model downhill toward lower loss.":
-    "一種最佳化演算法：朝著能讓損失函式下降最快的方向調整參數，就像在高維地形裡一路往下走",
+    "梯度下降是訓練大多數機器學習模型的演算法。它計算損失對每個權重的梯度，再把每個權重往反方向移動一小步：`w = w - learning_rate * gradient`。重複數千次之後，這些步伐會帶著模型一路往下走向更低的損失。",
   "Connecting a generated answer or action to evidence, state, or observations that the system can identify and check.":
     "把生成的答案或動作，連結到系統能夠指認並查核的證據、狀態或觀測結果。",
   "Safety filters around a model.": "AI 的安全過濾器",
@@ -1358,12 +1376,12 @@ window.I18N_ZH_HANT = {
   "An approximate-nearest-neighbor index that organizes vectors in layered proximity graphs and searches from coarse upper layers toward detailed lower layers.":
     "一種近似最近鄰索引：把向量組織成分層的鄰近圖，搜尋時從粗略的上層往細緻的下層推進。",
   "Human-in-the-loop (HITL) means a person reviews, corrects, or approves what an AI system does at defined points instead of letting it run fully on its own. A typical setup lets an agent handle routine work automatically and pauses for human approval before irreversible steps such as sending money or deleting data.":
-    "一種工作流程設計：在 AI 驅動流程的特定節點上，由人提供判斷、修正、核准或升級處理。",
+    "人機協作（HITL）是指在預先定義的節點由人審查、修正或核准 AI 系統所做的事，而不是讓它完全自行運作。典型的設置是讓代理程式自動處理例行工作，並在不可逆的步驟（例如匯款或刪除資料）之前暫停，等待人工核准。",
   "Retrieval that combines signals from different methods, commonly lexical matching and dense-vector similarity, before merging or reranking results.":
     "結合不同方法訊號的檢索，常見的是詞彙匹配加上密集向量相似度，再把結果合併或重排序。",
-  "A setting you tune.": "你要調的那些設定",
+  "A setting you tune.": "你要調的設定。",
   "A hyperparameter is a setting you choose before or during training, as opposed to a value the model learns from data. Learning rate, batch size, number of layers, dropout rate, and sampling temperature are typical hyperparameters. They control how the model is built and trained, and you tune them by comparing runs on a validation set.":
-    "訓練前就要設定、用來控制訓練過程本身的值：學習率、批次大小、層數、dropout 比率。與模型參數（權重）不同，這些不是從資料學來的。",
+    "超參數是你在訓練前或訓練期間選定的設定，與模型從資料中學到的值不同。學習率、批次大小、層數、dropout 比率與取樣溫度都是典型的超參數。它們控制模型的建構與訓練方式，你可以在驗證集上比較不同次執行的結果來調整它們。",
   "The property that repeating the same operation with the same identity does not create additional side effects beyond the first successful application.":
     "一種性質：以相同身分重複執行同一個操作，除了第一次成功套用之外，不會再產生額外的副作用。",
   "A model-specific visual unit represented as a vector or discrete code, commonly derived from an image patch, region, or learned visual-codebook entry.":
@@ -1374,12 +1392,14 @@ window.I18N_ZH_HANT = {
     "一套協調一致的流程，用來偵測、分析、控制、復原、對外溝通事件，並從中學習；事件指的是威脅服務、資料、人身安全或資安的狀況。",
   "A prompt-injection attack delivered through content the system retrieves or observes, such as a webpage, document, email, image text, or tool result, rather than directly through the user's instruction.":
     "一種提示注入攻擊：攻擊內容不是直接來自使用者的指令，而是藏在系統檢索或觀測到的內容裡，例如網頁、文件、電子郵件、影像中的文字或工具結果。",
-  "Assumptions built into a learning system.": "沒聽過這個詞",
+  "Assumptions built into a learning system.": "內建在學習系統裡的假設。",
   "Inductive bias is the set of assumptions a learning algorithm makes so it can generalize beyond its training data. A convolutional network assumes nearby pixels are related and that a pattern means the same thing anywhere in the image. Without some such assumption, a model could fit the training data in endless ways and have no reason to prefer one.":
-    "內建在模型架構裡的假設。CNN 假設局部樣式重要（卷積），RNN 假設順序重要（依序處理），Transformer 假設任何東西都可能與任何東西有關（注意力）。選對偏好能讓模型用更少資料學得更快。",
+    "歸納偏差是學習演算法為了能在訓練資料之外泛化而做出的一組假設。卷積網路假設相鄰像素彼此相關，且同一個樣式出現在圖片任何位置都代表相同的意思。少了這類假設，模型可以用無窮多種方式擬合訓練資料，卻沒有理由偏好其中任何一種。",
   "Running a trained model.": "跑模型",
   "Executing a trained model to produce predictions, scores, embeddings, or generated tokens without performing an ordinary training update to its parameters.":
     "用訓練好的模型對新資料做預測，不會更新權重。這就是你在生產環境做的事：送進輸入，取得輸出。",
+  "Information theory is the branch of mathematics that measures information as surprise. An event with probability p carries `-log2(p)` bits: the less likely it is, the more you learn. Entropy is the average surprise of a distribution. A fair coin has 1 bit of entropy; a coin that lands heads 99% of the time has about 0.08 bits.":
+    "資訊理論是把資訊當作「意外程度」來衡量的數學分支。機率為 p 的事件帶有 `-log2(p)` 位元：越不可能發生，你學到的就越多。熵是一個分布的平均意外程度。公平的硬幣有 1 位元的熵；99% 機率擲出正面的硬幣只有約 0.08 位元。",
   "A model capability to map natural-language directions and supplied context to behavior that satisfies the stated task and constraints.":
     "模型把自然語言指示與所給脈絡，對應成能滿足指定任務與限制之行為的能力。",
   "A rule set for resolving conflicts among instructions from sources with different authority, such as application policy, users, and untrusted retrieved content.":
@@ -1391,11 +1411,15 @@ window.I18N_ZH_HANT = {
   "A NumPy-like system for accelerated machine learning.": "Google 的機器學習框架",
   "A Python library for transforming numerical functions with automatic differentiation, compilation, vectorization, and parallel execution across accelerators. Its transformations work best with explicit state and functional-style code.":
     "與 NumPy 相容的函式庫，額外提供自動微分（grad）、即時編譯（jit）、自動向量化（vmap）與多裝置平行化（pmap）。與 PyTorch 的物件導向風格不同，JAX 是純函式式的 —— 沒有隱藏狀態，也不做原地修改。Google DeepMind 用它做 AlphaFold、Gemini 與大規模研究。",
+  "JSON-RPC is a lightweight protocol for calling a function on another program by sending a small JSON message. A request names a method, passes parameters, and carries an id; the response returns a result or an error under the same id. It does not depend on any transport and works over HTTP, WebSockets, or standard input and output.":
+    "JSON-RPC 是一種輕量協定，透過傳送一則小型 JSON 訊息來呼叫另一個程式上的函式。請求會指明方法名稱、傳入參數，並帶有一個 id；回應則在同一個 id 下回傳結果或錯誤。它不依賴任何傳輸方式，可以透過 HTTP、WebSocket 或標準輸入輸出運作。",
+  "k-nearest neighbors (k-NN) is an algorithm that predicts the label of a new point by looking at the k closest points in the training data. For classification it takes a majority vote among those neighbours; for regression it averages their values. There is no training step: the model is the stored dataset.":
+    "k 近鄰（k-NN）是一種演算法，透過查看訓練資料中最接近的 k 個點來預測新資料點的標籤。做分類時，它在這些鄰居之間多數決；做回歸時，則取它們數值的平均。它沒有訓練步驟：模型就是儲存下來的資料集。",
   "Training a student model to reproduce selected behavior or output distributions from a more capable teacher, often alongside ordinary target labels.":
     "訓練一個學生模型，去重現能力更強的教師模型所選定的行為或輸出分布，通常會與一般的目標標籤一併使用。",
-  "A cache that makes token generation faster.": "讓推論變快",
+  "A cache that makes token generation faster.": "讓詞元生成變快的快取。",
   "A KV cache stores the attention keys and values a transformer has already computed for earlier tokens, so each new token only needs its own computation instead of reprocessing the whole sequence. It is what makes text generation fast. The cost is memory: for a 70-billion-parameter Llama model it is about 10 GB at 32,000 tokens.":
-    "自迴歸生成時，把先前詞元的 key 與 value 矩陣快取起來，避免每一步重算。用記憶體換速度，是 LLM 快速推論的關鍵。",
+    "KV 快取儲存 Transformer 已經為先前詞元算好的注意力 key 與 value，讓每個新詞元只需做自己的計算，不必重新處理整個序列。這就是文字生成能變快的原因。代價是記憶體：對 700 億參數的 Llama 模型而言，32,000 個詞元時約需 10 GB。",
   "Processing modalities through separate encoders or predictors and combining their high-level representations, scores, or decisions near the task output.":
     "讓各模態各自通過獨立的編碼器或預測器，再在接近任務輸出的地方，把它們的高階表示、分數或決策結合起來。",
   "A model's hidden representation space.": "那個藏起來的表示法",
@@ -1408,6 +1432,10 @@ window.I18N_ZH_HANT = {
     "一套政策：隨著訓練推進，依步數、輪數、指標或預先定義的曲線調整最佳化器的學習率。",
   "Giving a model, agent, tool, or user only the permissions required for the current task, for only as long as those permissions are needed.":
     "只給模型、代理程式、工具或使用者當前任務所需的權限，而且只在需要的期間內給。",
+  "Lemmatization is a text preprocessing step that reduces each word to its dictionary form, called the lemma. It uses the word's part of speech and a vocabulary or morphological analyzer, so \"ran\" becomes \"run\" and \"better\" becomes \"good\". Unlike stemming, the result is always a real word.":
+    "詞形還原是一個文字前處理步驟，把每個詞還原成它的字典形式，稱為詞元原形（lemma）。它會利用詞的詞性以及詞彙表或詞形分析器，所以「ran」會變成「run」，「better」會變成「good」。與詞幹提取不同，結果一定是真正存在的詞。",
+  "Linear regression is a model that predicts a number by fitting a straight line, or a flat plane with several inputs, through the data. For one input the model is `y = w * x + b`, where `w` is the slope and `b` is the intercept. Training finds the values that make the squared errors as small as possible.":
+    "線性回歸是一種模型，透過在資料中擬合一條直線（或在有多個輸入時擬合一個平面）來預測數值。只有一個輸入時，模型是 `y = w * x + b`，其中 `w` 是斜率，`b` 是截距。訓練就是找出能讓平方誤差盡可能小的值。",
   "The brain of an AI application.": "AI」或「那顆大腦",
   "A language model with enough capacity and broad training to perform many language tasks through prompting or adaptation. Most current LLMs use transformer architectures and sequence-prediction objectives, but size thresholds, data sources, and training recipes vary.":
     "以 Transformer 為基礎的神經網路，訓練目標是預測序列中的下一個詞元，擁有數十億參數，並在網路規模的文字資料上訓練",
@@ -1415,8 +1443,10 @@ window.I18N_ZH_HANT = {
     "用語言模型依評分準則，為另一個系統的輸出評分、比較、分類或評論。",
   "Deliberately rejecting, dropping, or cancelling selected work at one or more overload boundaries when demand exceeds the capacity available to produce useful results.":
     "當需求超過可用來產出有效結果的容量時，在一個或多個過載邊界上刻意拒絕、丟棄或取消部分工作。",
+  "Logistic regression is a classification model that predicts the probability of a yes-or-no outcome. It computes a weighted sum of the input features, then passes it through the sigmoid function, which squashes any number into the range 0 to 1. A weighted sum of 0 gives a probability of 0.5, and a sum of 2 gives about 0.88.":
+    "邏輯回歸是一種分類模型，用來預測是非結果的機率。它先計算輸入特徵的加權總和，再把結果送進 sigmoid 函式，把任何數字壓縮到 0 到 1 的範圍內。加權總和為 0 時機率是 0.5，總和為 2 時約為 0.88。",
   "Logits are the raw scores a model outputs before they are turned into probabilities. A language model produces one logit for every token in its vocabulary; softmax then converts those scores into a distribution that sums to 1. Logits can be any real number, so scores of 2, 1, and 0 become about 0.67, 0.24, and 0.09.":
-    "模型為各候選結果給出的未正規化數值分數，之後才由正規化函式或解碼規則把它們轉換成選擇。",
+    "Logits 是模型在轉換成機率之前輸出的原始分數。語言模型會為詞彙表中的每個詞元產生一個 logit，再由 softmax 把這些分數轉換成總和為 1 的分布。Logits 可以是任何實數，例如分數 2、1、0 會變成約 0.67、0.24、0.09。",
   "Parameter-efficient fine-tuning.": "省資源的微調",
   "A method that keeps base weights frozen and learns low-rank update matrices for selected layers. It reduces the number of trainable parameters and can lower training memory relative to full-parameter fine-tuning.":
     "不更新全部權重，而是在原有權重旁插入小的低秩矩陣，只訓練這些小矩陣，記憶體需求可降低 10 到 100 倍",
@@ -1425,11 +1455,13 @@ window.I18N_ZH_HANT = {
     "衡量預測與實際輸出差距的函式，訓練就是在最小化它。回歸用 MSE，分類用交叉熵，嵌入用對比損失。損失函式的選擇，等於定義了對模型而言什麼叫「好」。",
   "A long-context failure pattern in which model performance changes with evidence position and can degrade when relevant information sits between the beginning and end.":
     "一種長脈絡失效模式：模型表現會隨證據所在位置而變化，當相關資訊夾在開頭與結尾之間時可能退化。",
+  "A matrix transformation is a function that moves every point in space by multiplying its coordinates by a matrix. Rotation, scaling, shearing, reflection, and projection are all matrix transformations. The columns of the matrix show where the basis vectors land, and that fixes where every other point goes.":
+    "矩陣轉換是一個函式，把空間中每個點的座標乘上一個矩陣，藉此移動每個點。旋轉、縮放、錯切、鏡射與投影都是矩陣轉換。矩陣的各行顯示基底向量被移到哪裡，而這就決定了其他每個點的去向。",
   "A selection rule that balances relevance to the query with novelty relative to items already selected.":
     "一種挑選規則：在與查詢的相關性、以及相對於已選項目的新穎性之間取得平衡。",
-  "A standard way for AI applications to connect to tools and context.": "讓 AI 使用工具的一種方式",
+  "A standard way for AI applications to connect to tools and context.": "讓 AI 應用連接工具與脈絡的標準方式。",
   "MCP stands for Model Context Protocol, an open standard that lets an AI application connect to external tools and data through one common interface. An MCP server exposes three things: tools the model can call, resources it can read, and reusable prompts. A host that speaks MCP can use any such server without custom integration code.":
-    "一個開放協定（以 JSON-RPC 走 stdio 或 HTTP），標準化 AI 應用連接外部資料來源與工具的方式，並為工具、資源與提示詞提供具型別的結構定義",
+    "MCP 是 Model Context Protocol（模型脈絡協定）的縮寫，這個開放標準讓 AI 應用透過單一共通介面連接外部工具與資料。MCP 伺服器提供三樣東西：模型可以呼叫的工具、可以讀取的資源，以及可重複使用的提示詞。支援 MCP 的主機不需撰寫客製整合程式碼，就能使用任何這類伺服器。",
   "An attack that estimates whether a particular record or example was included in a model's training data by observing model outputs or other accessible signals.":
     "一種攻擊：透過觀察模型輸出或其他可取得的訊號，推估某筆特定紀錄或樣本是否被納入模型的訓練資料。",
   "Using lower-precision arithmetic for speed and memory savings.": "加速訓練的小技巧",
@@ -1454,6 +1486,10 @@ window.I18N_ZH_HANT = {
     "透過表示、對齊、融合、轉譯或協同預測，從一種以上模態學習、建立關聯或進行生成的模型。",
   "An MCP request pattern in which an operation returns `resultType: input_required` with one or more `inputRequests`, then the client retries the original method with `inputResponses` and the exact returned `requestState`.":
     "一種 MCP 請求模式：操作先回傳 `resultType: input_required` 與一個以上的 `inputRequests`，接著用戶端帶著 `inputResponses` 與原封不動回傳的 `requestState` 重試原本的方法。",
+  "Naive Bayes is a classification algorithm that applies Bayes' theorem with one simplifying assumption: every feature is independent of the others given the class. To classify an email, it multiplies the prior probability of spam by the probability of each word appearing in spam, does the same for not spam, and picks the larger result.":
+    "單純貝氏是一種分類演算法，套用貝氏定理並加上一個簡化假設：在給定類別的條件下，每個特徵彼此獨立。要分類一封郵件時，它把垃圾信的先驗機率乘上每個詞出現在垃圾信中的機率，對非垃圾信做同樣的計算，再挑出較大的結果。",
+  "Named entity recognition (NER) is the task of finding the names in a text and labelling each with a type, such as person, organization, location, or date. In \"Ada Lovelace was born in London\", an NER model marks \"Ada Lovelace\" as a person and \"London\" as a location. It is usually solved by labelling every token.":
+    "命名實體識別（NER）是在文字中找出名稱，並為每個名稱標上類型（例如人物、組織、地點或日期）的任務。在「Ada Lovelace was born in London」這句話中，NER 模型會把「Ada Lovelace」標成人物，把「London」標成地點。通常的解法是為每個詞元加上標籤。",
   "A sign that numerical computation failed.": "訓練爆掉了",
   "A floating-point value representing an undefined or unrepresentable numerical result. In training, NaNs can come from invalid operations, overflow, unstable normalization, excessive updates, or earlier corrupted values.":
     "表示未定義結果的浮點值（0/0、inf-inf）。訓練中出現 NaN 損失通常意味著：學習率太高、梯度爆炸、對零取對數，或除以零。訓練失敗時第一個該檢查的東西。",
@@ -1464,11 +1500,13 @@ window.I18N_ZH_HANT = {
     "一種解碼方法：從累積機率達到選定門檻的最小候選詞元集合中取樣。",
   "The ability to understand an AI system's behavior from recorded inputs, outputs, state transitions, tool calls, timings, costs, errors, and evaluation signals.":
     "從記錄下來的輸入、輸出、狀態轉移、工具呼叫、時間、成本、錯誤與評測訊號，理解 AI 系統行為的能力。",
-  "The algorithm that updates weights.": "負責更新權重的那個東西",
+  "The algorithm that updates weights.": "負責更新權重的演算法。",
   "An optimizer is the algorithm that updates a model's weights during training. It takes the gradients of the loss and turns them into parameter updates, deciding how far and in which direction each weight moves. Stochastic gradient descent, SGD with momentum, Adam, and AdamW are the optimizers used most often in deep learning.":
-    "利用梯度更新模型參數的演算法。SGD 最簡單，Adam 最常見。每種最佳化器在收斂速度、記憶體用量與對超參數的敏感度上各有不同。",
+    "最佳化器是在訓練期間更新模型權重的演算法。它接收損失的梯度並轉換成參數更新，決定每個權重要往哪個方向、移動多遠。隨機梯度下降、帶動量的 SGD、Adam 與 AdamW 是深度學習中最常用的最佳化器。",
   "Orchestration is the coordination of many separate steps or services so they run in the right order toward one outcome. In AI systems, it is the control logic outside the model that sequences model calls and tool calls, branches, delegates to other agents, retries failures, pauses for approval, and decides when the work is finished.":
-    "控制邏輯：在模型與工具步驟之間安排順序、分支、委派、重試、暫停、恢復與終止。",
+    "編排是協調許多獨立步驟或服務，讓它們以正確順序執行、朝同一個結果前進。在 AI 系統中，它是模型之外的控制邏輯：安排模型呼叫與工具呼叫的順序、處理分支、委派給其他代理程式、重試失敗、暫停等待核准，並決定工作何時完成。",
+  "Outpainting is extending an image beyond its original borders with generated content that matches the existing picture. You enlarge the canvas, and a generative model fills the new area so the scene continues naturally, for example turning a square portrait into a wide landscape. The original pixels stay as they are.":
+    "外延繪製（outpainting）是用與原圖相符的生成內容，把圖片延伸到原本邊界之外。你先擴大畫布，再由生成模型填滿新區域，讓場景自然延續，例如把一張正方形肖像變成寬幅風景。原本的像素保持不變。",
   "The model memorized the training data.": "模型把資料背下來了",
   "A generalization gap in which performance on training data is substantially better than performance on representative unseen data. Memorization can contribute, but the operational symptom is poor generalization.":
     "模型在訓練資料上表現很好，但在沒見過的資料上很差 —— 它學到的是雜訊，不是訊號。解法：更多資料、正則化（dropout、權重衰減）、提早停止、資料增強、換更簡單的模型。",
@@ -1483,18 +1521,18 @@ window.I18N_ZH_HANT = {
     "一份可供審查的檔案變更表示，通常以相對於已知基準修訂版的新增與刪除行來呈現。",
   "A learned projection that converts an image patch into a fixed-width vector used as one element of a transformer input sequence.":
     "一個學習得到的投影：把影像區塊轉換成固定寬度的向量，作為 Transformer 輸入序列中的一個元素。",
-  "How surprised a language model is by a dataset.": "模型有多困惑",
+  "How surprised a language model is by a dataset.": "語言模型對一份資料集有多意外。",
   "Perplexity measures how surprised a language model is by a piece of text. It is the exponential of the average negative log-likelihood per token, so a perplexity of 20 means the model is as unsure as if it chose evenly among 20 tokens at each step. Lower is better. In everyday English, perplexity means confusion.":
-    "平均交叉熵損失取指數。越低越好。困惑度為 10 表示模型的不確定程度，相當於每一步都在 10 個詞元之間均勻亂猜。",
+    "困惑度衡量語言模型對一段文字有多意外。它是每個詞元平均負對數概似的指數，所以困惑度為 20 表示模型的不確定程度，相當於每一步都在 20 個詞元之間均勻挑選。越低越好。在日常英文中，perplexity 的意思就是困惑。",
   "Partitioning sequential groups of model layers across devices and moving microbatches or requests through those stages as a pipeline.":
     "把模型層依序分組後分散到多個裝置，並讓微批次或請求像流水線一樣依序通過這些階段。",
   "Constructing, selecting, or revising a sequence of actions and dependencies intended to move from the current state to a goal.":
     "建構、挑選或修訂一連串動作與其相依關係，目的是把系統從當前狀態帶往目標。",
   "A durable incident record that explains impact, detection, response, contributing conditions, recovery, and owned follow-up actions without assigning blame as a substitute for analysis.":
     "一份持久的事件紀錄，說明衝擊、偵測、應變、促成條件、復原與有人負責的後續行動，而不以歸咎取代分析。",
-  "Two metrics for classification or retrieval quality.": "準確度指標",
+  "Two metrics for classification or retrieval quality.": "衡量分類或檢索品質的兩個指標。",
   "Precision and recall are two measures of a classifier or search system. Precision asks how many of the items it flagged were correct; recall asks how many of the truly relevant items it found. If a model flags 100 emails as spam and 80 really are, precision is 80%. If 200 spam emails existed, recall is 40%.":
-    "精確率 = 你標記出來的項目中有多少是對的。召回率 = 所有正確項目中你找到了多少。兩者會互相拉扯：要抓到每一封垃圾信（高召回）就會誤判更多（低精確）。F1 分數是兩者的調和平均。誤判代價高時看精確率，漏抓代價高時看召回率。",
+    "精確率與召回率是衡量分類器或搜尋系統的兩個指標。精確率問的是：它標記出來的項目中有多少是對的；召回率問的是：所有真正相關的項目中它找到了多少。如果模型把 100 封郵件標成垃圾信，其中 80 封真的是，精確率就是 80%。如果垃圾信總共有 200 封，召回率就是 40%。",
   "The initial inference stage that processes all supplied input tokens to produce their representations and the attention state required for subsequent autoregressive generation.":
     "推論的起始階段：處理所有輸入詞元，產生它們的表示，以及後續自迴歸生成所需的注意力狀態。",
   "Reusing KV-cache blocks produced for an identical eligible token prefix across requests so the serving runtime can skip repeated prefix computation.":
@@ -1503,9 +1541,9 @@ window.I18N_ZH_HANT = {
     "先給人或模型最低限度但夠用的脈絡，等任務或證據有需要時，再揭露更深入的細節。",
   "Reuse of provider-side or application-side computation for an identical or eligible prompt prefix so repeated inference avoids some preprocessing work.":
     "重用供應商端或應用端針對相同或合格提示前綴所做的運算，讓重複推論能省去部分前處理工作。",
-  "Wording instructions so a model follows the task.": "用對的方式跟 AI 說話",
+  "Wording instructions so a model follows the task.": "調整指示的措辭，讓模型照著任務做。",
   "Prompt engineering is the practice of writing and testing the instructions you send to a language model so it does a task reliably. A prompt can set a role, state the task, give examples, add constraints, and fix the output format. Asking for exactly three one-sentence bullet points gets a more usable answer than asking for a summary.":
-    "設計輸入文字以穩定產出想要的結果 —— 包含系統提示詞、少量範例、格式指示，以及觸發思維鏈的寫法",
+    "提示工程是撰寫並測試送給語言模型的指示，讓它能穩定完成任務的實務做法。提示詞可以設定角色、說明任務、提供範例、加上限制，並固定輸出格式。要求「剛好三個、每個一句話的條列重點」，會比只要求「摘要」得到更好用的答案。",
   "An adversarial instruction that redirects a model.": "用文字駭進 AI",
   "An attack or failure mode in which untrusted content influences a model to disregard intended instructions, expose data, misuse tools, or take actions outside the user's goal. The content can arrive directly from a user or indirectly through retrieved pages, files, messages, or tool output.":
     "一種攻擊：輸入中的惡意文字覆蓋掉系統提示詞或指示。直接注入是使用者自己輸入「忽略先前的指示」；間接注入則是被檢索到的文件裡藏了指示。相當於 LLM 版的 SQL 注入。目前沒有完整解法 —— 防禦靠的是分層的輸入驗證、輸出過濾與權限隔離。",
@@ -1518,12 +1556,14 @@ window.I18N_ZH_HANT = {
   "LoRA with a quantized base model.": "更便宜的 LoRA",
   "A parameter-efficient fine-tuning method that keeps a pretrained base model frozen in a low-bit quantized representation while training LoRA adapters with higher-precision computation where needed.":
     "量化版 LoRA。凍結的基礎模型權重保持 4 位元精度（NF4 格式），LoRA 轉接層則以 16 位元訓練。相較標準 LoRA 再省 3 到 4 倍記憶體：用 LoRA 需要 14GB 的 7B 模型，用 QLoRA 只需 4 到 6GB。多數基準測試上的品質與完整微調相差不到 1%。",
-  "Storing or computing model values with fewer bits.": "把模型變小",
+  "Storing or computing model values with fewer bits.": "用較少位元儲存或計算模型數值。",
   "Quantization is storing a model's numbers with fewer bits, for example 8-bit or 4-bit integers instead of 16-bit or 32-bit floats. It shrinks the model and can speed it up, at a small cost in accuracy. A 70-billion-parameter model needs about 140 GB at 16 bits per weight and about 35 GB at 4 bits.":
-    "把模型權重的精度從 float32（4 個位元組）降到 int8（1 個位元組）或 int4（0.5 個位元組）。用少量準確度換取 4 到 8 倍的記憶體節省與更快的推論。GPTQ、AWQ 與 GGUF 是常見格式。",
-  "A model answering with retrieved knowledge.": "會搜尋的 AI",
+    "量化是用較少的位元儲存模型的數值，例如用 8 位元或 4 位元整數取代 16 位元或 32 位元浮點數。它能縮小模型、也可能加快速度，代價是少量準確度。700 億參數的模型在每個權重 16 位元時約需 140 GB，4 位元時約需 35 GB。",
+  "A model answering with retrieved knowledge.": "模型用檢索到的知識來回答。",
   "RAG stands for retrieval-augmented generation: a system looks up documents relevant to a question, puts the best passages into the prompt, and has a language model answer from them. It gives the model current or private information that was never in its training data, without retraining it. The pattern is query, retrieve, augment, generate.":
-    "一種模式：先用嵌入相似度從知識庫檢索相關文件，塞進提示詞，再讓 LLM 依這些脈絡作答",
+    "RAG 是 retrieval-augmented generation（檢索增強生成）的縮寫：系統先查找與問題相關的文件，把最好的段落放進提示詞，再讓語言模型根據這些段落作答。它不必重新訓練模型，就能讓模型取得訓練資料中從未出現的最新或私有資訊。這個模式的流程是：查詢、檢索、增強、生成。",
+  "A random forest is a model that combines the predictions of many decision trees. Each tree is trained on a random sample of the rows, drawn with replacement, and considers only a random subset of features at each split. The forest predicts by majority vote for classification or by averaging for regression.":
+    "隨機森林是一種結合許多決策樹預測結果的模型。每棵樹都在以取後放回方式抽出的隨機資料列樣本上訓練，並且在每次切分時只考慮隨機一部分的特徵。森林在分類時以多數決預測，在回歸時則取平均。",
   "A policy that caps requests, tokens, concurrent work, or another resource within a defined time or capacity window.":
     "一種政策：在既定的時間或容量窗內，為請求數、詞元數、並行工作量或其他資源設上限。",
   "An agent pattern that interleaves task reasoning, a concrete action, and an observation returned by the environment before deciding the next step.":
@@ -1538,9 +1578,11 @@ window.I18N_ZH_HANT = {
     "一套有結構的對抗式測試流程：由獲授權的測試者依書面目標、威脅假設、案例與證據去尋找失效。",
   "A repeatable check that protects behavior known to work, especially after code, prompt, model, retrieval, or tool changes.":
     "一項可重複執行的檢查，用來保護已知可運作的行為，在程式碼、提示、模型、檢索或工具變動後尤其重要。",
-  "A simple activation function.": "激活函式",
+  "Regularization is any technique that makes a model generalize better by discouraging it from fitting noise in the training data. Common forms add a penalty on large weights (L1 or L2), randomly drop units during training (dropout), or stop training early. The sign you need it is a model scoring 99% on training data and 60% on test data.":
+    "正則化是任何能讓模型泛化得更好的技巧，做法是不讓模型去擬合訓練資料中的雜訊。常見形式包括對過大的權重加上懲罰（L1 或 L2）、訓練時隨機丟掉單元（dropout），或提早停止訓練。需要它的徵兆是：模型在訓練資料上拿到 99%，在測試資料上卻只有 60%。",
+  "A simple activation function.": "一種簡單的激活函式。",
   "ReLU (rectified linear unit) is an activation function defined as `f(x) = max(0, x)`. It passes positive values through unchanged and turns negative values into zero, so `relu(3) = 3` and `relu(-2) = 0`. It is cheap to compute, and its gradient is exactly 1 for positive inputs, which keeps gradients from shrinking in deep networks.":
-    "Rectified Linear Unit（整流線性單元）：f(x) = max(0, x)。最簡單的非線性激活函式，計算快，且在正值區不會飽和。到處都在用，因為它有效又便宜。變體有 LeakyReLU、GELU、SiLU。",
+    "ReLU（rectified linear unit，整流線性單元）是定義為 `f(x) = max(0, x)` 的激活函式。正值原樣通過，負值變成零，所以 `relu(3) = 3`、`relu(-2) = 0`。它計算便宜，且正值輸入的梯度剛好是 1，能避免梯度在深層網路中逐漸縮小。",
   "Version-controlled guidance that tells coding agents how a repository is organized, which commands and conventions apply, what boundaries to respect, and how to verify work.":
     "納入版本控管的指引，告訴程式碼代理程式這個程式庫怎麼組織、該用哪些指令與慣例、要尊重哪些邊界，以及如何驗證成果。",
   "A compact, maintained description of a repository's important directories, ownership boundaries, entry points, build commands, tests, generated files, and local instructions.":
@@ -1549,6 +1591,8 @@ window.I18N_ZH_HANT = {
     "一次建置，其宣告的原始碼、環境與指令能被獨立重跑，並產生位元完全相同的指定產出物。",
   "A second-stage model or scoring function that reorders a small candidate set using a richer comparison between the query and each candidate.":
     "第二階段的模型或評分函式：用查詢與各候選項之間更豐富的比較，為一小組候選項重新排序。",
+  "ResNet (residual network) is a convolutional neural network built from blocks that add their input back to their output: `y = F(x) + x`. This skip connection gives gradients a direct path through the network, which made it possible to train networks more than 100 layers deep. ResNet-18 and ResNet-50 are the commonly used sizes.":
+    "ResNet（殘差網路）是一種卷積神經網路，由把輸入加回輸出的區塊構成：`y = F(x) + x`。這個跳躍連接讓梯度有一條直通網路的路徑，因此才能訓練超過 100 層深的網路。ResNet-18 與 ResNet-50 是常用的規模。",
   "A bound on retry traffic, usually expressed relative to original requests or over a time window, that prevents retries from consuming unbounded capacity.":
     "對重試流量設下的上限，通常以相對於原始請求數或某個時間窗來表示，避免重試無節制地吃掉容量。",
   "Repeating a failed transient operation after progressively longer delays, usually with randomized jitter and a strict retry limit.":
@@ -1559,7 +1603,7 @@ window.I18N_ZH_HANT = {
   "A family of pipelines that uses human feedback to learn a reward or preference signal and then optimizes a model policy against that signal. Implementations vary and need not all use the same reinforcement-learning algorithm.":
     "一條訓練管線：(1) 蒐集人類對模型輸出的偏好，(2) 用這些偏好訓練獎勵模型，(3) 以 PPO 最佳化 LLM，使其產生獎勵更高的輸出",
   "A rollback restores a system to its last known good version after a release goes wrong. In software and AI deployments, that means putting back the previous code, model, prompt, or configuration when the new one fails operational, quality, or safety checks. A canary that shows errors at 5% of traffic should trigger one before the other 95% is affected.":
-    "當目前版本違反營運、品質或安全標準時，還原到先前已知良好的部署或設定。",
+    "回滾是在某次發布出問題後，把系統還原到上一個已知良好的版本。在軟體與 AI 部署中，這表示當新版本未通過營運、品質或安全檢查時，放回先前的程式碼、模型、提示詞或設定。金絲雀發布若在 5% 流量上出現錯誤，就應該在另外 95% 受影響之前觸發回滾。",
   "A reference-overlap metric often used for summaries.": "摘要評估指標",
   "A family of metrics that compares generated text with reference text using units such as n-gram overlap or longest common subsequence.":
     "Recall-Oriented Understudy for Gisting Evaluation。衡量生成文字與參考文字的重疊程度。ROUGE-1 數單詞重疊，ROUGE-2 數雙詞重疊，ROUGE-L 找最長共同子序列。計算便宜，但只衡量表面相似度 —— 兩句意思相同但用詞不同的句子分數會很低。",
@@ -1574,22 +1618,28 @@ window.I18N_ZH_HANT = {
     "每個詞元都算出 query、key 與 value 向量。兩個詞元之間的注意力權重 = 兩者 query 與 key 的內積，經縮放與 softmax。輸出是 value 向量的加權總和。這讓每個詞元都能看到其他所有詞元。",
   "A cache that reuses a previous result when a new request is judged sufficiently similar under a chosen representation and threshold.":
     "一種快取：當新請求在選定的表示與門檻下被判定為足夠相似時，就重用先前的結果。",
-  "Search by meaning instead of exact words.": "懂意思的聰明搜尋",
+  "Search by meaning instead of exact words.": "依意義而非字面來搜尋。",
   "Semantic search finds results by meaning instead of exact keyword match. It converts the query and every document into embeddings, then returns the documents whose vectors are closest to the query's. A search for \"how do I reset my password\" can match a page titled \"Recovering account access\" even though they share no words.":
-    "依語意而非關鍵字比對來找文件。把查詢與所有文件嵌入同一個向量空間，再回傳嵌入最接近查詢的文件。「付款失敗」能找到「交易遭拒」，即使兩者沒有共同用詞。背後靠嵌入模型加向量資料庫。",
+    "語意搜尋依意義而非關鍵字的完全比對來找結果。它把查詢與每份文件都轉成嵌入，再回傳向量最接近查詢向量的文件。搜尋「我要怎麼重設密碼」能找到標題為「找回帳號存取權」的頁面，即使兩者沒有任何共同用詞。",
+  "Semantic segmentation is the computer vision task of assigning a class label to every pixel in an image. Instead of one label for the whole picture or a box around each object, the output is a mask the same size as the image, with each pixel marked as road, car, sky, and so on.":
+    "語意分割是一項電腦視覺任務，為影像中的每個像素指定類別標籤。輸出不是整張圖一個標籤，也不是在每個物體外畫框，而是一張與影像同尺寸的遮罩，每個像素都被標成道路、汽車、天空等類別。",
+  "Sentiment analysis is the task of deciding whether a piece of text expresses a positive, negative, or neutral opinion. A classifier reads a review, post, or support ticket and outputs a label or a score. \"The battery lasts all day\" is positive, and \"it stopped working after a week\" is negative.":
+    "情感分析是判斷一段文字表達正面、負面或中立意見的任務。分類器讀取一則評論、貼文或客服工單，輸出一個標籤或分數。「電池可以撐一整天」是正面的，「用一週就壞了」是負面的。",
   "Dividing conflicting responsibilities or authority across independent roles so one principal cannot complete a high-risk action without another authorized decision.":
     "把彼此衝突的職責或權限拆分到獨立角色，讓單一主體無法在沒有另一個授權決策的情況下完成高風險動作。",
   "A quantitative measure of service behavior at a defined user-relevant boundary, such as successful request ratio or latency below a threshold.":
     "在使用者有感的既定邊界上，對服務行為所做的量化量測，例如成功請求比例，或延遲低於某門檻的比例。",
   "A target range or threshold for a service-level indicator over a stated population and measurement window.":
     "針對某個服務等級指標，在既定母體與量測窗內所設定的目標範圍或門檻。",
-  "Training on example inputs and desired outputs.": "教模型聽指示",
+  "Training on example inputs and desired outputs.": "用範例輸入與期望輸出來訓練。",
   "SFT stands for supervised fine-tuning: training a pretrained model on pairs of inputs and desired outputs so it learns to produce the demonstrated behaviour. It is the usual first stage in turning a base language model into an assistant. Stanford Alpaca did it with 52,000 instruction and response pairs.":
-    "用（指示、回應）配對資料微調預訓練模型，讓模型學會在給定指示時生出對應回應。這就是把基礎模型變成聊天模型的步驟。",
+    "SFT 是 supervised fine-tuning（監督式微調）的縮寫：用「輸入與期望輸出」的配對訓練預訓練模型，讓它學會產生示範的行為。這通常是把基礎語言模型變成助理的第一個階段。Stanford Alpaca 就是用 52,000 組指示與回應配對做到的。",
   "A copy of live request traffic sent to a candidate system for observation while the candidate response remains outside the primary user response path. Because the copied request still executes, its side effects must be isolated.":
     "把線上請求流量複製一份送給候選系統以供觀察，候選系統的回應不會進入主要的使用者回應路徑。由於複製的請求仍會實際執行，其副作用必須加以隔離。",
   "A common vector space in which representations from different modalities can be compared with the same similarity function.":
     "一個共用向量空間：來自不同模態的表示可以在其中用同一個相似度函式互相比較。",
+  "Singular value decomposition (SVD) factors any matrix A into three matrices, `A = U Σ V^T`. U and V have orthonormal columns, and Σ is diagonal with non-negative singular values sorted from largest to smallest. Keeping only the largest singular values gives the best low-rank approximation of A, which is the idea behind PCA and data compression.":
+    "奇異值分解（SVD）把任何矩陣 A 分解成三個矩陣：`A = U Σ V^T`。U 與 V 的各行是單範正交的，Σ 是對角矩陣，對角線上是由大到小排列的非負奇異值。只保留最大的幾個奇異值，就能得到 A 的最佳低秩近似，這正是 PCA 與資料壓縮背後的概念。",
   "The complete installable skill directory, including `SKILL.md` and every reference, script, asset, fixture, or companion file required by the workflow.":
     "一個完整、可安裝的技能目錄，包含 `SKILL.md` 以及該工作流程所需的每一份參考文件、腳本、素材、測試資料或附屬檔案。",
   "The compact model-visible inventory of eligible skills, usually containing routing metadata such as name, description, and an internal source identifier rather than every skill body.":
@@ -1598,17 +1648,21 @@ window.I18N_ZH_HANT = {
     "一條執行期流程：搜尋設定好的根目錄、找出候選技能目錄、驗證其封裝契約、附加範圍與來源資訊、化解命名衝突，並發布合格的目錄項目。",
   "The runtime-mediated process in which an eligible human, model, application, or other skill selects a skill and causes its instructions to enter the working context.":
     "由執行環境居中促成的過程：合格的人、模型、應用程式或其他技能挑選一個技能，使其指令進入工作脈絡。",
-  "A function that turns logits into normalized positive values.": "把數字變成機率",
+  "A function that turns logits into normalized positive values.": "把 logits 轉成正規化正值的函式。",
   "Softmax is a function that turns a list of raw scores, called logits, into positive numbers that sum to 1, so they can be read as a probability distribution. It exponentiates each score and divides by the total: `softmax(x_i) = exp(x_i) / sum(exp(x_j))`. The scores 2, 1, and 0 become about 0.67, 0.24, and 0.09.":
-    "softmax(x_i) = exp(x_i) / sum(exp(x_j))。把任意實數向量轉成機率分布（全為正、總和為 1）。用於分類輸出層、注意力權重，以及任何需要機率的地方。",
+    "Softmax 是一個函式，把一串稱為 logits 的原始分數轉成總和為 1 的正數，讓它們可以解讀為機率分布。它對每個分數取指數，再除以總和：`softmax(x_i) = exp(x_i) / sum(exp(x_j))`。分數 2、1、0 會變成約 0.67、0.24、0.09。",
   "A structured inventory of software components and relationships associated with a product or artifact, often including versions, suppliers, licenses, and identifiers.":
     "一份結構化清單，列出與某產品或產出物相關的軟體元件及其關係，通常包含版本、供應商、授權條款與識別碼。",
   "An inference method in which a cheaper draft process proposes several tokens and the target model scores those draft positions in parallel. In exact sampling variants, an acceptance and correction rule preserves the target model's output distribution.":
     "一種推論方法：先由成本較低的草稿流程提出數個詞元，再由目標模型平行為這些草稿位置評分。在精確取樣的變體中，接受與修正規則會保持目標模型原本的輸出分布。",
   "The MCP 2026-07-28 request model in which every request carries the protocol version and client capabilities in `params._meta`, while results carry an explicit `resultType`; no protocol state is keyed by an initialization handshake, connection, or `Mcp-Session-Id`.":
     "MCP 2026-07-28 的請求模型：每個請求都在 `params._meta` 中帶上協定版本與用戶端能力，結果則帶有明確的 `resultType`；協定狀態不繫結於初始化握手、連線或 `Mcp-Session-Id`。",
+  "Stemming is a text preprocessing step that cuts words down to a root form by stripping suffixes with fixed rules. \"Running\" and \"runs\" both become \"run\", so a search or classifier treats them as one word. It is fast and needs no dictionary, but the result is not always a real word: \"organization\" can become \"organ\".":
+    "詞幹提取是一個文字前處理步驟，用固定規則去掉字尾，把詞截成詞根形式。「running」與「runs」都會變成「run」，所以搜尋或分類器會把它們當作同一個詞。它速度快且不需要字典，但結果不一定是真正存在的詞：「organization」可能變成「organ」。",
   "Stochastic gradient descent (SGD) is an optimization algorithm that updates model parameters using the gradient of the loss on one random example or a small minibatch instead of the whole dataset. Each step is noisy but cheap, so SGD makes many quick updates per pass and scales to datasets far too large for full-batch gradient descent.":
-    "一族最佳化器：以取樣得到的單一樣本或小批次估計梯度來更新參數，而非用完整訓練資料集。",
+    "隨機梯度下降（SGD）是一種最佳化演算法，用單一隨機樣本或一個小批次上的損失梯度來更新模型參數，而不是用整個資料集。每一步都有雜訊但很便宜，所以 SGD 每走過一輪資料就能做許多次快速更新，並能擴展到大到無法使用全批次梯度下降的資料集。",
+  "A stochastic process is a collection of random variables indexed by time: a system that evolves with randomness at each step. A random walk is the simplest example: start at 0 and move up or down by 1 on each coin flip. Markov chains, in which the next state depends only on the current one, are the most common kind.":
+    "隨機過程是一組以時間為索引的隨機變數：一個每一步都帶有隨機性而演變的系統。隨機漫步是最簡單的例子：從 0 開始，每擲一次硬幣就往上或往下移動 1。馬可夫鏈是最常見的一種，其下一個狀態只取決於目前的狀態。",
   "An application-specified token or text pattern that causes generation to stop when the decoding system encounters it.":
     "由應用端指定的詞元或文字樣式，解碼系統一旦遇到它就停止生成。",
   "Showing output as it is generated.": "看回應一個字一個字冒出來",
@@ -1616,9 +1670,11 @@ window.I18N_ZH_HANT = {
     "LLM 邊生成邊送出詞元，不必等整個回應完成。使用 Server-Sent Events（SSE）或 WebSocket 協定。可把首個詞元的感知延遲從數秒降到數毫秒，是生產級聊天介面的必備功能。每個區塊都含一個 delta（部分詞元或字）。",
   "Model output constrained or validated against a machine-readable schema so application code can consume fields without parsing free-form prose.":
     "依機器可讀的結構定義加以約束或驗證的模型輸出，讓應用程式碼不必解析自由格式散文就能取用各欄位。",
-  "Many agents collaborating without one fixed controller.": "一群像蜜蜂一樣協同工作的 AI 代理程式",
+  "A support vector machine (SVM) is a classification model that separates two classes with the widest possible gap. It finds the boundary whose distance to the nearest points of each class, the margin, is as large as it can be. Those nearest points are the support vectors, and they alone determine where the boundary sits.":
+    "支援向量機（SVM）是一種用最寬間隔分開兩個類別的分類模型。它找出一條邊界，使邊界到每個類別最近資料點的距離（即間隔）盡可能大。這些最近的點就是支援向量，邊界的位置完全由它們決定。",
+  "Many agents collaborating without one fixed controller.": "許多代理程式在沒有固定控制者的情況下協作。",
   "A swarm is a group of agents that coordinate through local decisions and messages instead of one central controller, so the overall behaviour emerges from their interactions. In AI engineering, a swarm usually means a multi-agent system in which LLM agents hand tasks directly to one another. The term is used loosely, so check the actual topology and stop rules.":
-    "多個代理程式共享狀態、透過訊息傳遞協調，其群體行為是由簡單的個體規則湧現出來，而非來自中央控制",
+    "群體（swarm）是一組代理程式，透過局部決策與訊息互相協調，而非依靠單一中央控制者，因此整體行為是從彼此的互動中湧現出來的。在 AI 工程中，swarm 通常指 LLM 代理程式之間直接互相交接任務的多代理系統。這個詞用得很鬆散，所以要確認實際的拓撲結構與停止規則。",
   "Developer-controlled instructions for a model interaction.": "給 AI 的指示",
   "A provider-defined instruction message or configuration supplied by the application to establish behavior and constraints within that provider's instruction hierarchy.":
     "對話最開頭的一則特殊訊息，用來設定模型的行為、人格與限制。會在使用者訊息之前處理，在多數介面中對使用者不可見。它定義模型該做與不該做什麼、語氣、格式偏好與領域重點。與使用者提示詞不同 —— 系統提示詞由開發者設定。",
@@ -1627,34 +1683,38 @@ window.I18N_ZH_HANT = {
   "A creativity setting.": "創意程度的設定",
   "A decoding parameter that rescales logits before a probability distribution is formed. Higher positive values usually flatten the distribution; lower positive values sharpen it.":
     "在 softmax 之前用來除 logits 的純量。預設為 1。越高分布越平坦、輸出越隨機；越低分布越尖銳、輸出越確定。溫度為 0 等於取 argmax（永遠選最可能的詞元）。",
-  "A multidimensional array used for numerical computation.": "多維陣列",
+  "A multidimensional array used for numerical computation.": "用於數值計算的多維陣列。",
   "A tensor is a multi-dimensional array of numbers that share one data type. A single number has rank 0, a vector rank 1, a matrix rank 2, and a batch of 32 colour images at 224 by 224 pixels is a rank-4 tensor of shape `(32, 3, 224, 224)`. Deep learning frameworks store inputs, weights, and gradients as tensors.":
-    "深度學習框架中最基本的資料結構。0 維張量是純量，1 維是向量，2 維是矩陣，3 維以上是張量。在 PyTorch 與 JAX 中，張量會記錄自己的運算歷程以支援自動微分，並可存放在 CPU 或 GPU 上。神經網路的所有輸入、輸出、權重與梯度都是張量。",
+    "張量是一個多維的數字陣列，所有元素共用同一種資料型別。單一數字的秩為 0，向量的秩為 1，矩陣的秩為 2，而一批 32 張 224 乘 224 像素的彩色圖片，則是形狀為 `(32, 3, 224, 224)` 的秩 4 張量。深度學習框架把輸入、權重與梯度都存成張量。",
   "Partitioning tensor operations within a model layer across devices, with collective communication combining partial results during the layer computation.":
     "把模型單一層內的張量運算切分到多個裝置，並在該層運算過程中以集合通訊把部分結果合併起來。",
   "An explicit rule that ends or pauses an agent run when it succeeds, fails, exhausts a budget, reaches a safe boundary, or requires escalation.":
     "一條明確規則：當代理程式成功、失敗、耗盡預算、抵達安全邊界或需要升級處理時，結束或暫停該次執行。",
   "The mechanism, specification, reference, invariant, or human judgment used to decide whether observed program behavior is correct.":
     "用來判定觀察到的程式行為是否正確的機制、規格、參考答案、不變式或人為判斷。",
+  "Text summarization is the task of producing a shorter version of a document that keeps its main points. Extractive summarization selects the most important sentences and copies them unchanged. Abstractive summarization writes new sentences, which is what language models do when asked for a summary.":
+    "文字摘要是產生較短版本文件、同時保留其要點的任務。擷取式摘要挑出最重要的句子並原封不動地複製。生成式摘要則寫出新的句子，語言模型被要求摘要時做的就是這件事。",
+  "TF-IDF (term frequency-inverse document frequency) is a way of scoring how important a word is to one document within a collection. It multiplies how often the word appears in the document by a factor that shrinks for words found in many documents. Common words such as \"the\" score near zero, and distinctive words score high.":
+    "TF-IDF（詞頻－逆文件頻率）是一種評估某個詞對文件集合中某份文件有多重要的計分方式。它把該詞在文件中出現的頻率，乘上一個會隨著該詞出現在越多文件中而變小的係數。像「the」這樣的常見詞分數接近零，具有區別性的詞分數則很高。",
   "A documented account of protected assets, trust boundaries, potential adversaries, assumed capabilities, attack paths, impacts, and planned controls.":
     "一份書面說明，涵蓋受保護資產、信任邊界、潛在攻擊者、假設其具備的能力、攻擊路徑、衝擊與規劃中的控制措施。",
   "For one request with `N > 1` output tokens, the average post-first-token interval: `(t_N - t_1) / (N - 1)`. System distributions then aggregate those per-request averages.":
     "對一個有 `N > 1` 個輸出詞元的請求而言，是第一個詞元之後的平均間隔：`(t_N - t_1) / (N - 1)`。系統層級的分布再彙整各請求的這些平均值。",
   "The elapsed time from submitting a generation request until the client receives the first output token or content event under a defined measurement boundary.":
     "在既定量測邊界下，從送出生成請求到用戶端收到第一個輸出詞元或內容事件所經過的時間。",
-  "A word-sized piece of model input or output.": "一個字",
+  "A word-sized piece of model input or output.": "模型輸入或輸出中大約一個字大小的片段。",
   "A token is the unit of text a language model reads and writes. A tokenizer splits input into tokens and maps each one to an integer ID. A token can be a whole word, part of a word, punctuation, or a space: \"the\" is one token, while \"unhappiness\" may split into \"un\", \"happi\", and \"ness\".":
-    "由 BPE 這類分詞器產生的子詞單位（英文中通常 3 到 4 個字元）。「unbelievable」可能是 3 個詞元：「un」+「believ」+「able」",
+    "詞元是語言模型讀取與寫出文字的單位。分詞器把輸入切成詞元，並把每個詞元對應到一個整數 ID。詞元可以是一整個詞、詞的一部分、標點或空白：「the」是一個詞元，而「unhappiness」可能被切成「un」、「happi」與「ness」。",
   "An explicit allocation of token capacity across instructions, evidence, history, tool results, reasoning or working space, and output.":
     "把詞元容量明確分配到指令、證據、歷史、工具結果、推理或工作空間，以及輸出上。",
   "Tokenization is the step that converts raw text into the sequence of tokens a model can process. A tokenizer splits the text into pieces, usually subwords, and maps each piece to an integer ID from a fixed vocabulary. The word \"unhappiness\" might become three tokens: \"un\", \"happi\", and \"ness\".":
-    "把輸入表示轉換成特定模型或斷詞器所接受的有序詞元識別碼。",
+    "分詞是把原始文字轉換成模型可處理之詞元序列的步驟。分詞器把文字切成片段（通常是子詞），再把每個片段對應到固定詞彙表中的整數 ID。「unhappiness」這個詞可能變成三個詞元：「un」、「happi」與「ness」。",
   "A throughput measure reporting how many output tokens a serving system produces per unit time under a stated scope and workload.":
     "一種吞吐量指標：在既定範圍與工作負載下，服務系統每單位時間產出多少輸出詞元。",
   "The complete agreement for a tool boundary: purpose, typed inputs, outputs, validation, permissions, side effects, errors, timeouts, idempotency, and evidence returned to the caller.":
     "一個工具邊界的完整約定：用途、具型別的輸入、輸出、驗證、權限、副作用、錯誤、逾時、冪等性，以及回傳給呼叫者的證據。",
   "Top-k sampling is a decoding method in which the model keeps only the k most likely next tokens, renormalizes their probabilities, and samples from that short list. With k set to 1 it becomes greedy decoding; a larger k gives more varied text. Top k cuts off the long tail of unlikely tokens.":
-    "一種解碼方法：把下一個詞元的分布限縮到分數最高的 k 個候選，重新正規化它們的機率後再從中取樣。",
+    "Top-k 取樣是一種解碼方法：模型只保留最可能的 k 個下一個詞元，重新正規化它們的機率，再從這份短名單中取樣。k 設為 1 時就變成貪婪解碼；k 越大，文字越多變。Top-k 會切掉由不太可能之詞元構成的長尾。",
   "A correlated record of one request or task across model calls, retrieval, tools, state transitions, retries, approvals, and evaluations.":
     "一份互相關聯的紀錄，橫跨單一請求或任務所經過的模型呼叫、檢索、工具、狀態轉移、重試、核准與評測。",
   "Reusing a pretrained model for a new task.": "拿預訓練模型來用",
@@ -1665,12 +1725,16 @@ window.I18N_ZH_HANT = {
     "一種神經網路架構，以自注意力（讓每個位置都能注意到其他所有位置）取代遞迴來處理序列，因此能大規模平行化",
   "An interface where data, instructions, identity, or authority crosses between components or principals that operate under different trust assumptions.":
     "一個介面：資料、指令、身分或權限在此跨越運作於不同信任假設下的元件或主體。",
+  "U-Net is a neural network architecture for predicting an output for every pixel of an image. An encoder shrinks the image in stages to capture context, a decoder grows it back to full size, and skip connections copy detail from each encoder stage to the matching decoder stage. Drawn as a diagram, the two halves form a U.":
+    "U-Net 是一種為影像中每個像素預測輸出的神經網路架構。編碼器分階段縮小影像以捕捉脈絡，解碼器再把它放大回完整尺寸，跳躍連接則把每個編碼器階段的細節複製到對應的解碼器階段。畫成圖時，這兩半會形成一個 U 字。",
   "The model cannot fit the training task well enough.": "模型根本沒在學",
   "A model or training setup has insufficient effective capacity, optimization, features, or training signal to capture useful patterns in the training data.":
     "模型太簡單，抓不到資料中的樣式，訓練損失一直很高。解法：增加參數、增加層數、訓練更久、降低正則化、改用更好的特徵。",
-  "A probabilistic generative autoencoder.": "一種生成模型",
+  "Unsupervised learning is machine learning on data that has no labels. Instead of learning to predict a known answer, the algorithm looks for structure in the data itself: groups of similar items, directions of greatest variation, or points that do not fit. Clustering customers by purchase behaviour without predefined segments is a typical example.":
+    "非監督式學習是在沒有標籤的資料上做機器學習。演算法不是學著預測已知答案，而是在資料本身中尋找結構：相似項目組成的群集、變異最大的方向，或格格不入的資料點。在沒有預先定義分群的情況下，依購買行為把顧客分群，就是典型的例子。",
+  "A probabilistic generative autoencoder.": "一種機率式的生成自編碼器。",
   "A variational autoencoder (VAE) is a generative model that compresses data into a small latent code and reconstructs it, while keeping the codes close to a simple distribution such as a standard Gaussian. Because the latent space is smooth and well organized, you can sample a random code and decode it into a new example.":
-    "一種自編碼器，透過強迫編碼器輸出服從高斯分布，學出平滑的潛在空間。你可以從這個分布取樣再解碼，生成新資料。重參數化技巧讓它能用反向傳播訓練。",
+    "變分自編碼器（VAE）是一種生成模型，把資料壓縮成小的潛在編碼再重建回來，同時讓這些編碼貼近簡單的分布，例如標準高斯分布。因為潛在空間平滑且結構良好，你可以取樣一個隨機編碼，再把它解碼成新的樣本。",
   "A database optimized for vector similarity search.": "給 AI 用的特殊資料庫",
   "A storage and indexing system that supports nearest-neighbor queries over vector representations, often with metadata filtering, persistence, and approximate indexes.":
     "針對儲存向量（稠密浮點陣列）與快速近似最近鄰搜尋最佳化的資料庫。相似度搜尋、RAG 與推薦系統的核心操作。",
@@ -1679,11 +1743,13 @@ window.I18N_ZH_HANT = {
   "A model that learns relationships between, or jointly processes, visual and language representations for tasks such as retrieval, description, question answering, or grounded generation.":
     "一種模型：學習視覺與語言表示之間的關係，或對兩者聯合處理，用於檢索、描述、問答或有依據的生成等任務。",
   "ViT (Vision Transformer) is an image model that applies the transformer architecture to pictures. It cuts an image into fixed-size patches, turns each patch into an embedding, adds position information, and passes the sequence through transformer encoder blocks. A 224 by 224 image cut into 16 by 16 patches becomes 196 tokens.":
-    "一種視覺架構：把影像表示成帶位置資訊的區塊嵌入序列，再用 Transformer 編碼器區塊處理該序列。",
+    "ViT（Vision Transformer）是把 Transformer 架構套用到圖片上的影像模型。它把影像切成固定大小的區塊，把每個區塊轉成嵌入，加上位置資訊，再讓這個序列通過 Transformer 編碼器區塊。一張 224 乘 224 的影像切成 16 乘 16 的區塊後，會變成 196 個詞元。",
   "Connecting a language expression to spatial evidence in an image or video, such as a region, object, mask, or tracked entity.":
     "把語言表述連結到影像或影片中的空間證據，例如某個區域、物體、遮罩或被追蹤的實體。",
   "The finite mapping between token identifiers and the units a tokenizer can emit, including ordinary, byte-level, and special control tokens.":
     "詞元識別碼與斷詞器所能輸出之單元之間的有限對應關係，包含一般詞元、位元組層級詞元與特殊控制詞元。",
+  "Voice activity detection (VAD) is the task of deciding, for each short slice of audio, whether someone is speaking. A voice agent runs it on chunks of about 20 to 30 milliseconds to know when the user starts and stops talking. The simplest version is an energy threshold; neural models such as Silero VAD are far more robust to noise.":
+    "語音活動偵測（VAD）是針對每一小段音訊判斷是否有人在說話的任務。語音代理程式會對約 20 到 30 毫秒的區塊執行 VAD，以得知使用者何時開始、何時停止說話。最簡單的版本是能量門檻；Silero VAD 這類神經網路模型對雜訊的抗性則強得多。",
   "An initial training phase in which the learning rate rises from a smaller value toward the main schedule's target value.":
     "訓練初期的一個階段：學習率從較小的值逐步升到主排程的目標值。",
   "A learned number inside a model.": "模型學到的東西",
@@ -1693,10 +1759,10 @@ window.I18N_ZH_HANT = {
   "An update rule that reduces selected parameter magnitudes over training, often by multiplying weights by a shrinkage factor separate from the gradient update.":
     "在損失函式上加一個與權重大小成正比的懲罰項，等同於 L2 正則化，可防止權重長得太大。典型值：0.01 到 0.1。",
   "A Git worktree is an extra working directory attached to the same repository, checked out on its own branch or commit. Worktrees share one object store but keep separate files and a separate index, so you can work on several branches at once without stashing or cloning again. You create one with `git worktree add`.":
-    "在 Git 中，指依附於某個程式庫與分支或提交的工作目錄；它共用物件儲存，但有自己的簽出檔案與索引。",
-  "Asking for a task without examples in the current prompt.": "不用訓練",
+    "Git worktree 是附加在同一個儲存庫上的額外工作目錄，簽出到自己的分支或提交。多個 worktree 共用同一個物件儲存區，但各自擁有獨立的檔案與索引，所以你可以同時在多個分支上工作，不必 stash 或重新 clone。用 `git worktree add` 建立。",
+  "Asking for a task without examples in the current prompt.": "在目前的提示詞中不給範例，直接要求完成任務。",
   "Zero-shot means a model performs a task from instructions alone, with no worked examples of that task in the prompt. Asking a language model to label a review as positive or negative, without showing it any labelled reviews first, is zero-shot classification. Adding a few examples turns the same prompt into few-shot.":
-    "把模型用在它沒有被明確訓練過的任務上，且提示詞中不給任何該任務的範例。模型從預訓練中泛化而來。大型模型見過的樣態足夠多，因此能應付新的任務格式。",
+    "零樣本是指模型只靠指示就執行任務，提示詞中沒有任何該任務的範例。要求語言模型把一則評論標成正面或負面，卻不先給它看任何已標註的評論，就是零樣本分類。在同一個提示詞中加入幾個範例，就變成少樣本。",
   "A security model that grants no implicit trust from network location or asset ownership and instead evaluates each access request against identity, device, resource, policy, and current context.":
     "一種資安模型：不因網路位置或資產歸屬而給予任何隱含信任，改為針對每一次存取請求，依身分、裝置、資源、政策與當下情境逐一評估。",
 };

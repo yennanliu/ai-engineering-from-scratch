@@ -10,6 +10,7 @@ on:
     paths:
       - "phases/**"
       - "scripts/i18n_curriculum.py"
+      - "scripts/i18n_glossary_source.json"
       - "scripts/i18n_status.py"
       - "scripts/check_quiz_translations.py"
       - "scripts/test_i18n_curriculum.py"
@@ -27,6 +28,7 @@ on:
     paths:
       - "phases/**"
       - "scripts/i18n_curriculum.py"
+      - "scripts/i18n_glossary_source.json"
       - "scripts/i18n_status.py"
       - "scripts/check_quiz_translations.py"
       - "scripts/test_i18n_curriculum.py"
@@ -81,3 +83,7 @@ jobs:
       # zh_drift.py is not run here: it is advisory, and needs full history.
       - name: no Mainland-only terms in the zh-Hant translation
         run: python3 scripts/zh_terms.py --strict
+      # A rewritten English glossary definition must be retranslated, not left
+      # paired with Chinese that says something else (site review C2).
+      - name: every glossary translation matches its current English
+        run: python3 scripts/i18n_curriculum.py --check

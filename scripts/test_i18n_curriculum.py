@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import contextlib
 import io
+import json
 import shutil
 import tempfile
 import unittest
@@ -196,6 +197,66 @@ class RealDictionaryTest(unittest.TestCase):
             regenerated, committed,
             "site/i18n.zh-Hant.js is stale — run python3 scripts/i18n_curriculum.py",
         )
+
+
+class GlossaryGuardTest(unittest.TestCase):
+    """A rewritten English definition must never keep its old translation."""
+
+    TERM = {"term": "KV Cache", "says": "kay-vee cache", "means": "Reused attention state."}
+    ZH = {"KV Cache": ("kay-vee 快取", "重複使用的注意力狀態。")}
+
+    def fixture(self, sources=None, means=None):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        root = Path(tmp.name)
+        (root / "site").mkdir()
+        (root / "scripts").mkdir()
+        (root / "site" / "i18n.zh-Hant.js").write_text(HEAD, encoding="utf-8")
+        if sources is not None:
+            (root / "scripts" / "i18n_glossary_source.json").write_text(json.dumps(sources), encoding="utf-8")
+        term = dict(self.TERM, means=means or self.TERM["means"])
+        data = dict(DATA, GLOSSARY=[term])
+        return root, data
+
+    def call(self, root, data, argv):
+        out = io.StringIO()
+        with mock.patch.object(ic, "ROOT", root), \
+             mock.patch.object(ic, "load_data", lambda: data), \
+             mock.patch.object(ic, "TITLES_ZH", {0: ["開發環境", "Git 與協作"]}), \
+             mock.patch.object(ic, "PHASES_ZH", {}), \
+             mock.patch.object(ic, "GLOSSARY_ZH", self.ZH), \
+             contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
+            code = ic.main(argv)
+        return code, out.getvalue()
+
+    def test_record_then_check_passes(self):
+        root, data = self.fixture()
+        self.call(root, data, ["--record"])
+        code, out = self.call(root, data, ["--check"])
+        self.assertEqual(code, 0, out)
+
+    def test_a_changed_definition_fails_check_and_falls_back_to_english(self):
+        root, data = self.fixture(sources={"KV Cache": ic.fingerprint(self.TERM)},
+                                  means="The cached keys and values of earlier tokens.")
+        code, out = self.call(root, data, ["--check"])
+        self.assertEqual(code, 1)
+        self.assertIn("English changed since translation", out)
+        self.call(root, data, [])
+        text = (root / "site" / "i18n.zh-Hant.js").read_text(encoding="utf-8")
+        self.assertNotIn("重複使用的注意力狀態", text)
+        self.assertNotIn("The cached keys and values", text)
+
+    def test_an_unchanged_definition_is_still_emitted(self):
+        root, data = self.fixture(sources={"KV Cache": ic.fingerprint(self.TERM)})
+        self.call(root, data, [])
+        text = (root / "site" / "i18n.zh-Hant.js").read_text(encoding="utf-8")
+        self.assertIn('"Reused attention state.": "重複使用的注意力狀態。",', text)
+
+    def test_a_translation_never_fingerprinted_fails_check(self):
+        root, data = self.fixture(sources={})
+        code, out = self.call(root, data, ["--check"])
+        self.assertEqual(code, 1)
+        self.assertIn("never fingerprinted", out)
 
 
 if __name__ == "__main__":
