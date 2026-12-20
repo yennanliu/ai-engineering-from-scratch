@@ -50,11 +50,19 @@ const stub = (target) => `<!doctype html>
 const API_STATIC_FALLBACK = {
   '/api/lesson': '/lesson.html',
   '/api/certification': '/certification.html',
+  '/api/blogs': '/blogs.html',
 };
 
-const { rewrites = [] } = JSON.parse(
+const { rewrites: rewriteTable = [], routes = [] } = JSON.parse(
   readFileSync(join(ROOT, 'vercel.json'), 'utf8')
 );
+
+// `routes` entries are regexes; only a literal path with a destination (such
+// as /blogs -> /api/blogs) is a plain rewrite a stub can stand in for.
+const routeRewrites = routes
+  .filter((r) => r.dest && !r.has && !r.status && /^\/[a-z0-9/-]+$/.test(r.src))
+  .map((r) => ({ source: r.src, destination: r.dest }));
+const rewrites = [...rewriteTable, ...routeRewrites];
 
 const STUB_MARK = '<title>Redirecting…</title>';
 const PARAM = /:([A-Za-z_]\w*)(?:\(((?:[^()]|\([^()]*\))*)\))?/g;
@@ -186,19 +194,3 @@ for (const { source, destination, has } of rewrites) {
   }
 }
 console.log(`wrote ${count} clean-URL alias${count === 1 ? '' : 'es'}`);
-
-// site/progress.js builds lesson links as root-relative /learn/…, which escapes
-// the /<repo>/ base path this fork publishes under. Resolve them against the
-// directory progress.js itself was served from, which is the site root.
-const PROGRESS = join(OUT, 'progress.js');
-const ROOT_LEARN = "return '/learn/' +";
-const BASE_LEARN = "return ((typeof document !== 'undefined' && document.querySelector('script[src*=\"progress.js\"]')) ? new URL('.', document.querySelector('script[src*=\"progress.js\"]').src).pathname : '/') + 'learn/' +";
-if (existsSync(PROGRESS)) {
-  const js = readFileSync(PROGRESS, 'utf8');
-  if (js.includes(ROOT_LEARN)) {
-    writeFileSync(PROGRESS, js.replace(ROOT_LEARN, BASE_LEARN), 'utf8');
-    console.log('progress.js: lesson links now resolve against the site root');
-  } else if (!js.includes(BASE_LEARN)) {
-    console.warn(`progress.js: "${ROOT_LEARN}" not found; lesson links may escape the base path`);
-  }
-}
