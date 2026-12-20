@@ -3,7 +3,7 @@
 > WebArena 在四個自架應用上測網頁代理的能力。OSWorld 在 Ubuntu、Windows、macOS 上測桌面代理的能力。發布當時（2023–2024），兩者都顯示同級最佳代理與人類之間有很大的落差。落差正在縮小；失敗模式沒有變。
 
 **類型：** 學習
-**程式語言：** Python (stdlib)
+**程式語言：** Python (stdlib), TypeScript
 **先修單元：** 階段 14 · 19（SWE-bench、GAIA）
 **時間：** 約 60 分鐘
 
