@@ -34,6 +34,10 @@ window.I18N_ZH_HANT = {
   'Skip to content': '跳至主要內容',
   'Report': '回報問題',
   'Report / Suggest': '回報問題／提出建議',
+  'About this edition:': '關於此版本：',
+  'a community copy of AI Engineering from Scratch with Traditional Chinese translations, synced from the original every month.': '這是 AI Engineering from Scratch 的社群版本，附繁體中文翻譯，每月與原站同步。',
+  'Original site': '原始網站',
+  'Translation fixes': '翻譯修正',
   // Site chrome: header menu, newsletter box, read-aloud player.
   "Read this page aloud": "朗讀本頁",
   "Start here": "從這裡開始",
