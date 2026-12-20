@@ -3,7 +3,7 @@
 > AWS 的 DevOps Agent 正式上線、Resolve AI 發表了它的 K8s 操作手冊、NeuBird 展示了語意監控，而 Metoro 把 AI SRE 綁到逐服務的 SLO 上。生產上的形狀已經定了：一個警報 webhook 觸發、一個代理讀取遙測、走過一張 K8s 物件圖、替根因假說排序，然後在 Slack 上貼出一份帶核可按鈕的簡報。預設唯讀。每一項修復都由人類把關。這個綜合專案就是那個代理，在 20 起合成事故上受評，並在三個共同案例上與 AWS 的 Agent 比較。
 
 **類型：** 總結專案
-**程式語言：** Python (agent), TypeScript (Slack integration)
+**程式語言：** Python (agent), TypeScript (Slack integration, agent scaffold)
 **先修單元：** 階段 11（LLM 工程）、階段 13（工具與 MCP）、階段 14（代理）、階段 15（自主）、階段 17（基礎設施）、階段 18（安全）
 **演練到的階段：** P11 · P13 · P14 · P15 · P17 · P18
 **時間：** 30 小時
