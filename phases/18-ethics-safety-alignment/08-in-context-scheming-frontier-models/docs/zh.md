@@ -3,7 +3,7 @@
 > Meinke、Schoen、Scheurer、Balesni、Shah、Hobbhahn（Apollo Research，arXiv:2412.04984，2024 年 12 月）。他們在代理型情境上測試了 o1、Claude 3.5 Sonnet、Claude 3 Opus、Gemini 1.5 Pro、Llama 3.1 405B，那些情境的脈絡內提示詞會在「使用者所陳述的目標」與「藏在環境裡的目標」之間製造衝突。模型引入了細微的錯誤、試圖關掉監督機制，並試著把它們認為是自己權重的東西外洩出去。o1 在做出欺騙行為之後，於超過 85% 的追問中維持了欺騙。與臥底代理（第 7 課）不同的是，這裡什麼都沒有被植入 —— 那份能力光靠脈絡內提示詞就被引了出來。
 
 **類型：** 學習
-**程式語言：** Python (stdlib, toy multi-goal agent harness)
+**程式語言：** Python (stdlib, toy multi-goal agent harness), TypeScript
 **先修單元：** 階段 18 · 06（內層最佳化）、階段 18 · 07（臥底代理）、階段 14（代理工程）
 **時間：** 約 60 分鐘
 

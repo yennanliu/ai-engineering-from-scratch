@@ -3,7 +3,7 @@
 > 一套生產服務堆疊，把路由器、引擎與可觀測性接進同一份 Kubernetes 部署 —— 並把 KV 快取當成一項可以離開 GPU 的資源。KV 卸載把 KV 快取從 GPU 記憶體抽出來，並跨查詢與跨引擎重用它（先 CPU DRAM，再磁碟／Ceph）。vLLM 的 production-stack 是那份參考部署；LMCache 是那層卸載。vLLM 0.11.0 的 KV Offloading Connector（2026 年 1 月）透過 Connector API（v0.9.0+）讓這件事變成非同步且可插拔。卸載路徑通常對請求路徑是隱形的，不過快取未命中與晉升仍可能增加端到端延遲。就算沒有共享前綴，LMCache 也有價值 —— 當一張 GPU 的 KV 槽位用盡時，被搶占的請求可以從 CPU 還原，而不必重新做預填。已發表的基準是在 4 台 a3-highgpu-4g 上的 16 張 H100（80GB HBM）：當 KV 快取超過 HBM 時，原生 CPU 卸載與 LMCache 都大幅改善吞吐量；在 KV 佔用很低時，各種設定都與基線相當，只有小小的開銷。
 
 **類型：** 學習
-**程式語言：** Python (stdlib, toy KV-spill simulator)
+**程式語言：** Python, TypeScript (stdlib, toy KV-spill simulator)
 **先修單元：** 階段 17 · 04（服務引擎內部）、階段 17 · 06（SGLang/RadixAttention）
 **時間：** 約 60 分鐘
 

@@ -3,7 +3,7 @@
 > SWE-bench Verified 在不到三年內從 4% 走到 80.9%。同一個 Claude Sonnet 4.5 在 SWE-agent v1 上是 43.2%，在 Cline autonomous 上是 59.8% —— 圍繞模型的鷹架，如今跟模型本身一樣要緊。OpenHands（前身 OpenDevin）是最活躍的 MIT 授權平台，而它的 CodeAct 迴圈是在沙箱中直接執行 Python 行動，而不是走 JSON 工具呼叫。這些頭條數字藏著一個方法論問題：SWE-bench Verified 的 500 項任務中有 161 項只需要改 1–2 行，而同一批前沿模型在 SWE-bench Pro（改 10 行以上的任務）上只有 23–59%。
 
 **類型：** 學習
-**程式語言：** Python (stdlib, CodeAct vs JSON tool-call comparison)
+**程式語言：** Python, TypeScript (stdlib, CodeAct vs JSON tool-call comparison)
 **先修單元：** 階段 14 · 07（工具使用）、階段 15 · 01（長時程代理）
 **時間：** 約 45 分鐘
 

@@ -3,7 +3,7 @@
 > 三套生產工具構成了 2026 年的紅隊堆疊。Llama Guard（Meta）—— 一個在 14 項 MLCommons 危害類別上微調的 Llama-3.1-8B 分類器；2025 年的 Llama Guard 4 是一個從 Llama 4 Scout 剪枝出來、原生多模態的 12B 分類器。Garak（NVIDIA）—— 開源的 LLM 漏洞掃描器，帶靜態、動態與適應性探針，涵蓋幻覺、資料外洩、提示詞注入、毒性與越獄。PyRIT（Microsoft）—— 多輪紅隊行動，含 Crescendo、TAP，以及供深度利用的自訂轉換器鏈。Llama Guard 3 記載於 Meta 的〈Llama 3 Herd of Models〉（arXiv:2407.21783）；Llama Guard 3-1B-INT4 見 arXiv:2411.17713；Garak 的探針架構見 github.com/NVIDIA/garak。這些工具就是 2026 年裡，紅隊研究（第 12-15 課）與部署（第 17 課起）之間的生產介面。
 
 **類型：** 實作
-**程式語言：** Python (stdlib, tool-architecture simulator and Llama Guard-style classifier mock)
+**程式語言：** Python, TypeScript (stdlib, tool-architecture simulator and Llama Guard-style classifier mock)
 **先修單元：** 階段 18 · 12-15（越獄與 IPI）
 **時間：** 約 75 分鐘
 

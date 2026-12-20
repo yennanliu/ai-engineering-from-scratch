@@ -3,7 +3,7 @@
 > 一個感覺對的語音代理，端到端延遲要低於 800 毫秒、知道你什麼時候講完、處理得了插話，而且呼叫工具時不會卡住。Retell、Vapi、LiveKit Agents 與 Pipecat 在 2026 年都達到了這個標準。它們用的是同一套形狀：一個串流 ASR、一個輪次偵測器、一個串流 LLM，以及一個串流 TTS，全部透過 WebRTC 串起來，並在每一跳都設下嚴苛的延遲預算。建一個出來，量測 WER、MOS 與誤截斷率，並在封包遺失之下跑它。
 
 **類型：** 總結專案
-**程式語言：** Python (agent + pipeline), TypeScript (web client)
+**程式語言：** Python (agent + pipeline), TypeScript (web client, scheduler scaffold)
 **先修單元：** 階段 6（語音與音訊）、階段 7（transformer）、階段 11（LLM 工程）、階段 13（工具）、階段 14（代理）、階段 17（基礎設施）
 **演練到的階段：** P6 · P7 · P11 · P13 · P14 · P17
 **時間：** 30 小時

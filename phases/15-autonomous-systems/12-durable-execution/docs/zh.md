@@ -3,7 +3,7 @@
 > 生產級的長時程代理不是跑在 `while True` 裡。每一次 LLM 呼叫都變成一項帶檢查點、重試與重播的 activity。Temporal 與 OpenAI Agents SDK 的整合在 2026 年 3 月正式上線。Claude Code Routines（Anthropic）在沒有常駐本地行程的情況下執行排程好的 Claude Code 調用。工作階段在需要人類輸入時暫停、撐過部署，並從以 `thread_id` 為鍵的最新檢查點續跑。這些新的人體工學底下坐著一個老模式 —— 工作流編排 —— 只多了一項新輸入：LLM 呼叫作為非決定性的 activity，在復原時必須被決定性地重播。
 
 **類型：** 學習
-**程式語言：** Python (stdlib, minimal durable-execution state machine)
+**程式語言：** Python (stdlib, minimal durable-execution state machine), TypeScript
 **先修單元：** 階段 15 · 10（權限模式）、階段 15 · 01（長時程代理）
 **時間：** 約 60 分鐘
 

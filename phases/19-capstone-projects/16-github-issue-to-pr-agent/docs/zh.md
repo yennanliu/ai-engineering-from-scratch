@@ -3,7 +3,7 @@
 > 替議題貼個標籤，就拿到一份 PR —— 這是 2026 年自主寫程式代理的產品形狀：在雲端沙箱裡跑一個代理、驗證測試通過，然後貼出一份帶理據、可供審查的 PR。AWS Remote SWE Agents、Cursor Background Agents、OpenAI Codex cloud，以及 Google Jules，全都出貨了它。難的部分在於自動重現該儲存庫的建置環境、防止憑證外洩、強制執行逐儲存庫的預算，以及確保代理不能強制推送。這個綜合專案要建出自架版本，並在成本與通過率上與那些託管替代方案做比較。
 
 **類型：** 總結專案
-**程式語言：** Python (agent), TypeScript (GitHub App), YAML (Actions)
+**程式語言：** Python (agent), TypeScript (GitHub App, agent scaffold), YAML (Actions)
 **先修單元：** 階段 11（LLM 工程）、階段 13（工具）、階段 14（代理）、階段 15（自主）、階段 17（基礎設施）
 **演練到的階段：** P11 · P13 · P14 · P15 · P17
 **時間：** 30 小時

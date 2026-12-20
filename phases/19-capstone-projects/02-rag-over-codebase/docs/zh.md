@@ -3,7 +3,7 @@
 > 2026 年每一家認真的工程組織，都跑著一套「懂意思、而不只是懂字串」的內部程式碼搜尋。Sourcegraph Amp、Cursor 的程式碼庫問答、Augment 的企業圖譜、Aider 的 repomap、Pinterest 的內部 MCP —— 形狀都一樣。攝取多個儲存庫、用 tree-sitter 剖析、對函式與類別層級的片段做嵌入、混合搜尋、重新排序，最後帶引用作答。這個綜合專案要你建一套能撐住 10 個儲存庫、共 200 萬行程式碼，而且每次 git push 都挺得過增量重新索引的系統。
 
 **類型：** 總結專案
-**程式語言：** Python (ingestion), TypeScript (API + UI)
+**程式語言：** Python (ingestion), TypeScript (API + UI, retrieval scaffold)
 **先修單元：** 階段 5（NLP 基礎）、階段 7（transformer）、階段 11（LLM 工程）、階段 13（工具）、階段 17（基礎設施）
 **演練到的階段：** P5 · P7 · P11 · P13 · P17
 **時間：** 30 小時
