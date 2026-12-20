@@ -3,7 +3,7 @@
 > 是三層，不是一層。Karpenter 動態配置節點（一分鐘以內，比 Cluster Autoscaler 快 40%）。KAI Scheduler 處理群組排程、拓撲感知與階層式佇列 —— 它防止那個「八取七」的部分配置陷阱：七個節點乾等著、燒著錢，就為了缺一張 GPU。應用層級的自動擴縮器（NVIDIA Dynamo Planner、llm-d 的 Workload Variant Autoscaler）依推論專屬的訊號擴縮 —— 佇列深度、KV 快取使用率 —— 而不是 CPU／DCGM 的工作週期。經典的 HPA 陷阱是：`DCGM_FI_DEV_GPU_UTIL` 是一個工作週期量測值：100% 可能是 10 個請求，也可能是 100 個。vLLM 會預先配置 KV 快取記憶體，所以記憶體永遠不會觸發縮減。這一課教你怎麼把這三層組起來，並避開 Karpenter 那個會在推論途中終止執行中 GPU 工作的預設 `WhenEmptyOrUnderutilized` 政策。
 
 **類型：** 學習
-**程式語言：** Python (stdlib, toy queue-depth autoscaler simulator)
+**程式語言：** Python, TypeScript (stdlib, toy queue-depth autoscaler simulator)
 **先修單元：** 階段 17 · 02（推論平台的經濟學）、階段 17 · 04（服務引擎內部）
 **時間：** 約 75 分鐘
 

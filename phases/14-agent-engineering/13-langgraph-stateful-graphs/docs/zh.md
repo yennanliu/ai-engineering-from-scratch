@@ -87,7 +87,7 @@ python3 code/main.py
 
 ## 框架應用
 
-- **LangGraph** —— 參考做法，生產就緒。用 `create_react_agent`、`create_supervisor`，或自己蓋一張圖。
+- **LangGraph** —— 參考做法，生產就緒。用 `create_react_agent`（自 LangGraph 1.0 起已棄用，改用 `langchain.agents.create_agent`）、`create_supervisor`，或自己蓋一張圖。
 - **AutoGen v0.4**（第 14 課）—— 高併發場景下的演員模型替代方案。
 - **Claude Agent SDK**（第 17 課）—— 內建工作階段儲存的託管執行環境。
 - **自製** —— 當你需要精確掌控狀態形狀或 checkpointer 後端時。

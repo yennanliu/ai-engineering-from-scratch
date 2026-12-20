@@ -1,0 +1,78 @@
+{
+  "lesson": "35-evidence-confidence-and-unknowns",
+  "title": "二進位分析中的證據、信心程度與未知",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "rea 給每一筆 Evidence 紀錄一個信心程度值。結構描述允許的是哪一組值？",
+      "options": [
+        "0.0 到 1.0 之間的數字",
+        "observed、derived 或 inferred",
+        "pass、fail 或 unknown",
+        "low、medium、high 或 critical"
+      ],
+      "correct": 1,
+      "explanation": "信心程度是 src/domain/evidence.ts 中一個有三個值的列舉。嚴重度與完成狀態是不同的欄位，各有自己的值。"
+    },
+    {
+      "stage": "check",
+      "question": "兩個人在不同機器、不同資料夾裡，對同一個目的檔執行同一個 rea 查詢。evidence_id 會怎樣？",
+      "options": [
+        "會不同，因為本機路徑是被雜湊的內容之一",
+        "會相同，因為雜湊排除了 name 與 local_path",
+        "只有在兩台機器上的資料夾名稱相同時才會相同",
+        "會不同，因為機器的時鐘時間是雜湊的一部分"
+      ],
+      "correct": 1,
+      "explanation": "語意投影保留主體的摘要值、format 與 architecture，丟掉 name 與 local_path。對相同位元組所做的相同觀察，在任何地方都會得到相同的 id。"
+    },
+    {
+      "stage": "check",
+      "question": "某個主張說 grade(55) == 0。帳本裡有 Ghidra 虛擬碼紀錄與推導出來的表格模型。這個主張的狀態是什麼？",
+      "options": [
+        "pass，因為虛擬碼紀錄是 observed",
+        "pass，因為有兩筆紀錄與主張一致",
+        "fail，因為虛擬碼顯示的是另一個運算式",
+        "unsupported，因為沒有任何已觀察的執行陳述這個結果"
+      ],
+      "correct": 3,
+      "explanation": "虛擬碼是對 Ghidra 印出了什麼的觀察，而不是對函式回傳什麼的觀察。只有對該函式的已觀察執行，才能讓行為主張升級。"
+    },
+    {
+      "stage": "check",
+      "question": "一個快照是在設定檔摘要值 a04af771 下儲存的。之後某個 rea 版本把 jump_table_evidence 改成 v2 契約。快取會怎麼處理這個快照？",
+      "options": [
+        "啟動 Ghidra 並覆寫舊的項目",
+        "重播這些項目，並把每一個標記為過期",
+        "以 profile_mismatch 拒絕匯入",
+        "只重播沒有跳躍表的項目"
+      ],
+      "correct": 2,
+      "explanation": "設定檔摘要值涵蓋每一個契約版本字串。版本改變就會得到新的摘要值，快照便不再符合目前使用中的 binding。"
+    },
+    {
+      "stage": "post",
+      "question": "要以 verified 的處置關閉一個殘留的未知，需要什麼？",
+      "options": [
+        "至少一個具備所需信心程度與權威來源的證據 id",
+        "把這個未知從帳本中移除",
+        "一句由分析師寫下的理由",
+        "一個狀態為 resolved、證據清單為空的新修訂版本"
+      ],
+      "correct": 0,
+      "explanation": "verified 的解決會指出證據 id，帳本會檢查每一個都是 observed，並帶有該未知所要求的權威來源。"
+    },
+    {
+      "stage": "post",
+      "question": "主機建置的執行顯示 grade(95) == 4 與 grade(100) == 4。主張涵蓋 90 到 100 的每一個分數。哪個狀態是正確的？",
+      "options": [
+        "unknown，因為 11 個輸入中有 2 個有已觀察的執行",
+        "pass，因為每一次已觀察的執行都與主張一致",
+        "unsupported，因為 x86-64 目的檔本身沒有被執行",
+        "fail，因為有九個輸入從未執行"
+      ],
+      "correct": 0,
+      "explanation": "部分涵蓋是 unknown，既不是 pass 也不是 fail。這筆未知紀錄會保持開啟，直到其他九個輸入都有已觀察的執行為止。"
+    }
+  ]
+}

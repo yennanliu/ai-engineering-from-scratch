@@ -3,7 +3,7 @@
 > 用集中式保險庫（HashiCorp Vault、AWS Secrets Manager、Azure Key Vault）消除密鑰蔓延。永遠不要把憑證放在設定檔、進版控的 env 檔，或試算表裡。用 IAM 角色取代靜態金鑰；CI/CD 用 OIDC。AI 閘道模式是 2026 年的解法：應用 → 閘道 → 模型供應商，由閘道在執行期從保險庫拉憑證。在保險庫裡輪替，所有應用幾分鐘內就跟上 —— 不必重新部署，也不必在 Slack 上問「新金鑰在誰那裡」。輪替政策 ≤90 天；每次提交都用 TruffleHog / GitGuardian / Gitleaks 掃描。零信任：MFA、SSO、RBAC/ABAC、短生命週期權杖、裝置狀態。PII 清洗用實體辨識，在轉發之前把 PHI/PII 遮起來；一致化代碼化（Mesh 的做法）把敏感值對映到穩定的佔位符，好讓 LLM 保住程式碼／關係上的語意。網路出口：把 LLM 服務放在專用的 VPC/VNet 子網裡，只放行 `api.openai.com`、`api.anthropic.com` 等；擋掉所有其他對外連線。2026 年那起帶動風向的事故：Vercel 的供應鏈攻擊，透過被入侵的 CI/CD 憑證，把數千個客戶部署的環境變數外洩出去。
 
 **類型：** 學習
-**程式語言：** Python (stdlib, toy PII-scrubber + audit-log writer)
+**程式語言：** Python, TypeScript (stdlib, toy PII-scrubber + audit-log writer)
 **先修單元：** 階段 17 · 19（AI 閘道）、階段 17 · 13（可觀測性）
 **時間：** 約 60 分鐘
 

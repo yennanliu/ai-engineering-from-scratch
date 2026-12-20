@@ -3,7 +3,7 @@
 > 2026 年的音訊語言模型能對語音 + 環境聲 + 音樂做推論。Qwen2.5-Omni-7B 在 MMAU-Pro 上追平 GPT-4o Audio。Audio Flamingo Next 在 LongAudioBench 上勝過 Gemini 2.5 Pro。開源與封閉之間的差距基本上已經拉平了 —— 唯一例外是多段音訊的任務，那裡大家都接近亂猜。
 
 **類型：** 學習
-**程式語言：** Python
+**程式語言：** Python, TypeScript
 **先修單元：** 階段 6 · 04（ASR）、階段 12 · 03（視覺語言模型）、階段 7 · 10（音訊 Transformer）
 **時間：** 約 45 分鐘
 

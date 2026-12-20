@@ -3,7 +3,7 @@
 > 與 supervisor 對照：沒有中央決策者。代理讀一條共享的事件匯流排、非同步撿工作、把結果寫回去。LangGraph 明確支援「Swarm Architecture」，適用於去中心化、動態的環境。Matrix（arXiv:2511.21686）把控制流與資料流都表示成透過分散式佇列傳遞的序列化訊息，藉此消除編排者這個瓶頸。取捨是明擺著的：拿決定性與可追溯性換擴展性。Swarm 適合有很多獨立子問題的任務；它不適合需要一份單一連貫計畫的任務。
 
 **類型：** 學習 + 實作
-**程式語言：** Python (stdlib, `threading`, `queue`)
+**程式語言：** Python (stdlib, `threading`, `queue`), TypeScript
 **先修單元：** 階段 16 · 05（Supervisor 模式）、階段 16 · 04（原語模型）
 **時間：** 約 75 分鐘
 

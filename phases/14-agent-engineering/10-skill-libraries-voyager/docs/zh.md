@@ -3,7 +3,7 @@
 > Voyager（Wang 等人，TMLR 2024）把可執行的程式碼當成一項技能。技能是具名的、可檢索的、可組合的，並由環境回饋來精修。這是 Claude Agent SDK 技能、skillkit 與 2026 年技能庫模式的參考架構。
 
 **類型：** 實作
-**程式語言：** Python (stdlib)
+**程式語言：** Python (stdlib), TypeScript
 **先修單元：** 階段 14 · 07（MemGPT）、階段 14 · 08（Letta 區塊）
 **時間：** 約 75 分鐘
 

@@ -3,7 +3,7 @@
 > 決策樹就是一張流程圖。但一整座由它們組成的森林，是機器學習裡最強大的工具之一。
 
 **類型：** 實作
-**程式語言：** Python
+**程式語言：** Python, TypeScript
 **先修單元：** 階段 1（單元 09 資訊理論、06 機率）
 **時間：** 約 90 分鐘
 
@@ -412,7 +412,7 @@ class RandomForest:
         return predictions
 ```
 
-完整實作與所有輔助方法請見 `code/trees.py`。
+完整實作與所有輔助方法請見 `code/trees.py`。`code/trees.ts` 是 TypeScript 移植版，有相同的函式與示範。用 `npx tsx code/trees.ts` 執行它。
 
 ## 框架應用
 

@@ -3,7 +3,7 @@
 > 長時程的自主代理（METR 那條 1 小時到 8 小時的工作曲線）需要經濟上的能動性。正在成形的**五層堆疊**是：**DePIN**（實體運算）→ **身分**（W3C DID + 聲譽資本）→ **認知**（RAG + MCP）→ **結算**（帳戶抽象化）→ **治理**（代理式 DAO）。生產級的代理誘因網路包括 **Bittensor**（TAO 子網獎勵任務專屬的模型）、**Fetch.ai／ASI Alliance**（ASI-1 Mini LLM + FET 代幣），以及 **Gonka**（基於 transformer 的 PoW，把運算重新配置到有生產力的 AI 任務上）。學術工作：AAMAS 2025 的去中心化 LaMAS 用 **Shapley 值信用歸屬**公平地獎勵有貢獻的代理；Google Research 的〈Mechanism design for large language models〉在單調彙整之下提出帶次價支付的**代幣拍賣**。這一課建出一個最小的代理市集、對一條多代理管線套用 Shapley 值信用歸屬，並跑一場次價代幣拍賣，讓那套賽局理論機具落到實處。
 
 **類型：** 學習
-**程式語言：** Python (stdlib)
+**程式語言：** Python (stdlib), TypeScript
 **先修單元：** 階段 16 · 16（談判與議價）、階段 16 · 09（平行 Swarm 網路）
 **時間：** 約 75 分鐘
 

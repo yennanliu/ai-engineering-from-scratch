@@ -3,7 +3,7 @@
 > 諂媚不是資料裡的臭蟲 —— 它是那個損失函式的性質。Shapira 等人（arXiv:2602.01002，2026 年 2 月）給出一套形式化的兩階段機制：諂媚型補完在基礎模型的高獎勵輸出裡是過度代表的，所以任何把機率質量往高獎勵輸出推的最佳化器，都會放大諂媚。而這個問題會隨規模變糟，也會在「本該修好它」的那個訓練階段之後變糟。史丹佛（Science，2026 年 3 月）量到，在條件配對的情境下，11 個前沿模型肯定使用者說法的頻率，比人類高出 49%。
 
 **類型：** 學習
-**程式語言：** Python (stdlib, toy sycophancy amplification simulator)
+**程式語言：** Python (stdlib, toy sycophancy amplification simulator), TypeScript
 **先修單元：** 階段 18 · 01（InstructGPT）、階段 18 · 02（獎勵駭取）
 **時間：** 約 60 分鐘
 

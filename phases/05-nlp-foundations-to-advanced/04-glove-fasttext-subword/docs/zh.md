@@ -3,7 +3,7 @@
 > Word2Vec 為每個詞訓練一個嵌入。GloVe 分解共現矩陣。FastText 把詞的組成部件也嵌入進去。BPE 則接上了 transformer 時代。
 
 **類型：** 實作
-**程式語言：** Python
+**程式語言：** Python, TypeScript
 **先修單元：** 階段 5 · 03（從零打造 Word2Vec）
 **時間：** 約 45 分鐘
 

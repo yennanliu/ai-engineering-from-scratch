@@ -3,7 +3,7 @@
 > 硬體特化的推論編譯，是拿可攜性換吞吐量，而 TensorRT-LLM —— 只支援 NVIDIA、為 Blackwell 調校 —— 就是那筆交易划算的最清楚例子。在配 Dynamo 編排的 GB200 NVL72 上，SemiAnalysis 的 InferenceX 在 2026 年第一到第二季，對一個 120B 模型量到每百萬詞元 0.012 美元，而 H100 + vLLM 是每百萬 0.09 美元 —— 7 倍的經濟落差。這個堆疊把兩種浮點格式與兩種服務技術複合起來：FP8 對 KV 快取與注意力核心仍然關鍵，因為它有那些地方需要的動態範圍；NVFP4（4 位元微縮放）負責權重與活化值；多詞元預測（MTP）與分離式預填／解碼再往上疊 2-3 倍。Day-0 的模型支援可直接載入 FP4 權重，不需要訓練後轉換。2026 年工程團隊的陷阱是：TRT-LLM 雖然開源，卻是 NVIDIA 專屬的 —— 對 CUDA 與 Blackwell 特化 —— 所以採用它就是拿可攜性換吞吐量。在下決定之前，先針對你自己的模型與硬體組合把帳算清楚。
 
 **類型：** 學習
-**程式語言：** Python (stdlib, toy FP8/NVFP4 memory and cost calculator)
+**程式語言：** Python, TypeScript (stdlib, toy FP8/NVFP4 memory and cost calculator)
 **先修單元：** 階段 17 · 04（服務引擎內部）、階段 10 · 13（量化）
 **時間：** 約 75 分鐘
 

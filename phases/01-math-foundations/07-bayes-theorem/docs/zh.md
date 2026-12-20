@@ -3,7 +3,7 @@
 > 機率講的是你預期什麼。貝氏定理講的是你學到了什麼。
 
 **類型：** 實作
-**程式語言：** Python
+**程式語言：** Python, TypeScript
 **先修單元：** 階段 1 · 單元 06（機率基礎）
 **時間：** 約 75 分鐘
 
@@ -144,6 +144,8 @@ P(\text{word} \mid \text{class}) = \frac{\text{count}(\text{word}, \text{class})
 ```
 
 給每個計數都加 1，就能保證機率永遠不會是零。
+
+一個從未在任何訓練訊息中出現過的詞，不在詞彙表裡。`predict` 會跳過它，因為它對兩個類別都提供不了任何證據。
 
 ### 最大後驗（MAP）
 
@@ -335,7 +337,7 @@ for msg, pred in zip(test_messages, predictions):
 
 ## 產出交付
 
-這裡打造的 NaiveBayes 類別展示了完整流程：分詞、用 拉普拉斯平滑做機率估計、在對數空間做預測。`code/bayes.py` 裡的程式碼可以端到端跑完，除了 Python 標準函式庫之外沒有任何依賴。
+這裡打造的 NaiveBayes 類別展示了完整流程：分詞、用 拉普拉斯平滑做機率估計、在對數空間做預測。`code/bayes.py` 裡的程式碼可以端到端跑完，除了 Python 標準函式庫之外沒有任何依賴。`code/bayes.ts` 裡的 TypeScript 移植版只用到 Node 標準函式庫。
 
 ### 共軛先驗
 

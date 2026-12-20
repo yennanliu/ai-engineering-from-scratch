@@ -3,7 +3,7 @@
 > 2026 年多代理工程團隊的形狀已經收斂：一位架構師負責規劃、N 位程式設計師在平行 worktree 中工作、一位審查者把關、一位測試者驗證。SWE-AF 的工廠架構、MetaGPT 的角色式提示、AutoGen 0.4 的型別化行動者圖、Cognition 的 Devin，以及 Factory 的 Droids，都各自獨立地落到了這個形狀上。平行 worktree 把實際時間換成吞吐量。共享狀態與交接協定則成了那個失敗面。這個綜合專案就是要建出這支團隊、在 SWE-bench Pro 上評估，並回報哪些交接會壞、多常壞。
 
 **類型：** 總結專案
-**程式語言：** Python / TypeScript (agents), Shell (worktree scripts)
+**程式語言：** Python / TypeScript (agents, task board scaffold), Shell (worktree scripts)
 **先修單元：** 階段 11（LLM 工程）、階段 13（工具）、階段 14（代理）、階段 15（自主）、階段 16（多代理）、階段 17（基礎設施）
 **演練到的階段：** P11 · P13 · P14 · P15 · P16 · P17
 **時間：** 40 小時

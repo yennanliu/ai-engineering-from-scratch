@@ -3,7 +3,7 @@
 > Whisper（Radford 等人，2022 年 12 月）把語音辨識這件事定了下來 —— 68 萬小時的弱監督多語言語音、一個簡單的編碼器—解碼器 Transformer，以及一個讓後續每次 ASR 發表都得引用它的基準。但辨識不等於推理。要問「這段錄音裡有哪些樂器」、「說話者表達的是什麼情緒」或「第 3 分鐘發生了什麼」，需要的是音訊理解，不是轉錄。Qwen-Audio、SALMONN、LTU 與 NVIDIA 的 Audio Flamingo 3（AF3，2025 年 7 月）逐步把這套堆疊建了起來：保留 Whisper 等級的編碼器、接上 Q-former、在音訊—文字指令資料上訓練，再加上思維鏈推理。這一課會走一遍這條弧線。
 
 **類型：** 實作
-**程式語言：** Python (stdlib, log-Mel spectrogram + audio Q-former skeleton)
+**程式語言：** Python (stdlib, log-Mel spectrogram + audio Q-former skeleton), TypeScript
 **先修單元：** 階段 6（語音與音訊）、階段 12 · 03（Q-Former）
 **時間：** 約 180 分鐘
 

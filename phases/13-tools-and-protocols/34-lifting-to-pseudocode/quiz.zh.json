@@ -1,0 +1,78 @@
+{
+  "lesson": "34-lifting-to-pseudocode",
+  "title": "提升到虛擬碼：從零打造 IR、SSA 與結構化",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Ghidra 從一個正確的目的檔，把 percent_change 反編譯成一個回傳 16 位元組、接收三個參數的函式。原始碼有兩個 int 參數，回傳 int。這說明了什麼？",
+      "options": [
+        "虛擬碼是一個推導出來的主張，即使每條指令都正確，其中的型別猜測仍可能是錯的",
+        "Ghidra 無法讀取 ELF 可重定位目的檔",
+        "目的檔已損毀，因而破壞了列表中的參數暫存器",
+        "clang 把函式編譯錯了，所以指令與原始碼的簽章不符"
+      ],
+      "correct": 0,
+      "explanation": "指令是正確的，反編譯器也正確地讀取了它們。它對回傳值與第三個參數的猜測，來自 idiv 同時寫入 rax 與 rdx，而又沒有呼叫者能說明實情。"
+    },
+    {
+      "stage": "check",
+      "question": "在 System V AMD64 呼叫慣例中，哪個暫存器攜帶函式的第二個整數引數？",
+      "options": [
+        "%rcx",
+        "%rdx",
+        "%rsi",
+        "%rax"
+      ],
+      "correct": 2,
+      "explanation": "順序是 %rdi、%rsi、%rdx、%rcx、%r8、%r9（psABI 3.2.3 節）。結果透過 %rax 回傳。"
+    },
+    {
+      "stage": "check",
+      "question": "提升器看到 cmpl $0x4, %ecx 後面接著 ja。分支在哪個 C 條件下成立？",
+      "options": [
+        "以有號比較的 ecx >= 4",
+        "以有號比較的 ecx > 4",
+        "(unsigned int)ecx > 4",
+        "ecx != 4"
+      ],
+      "correct": 2,
+      "explanation": "ja 檢查 CF = 0 且 ZF = 0，也就是無號的「高於」條件。負的 ecx 是一個非常大的無號值，所以這個跳躍也涵蓋了 grade 中低於 60 的分數。"
+    },
+    {
+      "stage": "check",
+      "question": "為什麼 SSA 建構會在 total 的迴圈標頭替總和放置一個 phi 函式？",
+      "options": [
+        "每個迴圈標頭都會替每個暫存器放一個 phi，不管它的值有沒有改變",
+        "標頭會讀取記憶體，而每次記憶體讀取都需要一個 phi 來排定載入順序",
+        "旗標暫存器在迴圈內會改變，必須用一個 phi 合併舊的旗標",
+        "總和有兩個定義會到達標頭：初始的零，以及迴圈中的更新"
+      ],
+      "correct": 3,
+      "explanation": "phi 放在每個定義的支配邊界上。標頭是設定區塊與迴圈回邊相會的匯合點，所以兩個到達的定義需要一個合併後的名字。"
+    },
+    {
+      "stage": "post",
+      "question": "grade 把符號擴展後的分數乘以 0x66666667，把乘積右移 34 位，再加上乘積的符號位元。這算出的是什麼？",
+      "options": [
+        "score * 10",
+        "score % 10",
+        "分數與其符號位元的雜湊",
+        "score / 10，朝零截斷"
+      ],
+      "correct": 3,
+      "explanation": "0x66666667 是 2^34 / 10 的上整。對非負的分數，乘法與位移得到 floor(score / 10)。加上的符號位元把負的商往零移動，這正是 C 除法的行為。"
+    },
+    {
+      "stage": "post",
+      "question": "我們的提升器印出 int total(int *param_1, int param_2)，而 Ghidra 印出 int total(long param_1, uint param_2)。關於這兩個簽章，哪個敘述正確？",
+      "options": [
+        "提升器是錯的，因為原始碼宣告的是 const int *，型別必須與之相符",
+        "兩者都符合指令；提升器是從 4 位元組的縮放載入推論出指標",
+        "Ghidra 是錯的，因為 param_1 被當成指標使用，而 long 無法存放位址",
+        "這兩個簽章證明目的檔被用不同旗標編譯了兩次"
+      ],
+      "correct": 1,
+      "explanation": "機器碼沒有型別。提升器把從 rdi + rdx * 4 的載入轉成一次 int 元素存取，Ghidra 則保留了一個 64 位元整數。兩者都無法還原 const 修飾詞。"
+    }
+  ]
+}

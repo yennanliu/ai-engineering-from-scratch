@@ -3,7 +3,7 @@
 > ChatGPT agent（2025 年 7 月）把 Operator 與 deep research 併成單一個瀏覽器／終端機代理，並在 BrowseComp 上以 68.9% 創下 SOTA。OpenAI 在 2025 年 8 月 31 日關掉了 Operator —— 產品層的整併。Anthropic 併購 Vercept 之後，把 Claude Sonnet 在 OSWorld 上的成績從 15% 以下推到 72.5%。WebArena-Verified（ServiceNow，ICLR 2026）修掉了原始 WebArena 中約 11.3% 的偽陰性率，並出貨了 258 項任務的 Hard 子集。這些數字都是真的。攻擊面也是：OpenAI 的準備度負責人公開表示，對瀏覽器代理的間接提示詞注入「不是一個可以被完全修補的臭蟲」。2025–2026 年有記錄的攻擊：Tainted Memories（Atlas CSRF）、HashJack（Cato Networks），以及 Perplexity Comet 中的一鍵劫持。
 
 **類型：** 學習
-**程式語言：** Python (stdlib, indirect prompt-injection attack surface model)
+**程式語言：** Python (stdlib, indirect prompt-injection attack surface model), TypeScript
 **先修單元：** 階段 15 · 10（權限模式）、階段 15 · 01（長時程代理）
 **時間：** 約 45 分鐘
 

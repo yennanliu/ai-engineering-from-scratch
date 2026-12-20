@@ -3,7 +3,7 @@
 > Bai 等人（arXiv:2212.08073，2022）問了一個問題：如果我們把人類標註員換成一個會讀原則清單的 AI 呢？憲法式 AI 有兩個階段 —— 在一部憲法之下做自我批判與修訂，然後從 AI 回饋做 RL。這項技術造出了 RLAIF 這個詞，並出貨在 Claude 1 的訓練後管線裡。2026 年 1 月 21 日，Anthropic 發布了一部改寫過的 Claude 憲法：以解釋性推理取代規定式規則、一套四層優先順序階層，以及主要實驗室第一次正式承認對模型道德地位的不確定。以 CC0 1.0 釋出。
 
 **類型：** 學習
-**程式語言：** Python (stdlib, toy self-critique-and-revise loop)
+**程式語言：** Python (stdlib, toy self-critique-and-revise loop), TypeScript
 **先修單元：** 階段 18 · 01（InstructGPT）、階段 18 · 02（獎勵駭取）
 **時間：** 約 60 分鐘
 

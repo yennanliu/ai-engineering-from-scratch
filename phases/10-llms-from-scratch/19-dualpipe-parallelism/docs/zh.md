@@ -3,7 +3,7 @@
 > DeepSeek-V3 是在 2,048 張 H800 GPU 上訓練的，MoE 專家散落在各節點之間。跨節點的專家 all-to-all 通訊，每 1 GPU-小時的計算就要配上 1 GPU-小時的通訊。GPU 有一半時間閒著。DualPipe（DeepSeek，2024 年 12 月）是一種雙向管線，把前向與反向計算，跟它們觸發的 all-to-all 通訊重疊起來。氣泡下降、吞吐量攀升，而多留一份模型參數副本（名字裡那個「dual」的由來）其實很便宜 —— 反正專家並行早就把專家攤薄到各個 rank 上了。這個單元是學習型的導覽，講清楚 DualPipe 實際上做了什麼，以及 Sea AI Lab 的 DualPipeV 改良版為什麼願意用略大一點的氣泡，換掉那 2 倍的參數成本。
 
 **類型：** 學習
-**程式語言：** Python (stdlib, schedule simulator)
+**程式語言：** Python (stdlib, schedule simulator), Rust
 **先修單元：** 階段 10 · 05（分散式訓練、FSDP、DeepSpeed）、階段 10 · 14（開源模型架構與 MoE）
 **時間：** 約 60 分鐘
 

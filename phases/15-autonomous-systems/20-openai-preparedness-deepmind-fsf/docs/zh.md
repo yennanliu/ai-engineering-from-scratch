@@ -3,7 +3,7 @@
 > OpenAI Preparedness Framework v2（2025 年 4 月）引入研究類別（Research Categories）—— 長程自主性、Sandbagging、自主複製與適應、破壞防護措施 —— 與追蹤類別（Tracked Categories）有別。追蹤類別會觸發 Capabilities Report 加 Safeguards Report，並由安全顧問小組審視。DeepMind 的 FSF v3（2025 年 9 月，2026 年 4 月 17 日加入 Tracked Capability Levels）把自主性折進 ML 研發與資安兩個領域（ML 研發自主性等級 1 = 以相對「人類 + AI 工具」具競爭力的成本完全自動化 AI 研發管線）。FSF v3 明確透過對「工具性推理濫用」的自動化監控來處理欺瞞式對齊。誠實的註記：PF v2 中的研究類別（包含長程自主性）不會自動觸發緩解措施；政策的用語是「潛在的」。DeepMind 自己也說，若工具性推理變強，自動化監控「長期而言不會維持足夠」。
 
 **類型：** 學習
-**程式語言：** Python (stdlib, three-framework decision-table diff tool)
+**程式語言：** Python (stdlib, three-framework decision-table diff tool), TypeScript
 **先修單元：** 階段 15 · 19（Anthropic RSP）
 **時間：** 約 45 分鐘
 

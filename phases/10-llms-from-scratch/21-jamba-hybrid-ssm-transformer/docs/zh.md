@@ -3,7 +3,7 @@
 > 狀態空間模型（SSM）和 Transformer 想要的東西不一樣。Transformer 用注意力換品質，代價是平方級成本。SSM 用一條遞迴式換來線性時間推論與常數記憶體，但品質落後。AI21 的 Jamba（2024 年 3 月）與 Jamba 1.5（2024 年 8 月）把兩者放進同一個模型：每 7 層 Mamba 配 1 層 Transformer、每隔一個區塊用 MoE，還有一個能塞進單張 80GB GPU 的 256k 脈絡窗。Mamba-3（ICLR 2026）則用複數值狀態空間與 MIMO 投影把 SSM 這一側收得更緊。本單元從頭到尾讀完這兩種架構，並解釋為什麼在純 SSM 與純 Transformer 的長脈絡嘗試都沒撐下來的情況下，混合配方熬過了三年的規模擴張。
 
 **類型：** 學習
-**程式語言：** Python (stdlib, layer-mix calculator)
+**程式語言：** Python (stdlib, layer-mix calculator), Rust
 **先修單元：** 階段 10 · 14（開放模型架構）、階段 10 · 17（原生稀疏注意力）
 **時間：** 約 60 分鐘
 

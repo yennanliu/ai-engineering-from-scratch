@@ -51,6 +51,7 @@ delete them to tidy an upstream diff):
 |---|---|
 | `.github/workflows/pages.yml` | the entire GitHub Pages deployment |
 | `scripts/pages_aliases.mjs` | `/catalog`, `/glossary`, `/path`, `/roadmap`, `/about` clean URLs |
+| `scripts/pages_base.mjs` (+ test) | every root-relative link on Pages: favicons, `/learn/…`, `/phase/…`, header menu links (they would escape the `/<repo>/` base path and 404) |
 | `scripts/pages_i18n.mjs` (+ test), `site/i18n-pages/` | the zh-Hant dictionary and language toggle on every page `pages.yml` builds, and per-page string tables (e.g. `learning-paths`) |
 | `scripts/pages_mirror.mjs` (+ test) | the Pages copy's `noindex` meta, sitemap removal and "About this edition" note; without it the fork competes with upstream in search |
 | `.gitignore` alias-stub block | leaves generated redirect stubs untracked-but-dirty |
@@ -59,6 +60,8 @@ delete them to tidy an upstream diff):
 | `docs/zh-translation-gap.md` | the zh-Hant gap list and improvement backlog |
 | `docs/zh-translation-plan.md` | how to close those gaps step by step, and how to review and validate each PR |
 | `TRANSLATION-STYLE.md` | the zh-Hant style guide every translation follows |
+| `scripts/fork_report.py` (+ test), `.github/workflows/fork-report.yml` | the weekly report of upstream lag, zh-Hant drift, the last Pages deploy, and the curriculum counts this file no longer hard-codes |
+| `scripts/i18n_glossary_source.json` | the glossary guard: the English each zh glossary definition was translated from. `i18n_curriculum.py --check` (in `fork-tooling.yml`) fails when upstream rewrites one; retranslate, then `--record` |
 | `scripts/zh_drift.py`, `scripts/zh_terms.py` (+ tests) | the drift report and the Taiwan-terminology CI gate in `fork-tooling.yml` |
 | `.claude/commands/translate-zh.md` + its `.gitignore` exception | `/translate-zh`, the agent workflow for translating, syncing and reviewing zh lessons. Keep fork-only skills out of `.claude/skills/`: `site/test_skills_page.js` requires that folder to mirror upstream's public `skills/` catalog exactly |
 
@@ -75,9 +78,11 @@ Upstream files that carry a fork edit. Expect them in sync conflicts and keep th
 `.github/workflows/pages.yml` (fork-only) mirrors `vercel.json`'s `buildCommand` minus its two
 Vercel-only steps (`fetch-translation-coverage`, inside `site/prebuild.js`, and `clean-urls`). When a
 sync changes that `buildCommand`, update `pages.yml` to match. Upstream links lessons as
-`/learn/<phase>/<lesson>`; `scripts/pages_aliases.mjs` writes one stub per lesson for that and
-rewrites the built `progress.js` so those links keep the `/<repo>/` base path. A test fails if
-upstream changes the `progress.js` line it rewrites.
+`/learn/<phase>/<lesson>`; `scripts/pages_aliases.mjs` writes one stub per lesson for that.
+Upstream also links root-relative everywhere, so `scripts/pages_base.mjs` runs last in the Pages
+build: it prefixes the base path in every built HTML file, patches the link builders listed in its
+`JS_PATCHES` (`progress.js`, `projects.js`), loads `pages-base.js` to fix links rendered at runtime,
+and drops Vercel Analytics. A test fails if upstream changes a line `JS_PATCHES` rewrites.
 
 Before merging any branch into `main`, check that it deletes nothing:
 `git diff --diff-filter=D --name-only main..<branch>` must come back empty (once `main` no
@@ -87,14 +92,25 @@ catch, not a deletion). On a sync branch, a path may appear only if upstream del
 
 ## What this repo is
 
-A curriculum, not an application. 503 lessons across 20 phases (`phases/00-…` → `phases/19-…`),
+A curriculum, not an application. Over 500 lessons across 20 phases (`phases/00-…` → `phases/19-…`),
 plus a static website (`site/`) and an EPUB/PDF book pipeline (`book/`) that are both **generated
-from the markdown**. The lessons are the product; the tooling exists to keep 503 of them coherent.
+from the markdown**. The lessons are the product; the tooling exists to keep them coherent.
+
+Counts change with every upstream sync, so this file states none it could get wrong. For the current
+ones (lessons, quizzes, zh coverage, tests, `main.*` per language, figures, outputs):
+
+```bash
+python3 scripts/fork_report.py --counts        # table; --json for scripts
+python3 scripts/fork_report.py                 # plus upstream lag and zh-Hant drift
+```
+
+The weekly `fork-report.yml` workflow runs the full report and posts it to the job summary (and to a
+tracking issue, once Issues is enabled on the fork).
 
 `AGENTS.md` is the authoritative contributor contract (hard rules, dependency allowlist, PR flow,
 conflict-resolution recipes). Read it before opening a PR. Two of its claims have drifted from the
-filesystem: it says 435 lessons (actually 503) and "5+ unit tests minimum" per lesson (only 59
-lessons have tests at all — see *Running tests*).
+filesystem: its lesson count is out of date, and it asks for "5+ unit tests minimum" per lesson
+while most lessons have none (see *Running tests*).
 
 ## Commands
 
@@ -135,12 +151,13 @@ rustc --edition 2021 main.rs -o /tmp/m && /tmp/m   # Rust: single file, stdlib o
 julia main.jl                                  # Julia
 ```
 
-Language spread: 435 `main.py`, 23 `main.ts`, 16 `main.jl`, 9 `main.rs`.
+Most lessons are Python; many also ship a TypeScript port, and some Rust, Julia or Go
+(`fork_report.py --counts` gives the spread).
 
 ### Running tests
 
-Tests exist in **59 lesson dirs, every one inside `phases/19-capstone-projects/`** — as
-`code/tests/test_*.py` and/or `code/ts/tests/*.test.ts`. The other 444 lessons ship no tests, so
+Tests exist in a minority of lesson dirs, mostly in phases 13, 14 and 19, as
+`code/tests/test_*.py` and/or `code/ts/tests/*.test.ts`. The rest ship no tests, so
 `audit_lessons.py` doesn't require them; `lesson_run.py` is the only automated check on their code.
 
 ```bash
@@ -202,7 +219,7 @@ Two traps this design has already hit, both guarded in `translateText`:
 - Skip-tag membership must be exact. `'script,style,pre,code,…'.indexOf(tag)` matches `<p>` inside
   `"pre"` and `<a>` inside `"textarea"`, silently dropping those subtrees.
 
-The 871 curriculum entries (phase names/descriptions, all 503 lesson titles, 83 glossary terms) are
+The curriculum entries (phase names/descriptions, every lesson title, the glossary terms) are
 generated by `python3 scripts/i18n_curriculum.py`, which reads the English side straight out of
 `site/data.js` so a key can never drift from what the site renders, asserts the per-phase lesson
 count, and is idempotent. The hand-written UI section above the generated marker is edited directly.
@@ -253,7 +270,7 @@ kv-cache
 ````
 
 renders as `<div class="lesson-figure" data-figure="kv-cache">`, hydrated by `lesson-figures.js`.
-140 such fences exist. Adding a new figure name means registering it in the matching
+Hundreds of such fences exist. Adding a new figure name means registering it in the matching
 `figures-<topic>.js` and confirming that file is script-tagged in `site/lesson.html`.
 
 ## Lesson directory contract
@@ -262,8 +279,8 @@ renders as `<div class="lesson-figure" data-figure="kv-cache">`, hydrated by `le
 phases/NN-phase-slug/MM-lesson-slug/
 ├── docs/en.md      # required; H1 + hook + Type/Languages/Prerequisites/Time + Learning Objectives
 ├── code/           # required, non-empty; main.py / main.ts / main.rs / main.jl
-├── quiz.json       # 338 of 503 lessons have one
-├── outputs/        # 388 skill-*.md / prompt-*.md / agent-*.md artifacts
+├── quiz.json       # most lessons have one
+├── outputs/        # skill-*.md / prompt-*.md / agent-*.md artifacts
 ├── notebook/       # often just .gitkeep
 └── assets/         # SVG diagrams
 ```

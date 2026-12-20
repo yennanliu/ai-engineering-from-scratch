@@ -3,7 +3,7 @@
 > 真實世界的影像不是 224x224 的方塊。收據是 1:3，圖表是 16:9，醫療掃描可能是 4096x4096，手機截圖是 9:19.5。2024 年之前 VLM 的答案 —— 把所有東西縮放成固定的正方形 —— 丟掉的正是讓 OCR、文件理解與高解析度場景解析能運作的那些訊號。NaViT（Google，2023）證明了你可以用區塊對角遮罩，把不同解析度的 patch 打包進單一個 Transformer 批次。Qwen2-VL 的 M-RoPE（2024）則徹底捨棄了絕對位置表。LLaVA-NeXT 的 AnyRes 把高解析度影像鋪排成「基礎圖 + 子影像」。SigLIP 2 的 NaFlex 變體（2025）如今是那些想用單一檢查點服務所有長寬比的開放 VLM 的預設編碼器。這一課會把 patch-n'-pack 從頭到尾實作一遍。
 
 **類型：** 實作
-**程式語言：** Python (stdlib, patch packer + block-diagonal mask)
+**程式語言：** Python, TypeScript (stdlib, patch packer + block-diagonal mask)
 **先修單元：** 階段 12 · 01（ViT patch）、階段 12 · 05（LLaVA）
 **時間：** 約 120 分鐘
 

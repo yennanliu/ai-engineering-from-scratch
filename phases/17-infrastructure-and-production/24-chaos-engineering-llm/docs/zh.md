@@ -3,7 +3,7 @@
 > 在 2026 年，給 LLM 用的混沌工程自成一門學問。在生產環境跑實驗之前的先決條件：定義好的 SLI/SLO、軌跡＋指標＋日誌的可觀測性、自動回滾、runbook、待命制度。架構有四個平面：控制（實驗排程器）、目標（服務、基礎設施、資料儲存）、安全（護欄 + 中止 + 流量過濾）、可觀測性（指標 + 軌跡 + 日誌），還有回饋（回到 SLO 調整）。護欄是必備的：若每日錯誤預算的燃燒率超過預期的 2 倍，燃燒率警報就暫停實驗；抑制窗口 + 軌跡 ID 關聯用來替警報噪音去重。節奏：每週小型金絲雀 + SLO 檢視；每月演練日 + 事後檢討；每季跨團隊韌性稽核 + 相依關係盤點。LLM 專屬的實驗：記憶體超載、網路故障、供應商中斷、畸形提示詞、KV 快取逐出風暴。工具：Harness Chaos Engineering（LLM 推導的建議、爆炸半徑縮減、MCP 工具整合）；LitmusChaos（CNCF）；Chaos Mesh（CNCF，Kubernetes 原生）。
 
 **類型：** 學習
-**程式語言：** Python (stdlib, toy chaos experiment runner)
+**程式語言：** Python, TypeScript (stdlib, toy chaos experiment runner)
 **先修單元：** 階段 17 · 23（給 AI 用的 SRE）、階段 17 · 13（可觀測性）
 **時間：** 約 60 分鐘
 

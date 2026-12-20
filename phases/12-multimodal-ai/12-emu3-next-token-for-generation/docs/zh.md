@@ -3,7 +3,7 @@
 > BAAI 的 Emu3（Wang 等人，2024 年 9 月）是本該終結「擴散 vs 自迴歸」這場辯論的 2024 年成果。單一個 Llama 風格的純解碼器 Transformer，只用下一個詞元預測這個目標訓練，跨越一份由文字 + VQ 影像詞元 + 3D VQ 影片詞元組成的統一詞彙表，在影像生成上勝過 SDXL，在感知上勝過 LLaVA-1.6。沒有 CLIP 損失。沒有擴散排程。推論時為了品質會用無分類器引導，但核心訓練目標就是搭配 teacher forcing 的下一個詞元預測。這篇發表在《Nature》。這一課會讀 Emu3 的主張 —— 為什麼「更好的分詞器加上規模」就是你需要的全部 —— 並與擴散路線做對照。
 
 **類型：** 學習
-**程式語言：** Python (stdlib, 3D video tokenizer math + autoregressive sampler skeleton)
+**程式語言：** Python, TypeScript (stdlib, 3D video tokenizer math + autoregressive sampler skeleton)
 **先修單元：** 階段 12 · 11（Chameleon）
 **時間：** 約 120 分鐘
 

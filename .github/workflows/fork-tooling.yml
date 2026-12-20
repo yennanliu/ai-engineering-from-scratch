@@ -10,6 +10,7 @@ on:
     paths:
       - "phases/**"
       - "scripts/i18n_curriculum.py"
+      - "scripts/i18n_glossary_source.json"
       - "scripts/i18n_status.py"
       - "scripts/check_quiz_translations.py"
       - "scripts/test_i18n_curriculum.py"
@@ -19,6 +20,8 @@ on:
       - "scripts/zh_terms.py"
       - "scripts/test_zh_drift.py"
       - "scripts/test_zh_terms.py"
+      - "scripts/fork_report.py"
+      - "scripts/test_fork_report.py"
       - "site/data.js"
       - "site/i18n.zh-Hant.js"
       - ".github/workflows/fork-tooling.yml"
@@ -27,6 +30,7 @@ on:
     paths:
       - "phases/**"
       - "scripts/i18n_curriculum.py"
+      - "scripts/i18n_glossary_source.json"
       - "scripts/i18n_status.py"
       - "scripts/check_quiz_translations.py"
       - "scripts/test_i18n_curriculum.py"
@@ -36,6 +40,8 @@ on:
       - "scripts/zh_terms.py"
       - "scripts/test_zh_drift.py"
       - "scripts/test_zh_terms.py"
+      - "scripts/fork_report.py"
+      - "scripts/test_fork_report.py"
       - "site/data.js"
       - "site/i18n.zh-Hant.js"
       - ".github/workflows/fork-tooling.yml"
@@ -44,21 +50,27 @@ on:
 permissions:
   contents: read
 
+# A newer push to the same PR supersedes the older check; main runs one at a time.
+concurrency:
+  group: fork-tooling-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   tooling:
     name: fork-only script checks
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5  # v4
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
         with:
           python-version: "3.12"
       # i18n_curriculum.py reads site/data.js through node.
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4
         with:
-          node-version: "20"
+          node-version: "24"
 
       - name: unit tests — zh-Hant dictionary generator
         run: python3 scripts/test_i18n_curriculum.py
@@ -70,6 +82,8 @@ jobs:
         run: python3 scripts/test_zh_drift.py
       - name: unit tests — Taiwan terminology linter
         run: python3 scripts/test_zh_terms.py
+      - name: unit tests — fork report
+        run: python3 scripts/test_fork_report.py
 
       # The unit tests pin the rules; these run them over the real curriculum.
       - name: every translated quiz matches its English schema
@@ -81,3 +95,7 @@ jobs:
       # zh_drift.py is not run here: it is advisory, and needs full history.
       - name: no Mainland-only terms in the zh-Hant translation
         run: python3 scripts/zh_terms.py --strict
+      # A rewritten English glossary definition must be retranslated, not left
+      # paired with Chinese that says something else (site review C2).
+      - name: every glossary translation matches its current English
+        run: python3 scripts/i18n_curriculum.py --check

@@ -1,0 +1,78 @@
+{
+  "lesson": "29-model-demo-interfaces",
+  "title": "Model Demo Interfaces — From a Function to a Shareable App",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "頁面已經用 maxlength 限制了文字區塊。為什麼伺服器還要再檢查一次長度？",
+      "options": [
+        "除非關閉 JavaScript，否則瀏覽器會忽略文字區塊上的 maxlength",
+        "任何用戶端都能繞過頁面直接送出請求",
+        "瀏覽器要等模型呼叫結束後才套用 maxlength",
+        "maxlength 屬性計算的是位元組，所以會放行太多字元"
+      ],
+      "correct": 1,
+      "explanation": "瀏覽器端的檢查只幫得了誠實的使用者。腳本或 curl 可以送出任何主體，所以伺服器要把每項檢查重做一遍。"
+    },
+    {
+      "stage": "check",
+      "question": "本課的示範契約由哪三個部分組成？",
+      "options": [
+        "提示詞、模型權重與 GPU 伺服器",
+        "輸入、模型呼叫與輸出",
+        "前端、後端與資料庫層",
+        "登入頁、付款頁與結果頁"
+      ],
+      "correct": 1,
+      "explanation": "契約包含一個輸入、一次模型呼叫與一個輸出。示範替每一部分設下上限，而錯誤也是輸出的一部分。"
+    },
+    {
+      "stage": "check",
+      "question": "為什麼示範頁面送出 POST 請求並用 fetch() 讀取串流，而不是使用 EventSource？",
+      "options": [
+        "EventSource 無法解析伺服器回傳的 text/event-stream 格式",
+        "fetch() 會跳過回應標頭，因此能降低到第一個詞元的時間",
+        "Python 的 http.server 處理器只能在回應 POST 請求時送出串流",
+        "EventSource 只會送 GET 請求，因此輸入會進到 URL 裡"
+      ],
+      "correct": 3,
+      "explanation": "EventSource 只會送 GET。GET 請求把輸入放在 URL 裡，而伺服器與代理會把 URL 寫進存取日誌。"
+    },
+    {
+      "stage": "check",
+      "question": "這個示範會在請求日誌裡寫入什麼？",
+      "options": [
+        "含查詢字串的完整請求行，以及原始的用戶端 IP 位址",
+        "路由、狀態碼、延遲、輸入長度，以及用戶端的帶金鑰雜湊",
+        "每個失敗請求的堆疊追蹤，連同檔案路徑與行號",
+        "輸入文字與模型回覆，讓審查者能重播每一個請求"
+      ],
+      "correct": 1,
+      "explanation": "日誌不保留任何輸入文字，也不保留用戶端位址。帶金鑰雜湊能計算每個用戶端的請求數，而不必儲存位址。"
+    },
+    {
+      "stage": "post",
+      "question": "伺服器已經送出狀態碼 200 與三個 token 事件之後，模型失敗了。示範會怎麼做？",
+      "options": [
+        "把狀態行改成 500，並重新送出回應標頭",
+        "在背景重新執行模型，並在不通知的情況下送出新的詞元",
+        "在串流裡送出一個 error 事件，由頁面把它顯示出來",
+        "不發任何訊息就關閉連線，讓瀏覽器稍後逾時"
+      ],
+      "correct": 2,
+      "explanation": "狀態行已經送出，伺服器無法再改變它。串流會帶著一個 error 事件，內含代碼、訊息與提示。"
+    },
+    {
+      "stage": "post",
+      "question": "一百個用戶端各自都在每用戶端的速率限制以內。哪一項控制能阻止它們把整個模型預算用光？",
+      "options": [
+        "把頁面上 HTML 表單文字區塊的 maxlength 值調小",
+        "替每個用戶端設一個容量更大、補充更快的權杖桶",
+        "只允許一段帶雜湊行內腳本的 Content-Security-Policy 標頭",
+        "計算所有用戶端呼叫次數的每日用量上限"
+      ],
+      "correct": 3,
+      "explanation": "速率限制管得住每個用戶端，但管不住總量。用量上限計算一天內的每一次模型呼叫，並在達到固定次數後拒絕後續呼叫。"
+    }
+  ]
+}

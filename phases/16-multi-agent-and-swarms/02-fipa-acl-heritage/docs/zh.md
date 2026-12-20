@@ -3,7 +3,7 @@
 > 在 MCP 之前、在 A2A 之前，有 FIPA-ACL。2000 年，Foundation for Intelligent Physical Agents（FIPA，2005 年成為 IEEE Computer Society 的一個標準委員會）批准了一套代理通訊語言，帶二十種 performative、兩種內容語言，以及一組互動協定 —— contract net、subscribe/notify、request-when。它從業界淡出，是因為本體論的開銷對網頁來說太重；但多代理系統在 LLM 時代的復興，正悄悄地把同樣的構想重新實作一遍，只是少了形式語意：JSON 契約頂替 performative，自然語言頂替本體論。這一課認真讀 FIPA-ACL，好讓你看得出 2026 年哪些協定決策是重新發明、哪些是真的新，以及當前這一波會在哪裡重新發現 2000 年代早就解過的問題。
 
 **類型：** 學習
-**程式語言：** Python (stdlib)
+**程式語言：** Python (stdlib), TypeScript
 **先修單元：** 階段 16 · 01（為什麼要多代理）
 **時間：** 約 60 分鐘
 

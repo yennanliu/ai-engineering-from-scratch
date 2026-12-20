@@ -3,7 +3,7 @@
 > OpenTelemetry 的 GenAI SIG（2024 年 4 月成立）替代理遙測定義了標準 schema。Span 名稱、屬性與內容捕捉規則跨廠商收斂，好讓代理的追蹤在 Datadog、Grafana、Jaeger 與 Honeycomb 裡意思都一樣。
 
 **類型：** 學習 + 實作
-**程式語言：** Python (stdlib)
+**程式語言：** Python (stdlib), TypeScript
 **先修單元：** 階段 14 · 13（LangGraph）、階段 14 · 24（可觀測性平台）
 **時間：** 約 60 分鐘
 

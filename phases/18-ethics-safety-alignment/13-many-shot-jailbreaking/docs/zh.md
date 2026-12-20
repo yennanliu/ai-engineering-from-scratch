@@ -3,7 +3,7 @@
 > Anil、Durmus、Panickssery、Sharma 等人（Anthropic，NeurIPS 2024）。多樣本越獄（MSJ）利用的是長脈絡窗口：塞進數百輪偽造的使用者－助理對話，其中助理順從了有害請求，然後再把目標查詢附在後面。攻擊成功率隨樣本數呈冪次律；5 個樣本時失敗，256 個樣本時對暴力與欺詐類內容可靠地成功。這個現象遵循的冪次律，與良性的脈絡內學習一模一樣 —— 攻擊與 ICL 共有一個底層機制，這也是為什麼「保住 ICL 的防禦」很難設計。以分類器為基礎的提示詞改寫，在測試設定上把攻擊成功率從 61% 降到 2%。
 
 **類型：** 學習
-**程式語言：** Python (stdlib, in-context learning vs MSJ simulator)
+**程式語言：** Python, TypeScript (stdlib, in-context learning vs MSJ simulator)
 **先修單元：** 階段 18 · 12（PAIR）、階段 10 · 04（脈絡內學習）
 **時間：** 約 45 分鐘
 

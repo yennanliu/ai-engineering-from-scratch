@@ -3,7 +3,7 @@
 > 傳統負載測試工具不是為串流回應、可變輸出長度、詞元層級指標，或 GPU 飽和而設計的。有兩個陷阱咬到大多數團隊。GIL 陷阱：Locust 的詞元層級量測是在 Python GIL 之下跑分詞的，在高併發時會跟請求產生互相競爭；分詞積壓接著就灌大了回報出來的詞元間延遲 —— 瓶頸是你的客戶端，不是伺服器。提示詞一致性陷阱：迴圈裡送一樣的提示詞，只測到詞元分布上的一個點；真實流量有可變長度與多樣的前綴相符。LLMPerf 用 `--mean-input-tokens` + `--stddev-input-tokens` 解決這件事。2026 年的工具對照：詞元層級準確的 LLM 專用工具（GenAI-Perf、LLMPerf、LLM-Locust、guidellm）；**k6 v2026.1.0** + **k6 Operator 1.0 GA（2025 年 9 月）** —— 感知串流、透過 TestRun/PrivateLoadZone CRD 做 Kubernetes 原生的分散式測試，最適合 CI/CD 閘門；Vegeta 用於 Go 的定速飽和測試；Locust 2.43.3 只有配上 LLM-Locust 擴充才適合串流。負載樣式：穩態、爬坡、尖峰（測自動擴縮）、浸泡（測記憶體洩漏）。
 
 **類型：** 實作
-**程式語言：** Python (stdlib, toy realistic-prompt generator + latency collector)
+**程式語言：** Python, TypeScript (stdlib, toy realistic-prompt generator + latency collector)
 **先修單元：** 階段 17 · 08（推論指標）、階段 17 · 03（GPU 自動擴縮）
 **時間：** 約 75 分鐘
 

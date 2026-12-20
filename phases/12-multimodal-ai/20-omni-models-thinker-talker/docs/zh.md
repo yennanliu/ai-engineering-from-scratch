@@ -3,7 +3,7 @@
 > GPT-4o 在 2024 年 5 月的產品展示之所以顛覆，不是因為底層的模型，而是因為產品的形狀 —— 一個語音介面，你說話、模型看見鏡頭所見，然後在 250ms 之內回話。開放生態系用 2024 年剩下的時間與整個 2025 年，一路追趕那個產品介面。Qwen2.5-Omni（2025 年 3 月）是那個作為參考的開放設計：一個 Thinker（負責生成文字的大型 Transformer）加上一個 Talker（負責生成語音的平行 Transformer），兩者以串流語音詞元相連。Mini-Omni 把它簡化，Moshi 追平了它的延遲，GLM-4-Voice 把它延伸到中文。這一課會讀 Thinker-Talker 架構，以及那份讓串流即時對話得以成立的延遲預算。
 
 **類型：** 實作
-**程式語言：** Python (stdlib, streaming pipeline latency simulator + VAD loop)
+**程式語言：** Python (stdlib, streaming pipeline latency simulator + VAD loop), TypeScript
 **先修單元：** 階段 12 · 19（音訊 LLM）、階段 12 · 16（任意對任意）
 **時間：** 約 180 分鐘
 

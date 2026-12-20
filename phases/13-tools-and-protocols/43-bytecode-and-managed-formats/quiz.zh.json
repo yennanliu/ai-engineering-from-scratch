@@ -1,0 +1,90 @@
+{
+  "lesson": "43-bytecode-and-managed-formats",
+  "title": "Beyond Native Code: Python, JVM, .NET, and WebAssembly Bytecode",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "一個反編譯器在某個 .pyc 檔上印出「Unsupported opcode」，該檔案的前四個位元組是 2b 0e 0d 0a。標頭說了什麼？",
+      "options": [
+        "這個檔案以最佳化等級 2 編譯，而工具讀不了被去除的 docstring",
+        "這個檔案以雜湊為基礎，而雜湊與原始碼不符，所以工具拒絕了它",
+        "這個檔案已損毀，因為 pyc 必須以 cpython 這個字的位元組開頭，而不是一個數字",
+        "魔術字是 3627，也就是 CPython 3.14 寫入的數字，而工具沒有它的操作碼表"
+      ],
+      "correct": 3,
+      "explanation": "前兩個位元組是小端序的魔術字 0x0e2b = 3627，也就是 CPython 3.14 標頭檔中的值。後面接著 CR LF，所以用文字模式讀取會破壞魔術數字。這裡跟損毀或雜湊都沒有關係。"
+    },
+    {
+      "stage": "check",
+      "question": "為什麼 main.py 在 3.14 下執行時，讀得出 3.11 pyc 的名稱、常數與行號表，卻列不出它的指令？",
+      "options": [
+        "因為 3.14 移除了 dis 模組，所以 pyc 檔只剩 marshal 模組可用",
+        "因為 marshal 的格式是穩定的，而操作碼編號在版本之間會變，dis 只認得自己那份表",
+        "因為 3.11 的檔案在標頭之後經過加密，只有名稱表與行號表仍然可讀",
+        "因為名稱存放在另一個 .pyi 檔中，由 pyc 標頭以路徑指向它"
+      ],
+      "correct": 1,
+      "explanation": "反序列化器依 marshal.c 讀取型別碼與程式碼物件的欄位順序。沒有寫出這些指令位元組的那個版本的操作碼表，它們就無法解讀，這也是為什麼要把 python3.11 -m dis 擷取進測試資料。"
+    },
+    {
+      "stage": "check",
+      "question": "在 Ledger-g.class 中，pc 4 的位元組是 aa 00 00 00 00 00 00 2c 00 00 00 06 00 00 00 0a，接著是五個 4 位元組的值。aa 之後那三個零位元組是什麼？",
+      "options": [
+        "javac 插入的三個 nop 指令，讓後面的指令對齊開始",
+        "default 偏移量的高位元組，它以 4 位元組有號值存放在操作碼之後",
+        "填充位元組，讓 default、low 與 high 這三個字從 4 的倍數開始，這是 JVMS 6.5 的要求",
+        "switch 的常數池索引，被 wide 前綴擴寬成三個位元組"
+      ],
+      "correct": 2,
+      "explanation": "操作碼位於 pc 4，所以下一個 4 的倍數 pc 是 8。default 偏移量 0x2c = 44 相對於操作碼位址，得到目標 48。接著 low 6 與 high 10 宣告了五個項目。"
+    },
+    {
+      "stage": "check",
+      "question": "javac -g:none 把 Ledger.class 從 1832 位元組（javac -g）縮小到 1404 位元組。少掉的是哪些位元組？",
+      "options": [
+        "方法本體，javac 以更精簡的形式重新編譯了它們",
+        "LineNumberTable、LocalVariableTable 與 SourceFile 屬性；Code 陣列保持完全相同",
+        "只有除錯器使用的 StackMapTable，連同 BootstrapMethods 屬性",
+        "常數池，由 JVM 在載入時重建"
+      ],
+      "correct": 1,
+      "explanation": "這一課的測試比較三個建置中 grade 的 Code 陣列，發現是同樣的 50 個位元組。消失的只有除錯屬性，以及它們參照的 Utf8 項目。StackMapTable 留著，因為驗證器需要它。"
+    },
+    {
+      "stage": "check",
+      "question": "ledger.wasm 沒有 name 區段，但 wasm-objdump 仍在函式上印出 <grade>。這個名稱從哪裡來？哪個名稱仍然缺少？",
+      "options": [
+        "來自 Code 區段標頭，每個本體都以它的名稱開頭；缺少的是區域變數",
+        "來自 Type 區段，它為每個函式型別存放一個名稱；缺少的是區域變數名稱",
+        "來自 Export 區段，它把 grade 對應到函式索引 2；缺少的是區域變數名稱",
+        "來自位於偏移量 1024 的 Data 段，名稱存放在那裡；缺少的是區域變數名稱"
+      ],
+      "correct": 2,
+      "explanation": "匯出只為被匯出的函式帶著字串。在一般模組中，區域變數在任何地方都沒有名稱。含名稱的建置讓檔案從 290 位元組增長到 425 位元組，並以自訂區段加上函式名稱與區域變數名稱。"
+    },
+    {
+      "stage": "post",
+      "question": "Grade 的 MethodDef 列簽章 blob 為 00 01 08 08，本體標頭指向區域變數簽章權杖 0x11000001，其 blob 為 07 01 08。關於 Grade，組件中仍然缺少哪個事實？",
+      "options": [
+        "區域變數名稱；ECMA-335 存放區域變數的型別，但把名稱留給 PDB 檔",
+        "參數名稱，MethodDef 列沒有記錄它",
+        "回傳型別：簽章 blob 只存放參數型別",
+        "參數型別，因為簽章 blob 只存放回傳型別"
+      ],
+      "correct": 0,
+      "explanation": "blob 表示 static int32(int32)，Param 表那一列寫著 score，StandAloneSig 表示一個 int32 區域變數。沒有任何表存放區域變數名稱。這份測試資料以 DebugType none 建置，所以沒有 PDB。"
+    },
+    {
+      "stage": "post",
+      "question": "在五種容器中，反編譯器必須在哪幾種裡從跳躍重建 switch，而不是把它讀成一個指令或一個區塊？",
+      "options": [
+        "在 .NET 組件中，switch 是一個會展開成跳躍的前綴操作碼",
+        "CPython pyc（grade 是四組 COMPARE_OP 與 POP_JUMP_IF_FALSE）以及原生目的檔",
+        "在 JVM class 中，tableswitch 是一張由跳躍重建出來的跳躍表",
+        "WebAssembly 模組，因為 br_table 沒有結構，只依原始的區塊深度分支"
+      ],
+      "correct": 1,
+      "explanation": "tableswitch、br_table 與 CIL switch 都在一個指令中帶著它們的 case 目標，而 Wasm 把 case 巢狀包在區塊裡。CPython 與 x86-64 只存放跳躍，這就是為什麼它們的反編譯器依賴控制流程分析，並在跳躍的形狀改變時壞掉。"
+    }
+  ]
+}

@@ -3,7 +3,7 @@
 > OpenAI 的 CLIP（2021）證明了一個夠大的想法，足以撐起接下來五年：只用網路上有雜訊的影像—字幕配對加上一個對比損失，就能把影像編碼器與文字編碼器對齊到同一個向量空間。零個監督標籤。4 億組配對。得到的嵌入空間能做零樣本分類、影像—文字檢索，還能當成視覺塔插進每一個 2026 年的 VLM。SigLIP 2（2025）把 softmax 換成 sigmoid，用更低的成本把規模推得比 CLIP 更遠。這一課會把數學從 InfoNCE 一路走到 sigmoid 成對損失，並用 stdlib Python 把訓練步驟做出來。
 
 **類型：** 實作
-**程式語言：** Python (stdlib, InfoNCE + sigmoid loss implementations)
+**程式語言：** Python, TypeScript (stdlib, InfoNCE + sigmoid loss implementations)
 **先修單元：** 階段 12 · 01（ViT patch）、階段 7（Transformers）
 **時間：** 約 180 分鐘
 

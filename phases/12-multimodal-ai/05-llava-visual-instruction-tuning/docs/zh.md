@@ -3,7 +3,7 @@
 > LLaVA（2023 年 4 月）是這顆星球上被抄襲最多次的多模態架構。它把 BLIP-2 的 Q-Former 換成一個兩層 MLP，把 Flamingo 的帶閘門交叉注意力換成天真的詞元串接，然後用 GPT-4 從純文字字幕生成的 158k 輪視覺指令來訓練。2023 到 2026 年間，任何做過 VLM 的實務工作者，做的都是某種 LLaVA 變體。LLaVA-1.5 換上了 MLP 投影器與 336px 的編碼器。LLaVA-NeXT 為高解析度輸入加了 AnyRes 鋪排。LLaVA-OneVision 用一套配方統一了影像、多影像與影片。這一課會讀這份配方、實作投影器，並解釋為什麼是「比較簡單的那個贏了」。
 
 **類型：** 實作
-**程式語言：** Python (stdlib, projector + instruction-template builder)
+**程式語言：** Python, TypeScript (stdlib, projector + instruction-template builder)
 **先修單元：** 階段 12 · 02（CLIP）、階段 11（LLM 工程 —— 指令微調）
 **時間：** 約 180 分鐘
 
