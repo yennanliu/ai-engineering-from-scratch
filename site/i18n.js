@@ -188,12 +188,58 @@
     anchor.parentNode.insertBefore(btn, anchor);
   }
 
+  // ── English-only note ──────────────────────────────────────────────
+  // Only these pages are translated end to end (lesson.html per lesson, from
+  // docs/zh.md). Everywhere else — interviews, cheat sheets, practice,
+  // certifications, projects, manuals — the menus translate but the prose is
+  // English, so a zh reader gets told instead of wondering what went wrong.
+  // Keys are site paths without ".html", so clean URLs (/catalog) and
+  // file URLs (catalog.html) both match; /learn/<phase>/<lesson> is lesson.html.
+  var TRANSLATED = {
+    '': 1, 'catalog': 1, 'how-to-learn': 1, 'about': 1, 'learning-paths': 1,
+    'glossary': 1, 'roadmap': 1, 'lesson': 1, '404': 1
+  };
+  var ENGLISH_ONLY = '此頁內容目前只有英文版；選單與課程名稱已翻譯。';
+  var SELF = document.currentScript;
+
+  function sitePath() {
+    // The site root is wherever this script is served from, so the same
+    // check works at / and under a project-pages base such as /<repo>/.
+    var root = '/';
+    try { if (SELF && SELF.src) root = new URL('.', SELF.src).pathname; } catch (e) {}
+    var path = location.pathname;
+    if (path.indexOf(root) === 0) path = path.slice(root.length);
+    return path.replace(/^\/+|\/+$/g, '').replace(/\.html$/, '').replace(/(^|\/)index$/, '');
+  }
+
+  function isTranslated(path) {
+    return !!TRANSLATED[path] || /^learn\//.test(path);
+  }
+
+  function mountEnglishOnly() {
+    if (lang === DEFAULT || document.getElementById('i18nEnglishOnly')) return;
+    if (isTranslated(sitePath())) return;
+    var note = document.createElement('p');
+    note.id = 'i18nEnglishOnly';
+    note.setAttribute('role', 'note');
+    note.setAttribute('lang', 'zh-Hant');
+    note.style.cssText = 'margin:0;padding:.5rem 1.25rem;font-size:.8125rem;' +
+      'text-align:center;border-bottom:1px solid currentColor;opacity:.8';
+    note.textContent = ENGLISH_ONLY;
+    var main = document.querySelector('main');
+    if (main) main.insertBefore(note, main.firstChild);
+    else if (document.body) document.body.insertBefore(note, document.body.firstChild);
+  }
+
   apply();
   observe();
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () { apply(); mountToggle(); });
+    document.addEventListener('DOMContentLoaded', function () {
+      apply(); mountToggle(); mountEnglishOnly();
+    });
   } else {
     mountToggle();
+    mountEnglishOnly();
   }
 
   window.I18N = { lang: lang, t: function (s) { return translate(s) || s; }, apply: apply, set: setLang };
