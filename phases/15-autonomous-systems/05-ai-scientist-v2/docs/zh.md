@@ -3,7 +3,7 @@
 > Sakana 的 AI Scientist v2（Yamada 等人，arXiv:2504.08066）跑完整條研究迴圈：假說、程式碼、實驗、圖表、撰寫、投稿。它是第一個讓自動產生的論文通過 ICLR 2025 工作坊同儕審查的系統。獨立評估（Beel 等人）發現有 42% 的實驗因程式錯誤而失敗，而文獻回顧經常把既有概念誤標成新穎。Sakana 自己的文件警告，這份程式庫會執行 LLM 寫的程式碼，並建議用 Docker 隔離。這幅圖的兩半，都是重點。
 
 **類型：** 學習
-**程式語言：** Python (stdlib, research-loop state-machine toy)
+**程式語言：** Python, TypeScript (stdlib, research-loop state-machine toy)
 **先修單元：** 階段 15 · 03（AlphaEvolve）、階段 15 · 04（DGM）
 **時間：** 約 60 分鐘
 
