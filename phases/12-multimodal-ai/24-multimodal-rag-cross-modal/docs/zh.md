@@ -3,7 +3,7 @@
 > 視覺原生的文件 RAG 只是其中一塊。生產級的多模態 RAG 涵蓋得更廣 —— 跨文字、影像、音訊與影片檢索，以支撐這類工作流程：行程規劃（「幫我找一間安靜、有自然採光的純素早午餐」）、醫療檢傷（「什麼傷勢符合這張照片加上這些紀錄」）、電商（「找出和這張自拍相似、且有我尺碼的穿搭」）、現場維修（「診斷這個引擎聲加上這張零件照片」）。2025 年的三篇綜述 —— Abootorabi 等人、Mei 等人、Zhao 等人 —— 把子問題編纂了出來：跨模態檢索、檢索融合、生成接地、多模態評測。這一課會讀這些綜述，並設計一條生產級管線。
 
 **類型：** 實作
-**程式語言：** Python (stdlib, cross-modal retriever with fusion + grounded generator)
+**程式語言：** Python (stdlib, cross-modal retriever with fusion + grounded generator), TypeScript
 **先修單元：** 階段 12 · 23（ColPali）、階段 11（RAG 基礎）
 **時間：** 約 180 分鐘
 
