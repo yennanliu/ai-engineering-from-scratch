@@ -3,7 +3,7 @@
 > AI SRE 用透過 RAG 接地在基礎設施資料（日誌、runbook、服務拓撲）上的 LLM，來自動化調查、記錄與協調這幾個階段。2026 年的架構模式是多代理編排 —— 由一個監督者協調數個專職代理（日誌、指標、runbook）；AI 提出假設與查詢，人類核可需要判斷的決定。Datadog Bits AI 與 Azure SRE Agent 把這一套做成託管產品出貨。Runbook 正在演化：NeuBird Hawkeye 用對抗式評估（兩個模型分析同一起事故；一致代表有信心，不一致代表不確定）；運維記憶在團隊人員更迭之間持續留存。自動修復維持謹慎：AI 建議，人類核可。全自主的動作範圍很窄（重啟 Pod、回滾特定部署），並配上緊繃的護欄 —— 任何在賣「設好就不用管」的人都在誇大。正在浮現的前沿是事故前預測。MIT 的研究回報，一個用歷史日誌 + GPU 溫度 + API 錯誤樣式訓練的 LLM，提前 10-15 分鐘預測到了 89% 的中斷。推估：到 2026 年底，95% 的企業 LLM 會有自動故障轉移。
 
 **類型：** 學習
-**程式語言：** Python (stdlib, toy multi-agent incident triage simulator)
+**程式語言：** Python, TypeScript (stdlib, toy multi-agent incident triage simulator)
 **先修單元：** 階段 17 · 13（可觀測性）、階段 17 · 24（混沌工程）
 **時間：** 約 60 分鐘
 
