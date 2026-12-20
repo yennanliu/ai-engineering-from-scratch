@@ -3,7 +3,7 @@
 > 三家前沿供應商在 2024 年收斂到同一個工具呼叫迴圈，然後在其他每一件事上分道揚鑣。OpenAI 用 `tools` 與 `tool_calls`。Anthropic 用 `tool_use` 與 `tool_result` 區塊。Gemini 用 `functionDeclarations` 與唯一 id 對應。這一課會把三者並排 diff 一遍，好讓在某一家供應商上出貨的程式碼，移植時不會壞掉。
 
 **類型：** 實作
-**程式語言：** Python (stdlib, schema translators)
+**程式語言：** Python, TypeScript (stdlib, schema translators)
 **先修單元：** 階段 13 · 01（工具介面）
 **時間：** 約 75 分鐘
 
