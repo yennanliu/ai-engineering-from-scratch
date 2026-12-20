@@ -181,6 +181,38 @@ jobs:
       - name: every alias stub resolves in the built site
         run: node scripts/pages_aliases.mjs --check
 
+      # PRs deploy nothing, so a reviewer gets the built site to open locally
+      # instead (docs/site-review.md K10). Links carry the /<repo>/ base path,
+      # so it must be served from a folder of that name; the job summary says how.
+      - name: upload the built site for review
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
+        with:
+          name: site-preview-pr${{ github.event.pull_request.number }}
+          path: site/
+          retention-days: 7
+          if-no-files-found: error
+      - name: how to open the preview
+        if: github.event_name == 'pull_request'
+        env:
+          REPO: ${{ github.event.repository.name }}
+          PR: ${{ github.event.pull_request.number }}
+          RUN: ${{ github.run_id }}
+          SLUG: ${{ github.repository }}
+        run: |
+          {
+            echo "### Site preview"
+            echo
+            echo "Download the \`site-preview-pr${PR}\` artifact from this run, then serve it under the base path the links expect:"
+            echo
+            echo '```bash'
+            echo "gh run download ${RUN} --repo ${SLUG} -n site-preview-pr${PR} -D /tmp/preview/${REPO}"
+            echo "python3 -m http.server 8000 -d /tmp/preview"
+            echo "open http://\$(ipconfig getifaddr en0 || hostname -I | cut -d' ' -f1):8000/${REPO}/"
+            echo '```'
+            echo
+            echo "Open it by LAN IP, not localhost or 127.0.0.1: on those hosts content-source.js reads lessons from ../phases/, which the preview does not include. On any other host they load from GitHub like the live site."
+          } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa  # v3
         if: github.event_name != 'pull_request'
         with:
