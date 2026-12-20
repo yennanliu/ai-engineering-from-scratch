@@ -3,7 +3,7 @@
 > Rafailov 等人（2023）證明了 RLHF 的最佳解，可以用偏好資料寫成封閉形式，所以你可以跳過那個顯式的獎勵模型，直接最佳化策略。那個洞見孵出了一整個家族 —— IPO、KTO、SimPO、ORPO、BPO —— 每一個都在修 DPO 的某個失敗模式。到了 2026 年，直接對齊演算法所出貨的前沿訓練後跑測，比 PPO 還多。但第 2 課那條過度最佳化曲線依然適用：DAA 沒有逃出古德哈特，它們只是換了個被咬的位置。
 
 **類型：** 學習
-**程式語言：** Python (stdlib, six-variant preference-loss comparator)
+**程式語言：** Python (stdlib, six-variant preference-loss comparator), TypeScript
 **先修單元：** 階段 18 · 01（InstructGPT）、階段 18 · 02（獎勵駭取）、階段 10 · 08（DPO 基礎）
 **時間：** 約 75 分鐘
 
