@@ -3,7 +3,7 @@
 > 一段 1 小時、24 FPS 的 4K 影片，切塊嵌入之後大約會產生 6000 萬個詞元。一集 2 小時的 podcast 轉成逐字稿是 3 萬個詞元。一部完整的藍光電影，就算用積極的池化壓過，也還是幾十萬個詞元。Google 的 Gemini 1.5（2024 年 3 月）以 1000 萬詞元的脈絡開啟了這個時代，能在數小時長的影片上做出可靠的大海撈針式回想。LWM（Liu 等人，2024 年 2 月）展示了環狀注意力這條擴展路徑。LongVILA 與 Video-XL 把吞吐量再往上推。VideoAgent 則把原始脈絡換成了代理式檢索。每種路線在計算、回想率與工程複雜度上都是不同的取捨。這一課會把它們並排讀一遍。
 
 **類型：** 實作
-**程式語言：** Python (stdlib, needle-in-haystack simulator + agentic-retrieval router)
+**程式語言：** Python (stdlib, needle-in-haystack simulator + agentic-retrieval router), TypeScript
 **先修單元：** 階段 12 · 17（影片時間詞元）
 **時間：** 約 180 分鐘
 
