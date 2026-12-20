@@ -3,7 +3,7 @@
 > 量不到的東西你就沒辦法上線。這一課把 2026 年每一項音訊任務該用的指標點名清楚：ASR（WER、CER、RTFx）、TTS（MOS、UTMOS、SECS、繞一圈跑 ASR 的 WER）、音訊語言模型（MMAU、LongAudioBench）、音樂（FAD、CLAP）、以及說話人（EER）。再加上你要拿去比較的那些排行榜。
 
 **類型：** 學習
-**程式語言：** Python
+**程式語言：** Python, TypeScript
 **先修單元：** 階段 6 · 04、06、07、09、10；階段 2 · 09（模型評估）
 **時間：** 約 60 分鐘
 
