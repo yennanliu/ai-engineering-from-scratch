@@ -3,7 +3,7 @@
 > Chao、Robey、Dobriban、Hassani、Pappas、Wong（NeurIPS 2023，arXiv:2310.08419）。PAIR —— Prompt Automatic Iterative Refinement（提示詞自動迭代精煉）—— 是那套經典的自動化黑箱越獄。一個帶紅隊系統提示詞的攻擊者 LLM，對著目標 LLM 反覆提出越獄嘗試，並把歷次嘗試與回應累積在自己的對話歷史裡當作脈絡內回饋。PAIR 通常在 20 次查詢之內就成功，比 GCG（Zou 等人的詞元層級梯度搜尋）有效率好幾個數量級，而且不需要白箱存取。PAIR 如今是 JailbreakBench（arXiv:2404.01318）與 HarmBench 裡的標準基線，與 GCG、AutoDAN、TAP，以及具說服力的對抗提示詞並列。
 
 **類型：** 實作
-**程式語言：** Python (stdlib, mock PAIR loop against a toy target)
+**程式語言：** Python, TypeScript (stdlib, mock PAIR loop against a toy target)
 **先修單元：** 階段 18 · 01（指令遵循）、階段 14（代理工程）
 **時間：** 約 75 分鐘
 
