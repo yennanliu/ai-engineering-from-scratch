@@ -3,7 +3,7 @@
 > 最小可能的自我改善迴圈就藏在理由裡。模型產出一條思維鏈、留下那些落在正確答案上的，然後在那些上面微調。這就是 STaR。V-STaR 加上一個查證器，讓推論時的挑選更好。Quiet-STaR 把理由一路推到每一個詞元上。三者都行得通。三者都不是魔法 —— 這個迴圈會保住任何剛好抵達正確答案的捷徑。
 
 **類型：** 學習
-**程式語言：** Python (stdlib, bootstrap-loop simulator)
+**程式語言：** Python, TypeScript (stdlib, bootstrap-loop simulator)
 **先修單元：** 階段 13 · 01-03（推理與 CoT）、階段 15 · 01（長時程的框架）
 **時間：** 約 60 分鐘
 
