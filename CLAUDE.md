@@ -59,6 +59,7 @@ delete them to tidy an upstream diff):
 | `docs/fork-sync.md` | the upstream-sync runbook and the per-sync log — read it before syncing, append to it after |
 | `docs/zh-translation-gap.md` | the zh-Hant gap list and improvement backlog |
 | `docs/zh-translation-plan.md` | how to close those gaps step by step, and how to review and validate each PR |
+| `docs/site-review.md`, `docs/site-review.zh-TW.md` | the site review backlog (ids `C*`, `S*`, `K*`) that follow-up PRs cite; keep the two languages in step |
 | `TRANSLATION-STYLE.md` | the zh-Hant style guide every translation follows |
 | `scripts/fork_report.py` (+ test), `.github/workflows/fork-report.yml` | the weekly report of upstream lag, zh-Hant drift, the last Pages deploy, and the curriculum counts this file no longer hard-codes |
 | `scripts/i18n_glossary_source.json` | the glossary guard: the English each zh glossary definition was translated from. `i18n_curriculum.py --check` (in `fork-tooling.yml`) fails when upstream rewrites one; retranslate, then `--record` |
