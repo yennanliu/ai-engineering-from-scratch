@@ -3,7 +3,7 @@
 > 有三種文件格式撐起了 AI 的透明度。模型卡（Mitchell 等人 2019）—— 模型的營養標示：訓練資料、分組拆解的量化分析、倫理考量、但書；然而 Hugging Face 上只有 0.3% 的模型卡記載了倫理考量（Oreamuno 等人 2023）。資料集說明書（Gebru 等人 2018，CACM）—— 動機、組成、蒐集流程、標註、散布、維護；比喻自電子元件的規格書。資料卡（Pushkarna 等人，Google 2022）—— 模組化的分層細節（望遠鏡式、潛望鏡式、顯微鏡式），作為服務多元讀者的邊界物件。2024-2025 年的進展：透過 LLM 自動生成（CardGen，Liu 等人 2024）；模型卡的詳盡程度在 HF 上與最高 29% 的下載量增幅相關（Liang 等人 2024）；可驗證的證明（Laminator，Duddu 等人 2024）；碳與水足跡的永續揭露新增欄位（Jouneaux 等人 2025 年 7 月）；歐盟／ISO 的監管卡片正在成形。系統卡（Sidhpurwala 2024；Meta 的系統層級透明度工作；〈Blueprints of Trust〉arXiv:2509.20394）—— 端到端的 AI 系統文件，涵蓋安全能力、提示詞注入防護、資料外洩偵測，以及與人類價值的對齊。
 
 **類型：** 實作
-**程式語言：** Python (stdlib, model-card + datasheet + system-card generator)
+**程式語言：** Python, TypeScript (stdlib, model-card + datasheet + system-card generator)
 **先修單元：** 階段 18 · 18（安全框架）、階段 18 · 24（監管）
 **時間：** 約 60 分鐘
 
