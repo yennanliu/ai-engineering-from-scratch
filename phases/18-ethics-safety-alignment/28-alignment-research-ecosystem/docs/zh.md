@@ -3,7 +3,7 @@
 > 有五個組織界定了 2026 年實驗室之外的那層對齊研究。MATS（ML Alignment & Theory Scholars）：自 2021 年底以來 527 位以上研究者、180 篇以上論文、1 萬次以上引用、h 指數 47；2024 年夏季梯次登記為 501(c)(3) 非營利組織，約 90 位學者與 40 位導師；2025 年之前的校友有 80% 從事安全／資安工作，其中 200 人以上任職於 Anthropic、DeepMind、OpenAI、英國 AISI、RAND、Redwood、METR、Apollo。Redwood Research：由 Buck Shlegeris 創立的應用對齊實驗室；提出了 AI 控制（第 10 課）；與英國 AISI 合作推動控制安全論證。Apollo Research：替前沿實驗室做部署前的謀劃評估；撰寫了〈脈絡內謀劃〉（第 8 課）與〈Towards Safety Cases for AI Scheming〉。METR（Model Evaluation and Threat Research）：以任務為基礎的能力評估、自主任務的時間跨度研究；〈Common Elements of Frontier AI Safety Policies〉比較了各實驗室的框架。Eleos AI Research：模型福祉的部署前評估（第 19 課）；執行了 Claude Opus 4 的福祉評估。
 
 **類型：** 學習
-**程式語言：** none
+**程式語言：** Python, TypeScript
 **先修單元：** 階段 18 · 01-27（階段 18 先前的課程）
 **時間：** 約 45 分鐘
 
@@ -61,7 +61,7 @@
 
 ### 那條流動
 
-MATS 培養研究者。畢業生前往 Anthropic、DeepMind、OpenAI（實驗室的安全團隊），或前往 Redwood、Apollo、METR、Eleos（外部評估）。外部評估者與各實驗室、以及英國 AISI / CAISI 合作。發表出來的成果再把生態系餵回 MATS，供下一梯次使用。
+MATS 培養研究者。畢業生前往 Anthropic、DeepMind、OpenAI（實驗室的安全團隊），或前往 Redwood、Apollo、METR、Eleos（外部評估）。外部評估者與各實驗室、以及英國 AISI / CAISSI（前身為 CAISI）合作。發表出來的成果再把生態系餵回 MATS，供下一梯次使用。
 
 ### 這一層為什麼要緊
 
