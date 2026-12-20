@@ -3,7 +3,7 @@
 > 在談任何多模態之前，影像得先變成一串 Transformer 吃得下的詞元。2020 年的 ViT 論文給的答案是：16x16 像素的區塊（patch）、一個線性投影，加上位置嵌入。五年後，2026 年的每個前沿模型（原生 2576px 的 Claude Opus 4.7、Gemini 3.1 Pro、Qwen3.5-Omni）依然從這裡開始 —— 編碼器從 ViT 換成 DINOv2 再換成 SigLIP 2，register 詞元加了進來，位置方案變成 2D-RoPE，但這個基本單位撐住了。這一課會把 patch-token 管線從頭到尾讀一遍，並用 stdlib Python 把它做出來，好讓 Phase 12 接下來的內容，對「視覺詞元」有一個具體的心智模型。
 
 **類型：** 學習
-**程式語言：** Python (stdlib, patch tokenizer + geometry calculator)
+**程式語言：** Python, TypeScript (stdlib, patch tokenizer + geometry calculator)
 **先修單元：** 階段 7（Transformers）、階段 4（電腦視覺）
 **時間：** 約 120 分鐘
 
