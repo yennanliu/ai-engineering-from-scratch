@@ -3,7 +3,7 @@
 > 2025-2026 年有五個基準涵蓋多代理評測的空間。**MultiAgentBench／MARBLE**（ACL 2025，arXiv:2503.01935）以里程碑式 KPI 評測星形／鏈形／樹形／圖形拓撲；**圖形最適合研究**，而認知式規劃約增加 3% 的里程碑達成率。**COMMA** 評測多模態、資訊不對稱的協調；包含 GPT-4o 在內的最先進模型都很難勝過隨機基線。**MedAgentBoard**（arXiv:2505.12371）涵蓋四類醫療任務，而且常常發現多代理並不勝過單一 LLM。**AgentArch**（arXiv:2509.10769）替結合工具使用 + 記憶 + 編排的企業代理架構做基準。**SWE-bench Pro**（[arXiv:2509.16941](https://arxiv.org/abs/2509.16941)）有跨 41 個儲存庫的 1865 道題，涵蓋商業應用、B2B 服務與開發者工具；前沿模型在 Pro 上約 23%，在 Verified 上卻 70%+ —— 這是一記關於汙染的現實檢查。Claude Opus 4.7（2026 年 4 月）據報在 Pro 上以明確的代理團隊協調拿到 **64.3%**（Anthropic 尚未發表第一手來源 —— 當成初步數字看待）；Verdent（代理鷹架）在 Verified 上打到 **76.1% pass@1**（[Verdent 技術報告](https://www.verdent.ai/blog/swe-bench-verified-technical-report)）。**AAAI 2026 Bridge Program WMAC**（https://multiagents.org/2026/）是 2026 年社群的焦點。這一課建立在 MARBLE 的指標之上、跑一輪拓撲對指標的掃描，並把那條「光是通過 SWE-bench Verified 不構成一般化的證據」的規則釘牢。
 
 **類型：** 學習
-**程式語言：** Python (stdlib)
+**程式語言：** Python (stdlib), TypeScript
 **先修單元：** 階段 16 · 15（投票與辯論拓撲）、階段 16 · 23（失敗模式）
 **時間：** 約 75 分鐘
 
