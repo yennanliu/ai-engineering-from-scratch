@@ -22,6 +22,7 @@ on:
       - "scripts/test_zh_terms.py"
       - "scripts/fork_report.py"
       - "scripts/test_fork_report.py"
+      - "scripts/check-local.sh"
       - "site/data.js"
       - "site/i18n.zh-Hant.js"
       - ".github/workflows/fork-tooling.yml"
@@ -42,6 +43,7 @@ on:
       - "scripts/test_zh_terms.py"
       - "scripts/fork_report.py"
       - "scripts/test_fork_report.py"
+      - "scripts/check-local.sh"
       - "site/data.js"
       - "site/i18n.zh-Hant.js"
       - ".github/workflows/fork-tooling.yml"
@@ -99,3 +101,10 @@ jobs:
       # paired with Chinese that says something else (site review C2).
       - name: every glossary translation matches its current English
         run: python3 scripts/i18n_curriculum.py --check
+      # The local runner (site review K8) must keep parsing and keep agreeing
+      # with the gates above; its gates section re-runs them through it.
+      - name: scripts/check-local.sh runs
+        run: |
+          bash -n scripts/check-local.sh
+          scripts/check-local.sh --tools
+          scripts/check-local.sh gates

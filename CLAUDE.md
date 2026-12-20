@@ -62,6 +62,7 @@ delete them to tidy an upstream diff):
 | `TRANSLATION-STYLE.md` | the zh-Hant style guide every translation follows |
 | `scripts/fork_report.py` (+ test), `.github/workflows/fork-report.yml` | the weekly report of upstream lag, zh-Hant drift, the last Pages deploy, and the curriculum counts this file no longer hard-codes |
 | `scripts/i18n_glossary_source.json` | the glossary guard: the English each zh glossary definition was translated from. `i18n_curriculum.py --check` (in `fork-tooling.yml`) fails when upstream rewrites one; retranslate, then `--record` |
+| `scripts/check-local.sh` | the one-command local run of the runbook's step 4 (audit, site and script tests, zh gates) that skips tests whose toolchain is missing and works around a broken `python3` shim |
 | `scripts/zh_drift.py`, `scripts/zh_terms.py` (+ tests) | the drift report and the Taiwan-terminology CI gate in `fork-tooling.yml` |
 | `.claude/commands/translate-zh.md` + its `.gitignore` exception | `/translate-zh`, the agent workflow for translating, syncing and reviewing zh lessons. Keep fork-only skills out of `.claude/skills/`: `site/test_skills_page.js` requires that folder to mirror upstream's public `skills/` catalog exactly |
 
@@ -115,6 +116,9 @@ while most lessons have none (see *Running tests*).
 ## Commands
 
 ```bash
+# Everything below plus the zh gates, in one run; skips what this machine can't run
+scripts/check-local.sh                         # sections: audit site scripts gates; --tools
+
 # Blocking CI gate — run before any PR touching phases/
 python3 scripts/audit_lessons.py               # add --phase N to scope, --json for a report
 
