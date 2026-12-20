@@ -25,6 +25,8 @@ on:
       - "scripts/test_pages_aliases.mjs"
       - "scripts/pages_i18n.mjs"
       - "scripts/test_pages_i18n.mjs"
+      - "scripts/pages_base.mjs"
+      - "scripts/test_pages_base.mjs"
       - ".github/workflows/pages.yml"
   pull_request:
     branches: [main]
@@ -35,6 +37,8 @@ on:
       - "scripts/test_pages_aliases.mjs"
       - "scripts/pages_i18n.mjs"
       - "scripts/test_pages_i18n.mjs"
+      - "scripts/pages_base.mjs"
+      - "scripts/test_pages_base.mjs"
       - "site/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
@@ -58,37 +62,49 @@ jobs:
   validate:
     name: clean-URL aliases resolve
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     # Reads only; the workflow-level pages/id-token grants belong to deploy.
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5  # v4
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4
         with:
-          node-version: "22"
+          node-version: "24"
       - name: every alias stub points at a file that ships
         run: node --test scripts/test_pages_aliases.mjs
       - name: zh-Hant layer injection
         run: node --test scripts/test_pages_i18n.mjs
+      - name: base-path rewrite
+        run: node --test scripts/test_pages_base.mjs
 
   # Runs on pull requests too, so a change that breaks the site build fails
   # its PR instead of the first deploy after merge.
   build:
     name: build site
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     needs: validate
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5  # v4
         with:
           persist-credentials: false
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4
         with:
-          node-version: "22"
+          node-version: "24"
+
+      # No lockfile is tracked (CLAUDE.md), so key the npm download cache on
+      # package.json: a dependency bump invalidates it, nothing else does.
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830  # v4
+        with:
+          path: ~/.npm
+          key: npm-${{ runner.os }}-${{ hashFiles('package.json') }}
+          restore-keys: npm-${{ runner.os }}-
 
       # shiki (build-time code highlighting) and pagefind (search index).
       - name: install build tools
@@ -135,6 +151,14 @@ jobs:
       - name: load the zh-Hant layer on every page
         run: node scripts/pages_i18n.mjs
 
+      # Fork-only. Upstream links root-relative (href="/favicon.svg", "/learn/…"),
+      # which escapes this site's /<repo>/ base path. Runs last, so it also
+      # covers the tags pages_i18n.mjs just added.
+      - name: keep links inside the Pages base path
+        env:
+          PAGES_BASE: /${{ github.event.repository.name }}/
+        run: node scripts/pages_base.mjs
+
       - name: no alias replaced a real page
         run: |
           test -s site/interviews/index.html
@@ -145,7 +169,7 @@ jobs:
       - name: every alias stub resolves in the built site
         run: node scripts/pages_aliases.mjs --check
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa  # v3
         if: github.event_name != 'pull_request'
         with:
           path: site
@@ -153,17 +177,30 @@ jobs:
   deploy:
     name: deploy
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     needs: build
     if: github.event_name != 'pull_request'
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url }}
     steps:
       # One-time manual setup, deliberately not automated: GITHUB_TOKEN cannot
       # create a Pages site (configure-pages' `enablement` input 404s), so set
       # Settings -> Pages -> Source to "GitHub Actions" once per repo. This
       # step fails with "Get Pages site failed / Not Found" until you do.
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b  # v5
 
+      # 2026-11-10 (run 42730839622): deploy-pages ended "Deployment cancelled"
+      # seconds after creating the deployment, and the site stayed stale until a
+      # manual dispatch. One retry covers that; a second failure fails the job.
       - id: deploy
-        uses: actions/deploy-pages@v4
+        continue-on-error: true
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e  # v4
+
+      - id: deploy-retry
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 30
+
+      - id: deploy2
+        if: steps.deploy.outcome == 'failure'
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e  # v4
